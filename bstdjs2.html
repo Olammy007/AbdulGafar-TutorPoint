@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS2 Business Studies CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>JSS2 Business Studies CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS2A" value="JSS2"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"Business Studies is?",answers:[{text:"A. Study of how goods/services are produced, bought, sold and managed",correct:true},{text:"B. Study of rocks",correct:false},{text:"C. Study of animals",correct:false},{text:"D. Study of weather",correct:false}]},
+{question:"Business means?",answers:[{text:"A. Sleeping",correct:false},{text:"B. Any activity that involves buying/selling goods or services to make profit",correct:true},{text:"C. Farming only",correct:false},{text:"D. Teaching only",correct:false}]},
+{question:"Profit means?",answers:[{text:"A. Loss",correct:false},{text:"B. Money spent",correct:false},{text:"C. Money left after expenses are deducted from income",correct:true},{text:"D. Debt",correct:false}]},
+{question:"Loss means?",answers:[{text:"A. Profit",correct:false},{text:"B. Income",correct:false},{text:"C. Debt",correct:false},{text:"D. When expenses are more than income",correct:true}]},
+{question:"An entrepreneur is?",answers:[{text:"A. A worker",correct:false},{text:"B. A person who starts and runs a business, taking risks",correct:true},{text:"C. A customer",correct:false},{text:"D. A teacher",correct:false}]},
+{question:"A customer is?",answers:[{text:"A. Seller",correct:false},{text:"B. Person who buys goods/services",correct:true},{text:"C. Owner",correct:false},{text:"D. Worker",correct:false}]},
+{question:"A consumer is?",answers:[{text:"A. Person who uses goods/services",correct:true},{text:"B. Person who sells",correct:false},{text:"C. Person who makes",correct:false},{text:"D. Person who transports",correct:false}]},
+{question:"Trade means?",answers:[{text:"A. Buying and selling of goods/services",correct:true},{text:"B. Farming",correct:false},{text:"C. Teaching",correct:false},{text:"D. Banking",correct:false}]},
+{question:"Home trade is trade?",answers:[{text:"A. Between countries",correct:false},{text:"B. Within a country",correct:true},{text:"C. Between states only",correct:false},{text:"D. With foreigner only",correct:false}]},
+{question:"Foreign trade is trade?",answers:[{text:"A. Within a country",correct:false},{text:"B. Between different countries",correct:true},{text:"C. In market only",correct:false},{text:"D. In school",correct:false}]},
+{question:"Wholesale trade is?",answers:[{text:"A. Selling in small quantity to final consumer",correct:false},{text:"B. Buying in bulk and selling in bulk to retailers",correct:true},{text:"C. Selling online only",correct:false},{text:"D. Farming",correct:false}]},
+{question:"Retail trade is?",answers:[{text:"A. Buying in bulk",correct:false},{text:"B. Selling in small quantity to final consumer",correct:true},{text:"C. Exporting",correct:false},{text:"D. Importing",correct:false}]},
+{question:"A wholesaler is?",answers:[{text:"A. Sells to consumer",correct:false},{text:"B. Buys in bulk from manufacturer and sells to retailer",correct:true},{text:"C. Sells in market",correct:false},{text:"D. Makes goods",correct:false}]},
+{question:"A retailer is?",answers:[{text:"A. Makes goods",correct:false},{text:"B. Buys from wholesaler and sells small to consumer",correct:true},{text:"C. Exports",correct:false},{text:"D. Imports",correct:false}]},
+{question:"Import means?",answers:[{text:"A. Selling abroad",correct:false},{text:"B. Buying goods from another country into your country",correct:true},{text:"C. Selling locally",correct:false},{text:"D. Making goods",correct:false}]},
+{question:"Export means?",answers:[{text:"A. Buying from abroad",correct:false},{text:"B. Selling goods from your country to another country",correct:true},{text:"C. Buying locally",correct:false},{text:"D. Storing goods",correct:false}]},
+{question:"An office is?",answers:[{text:"A. A market",correct:false},{text:"B. A place where clerical / administrative work is done",correct:true},{text:"C. A farm",correct:false},{text:"D. A shop",correct:false}]},
+{question:"Office equipment includes?",answers:[{text:"A. Computer, printer, filing cabinet, telephone",correct:true},{text:"B. Hoe, cutlass",correct:false},{text:"C. Tractor",correct:false},{text:"D. Cooking pot",correct:false}]},
+{question:"A filing cabinet is used to?",answers:[{text:"A. Type letters",correct:false},{text:"B. Store / keep files and documents safely",correct:true},{text:"C. Print",correct:false},{text:"D. Call",correct:false}]},
+{question:"A computer in office is used to?",answers:[{text:"A. Cook",correct:false},{text:"B. Type, store, send information and do calculations",correct:true},{text:"C. Farm",correct:false},{text:"D. Sleep",correct:false}]},
+{question:"A printer is used to?",answers:[{text:"A. Type",correct:false},{text:"B. Produce hard copy of documents from computer",correct:true},{text:"C. Store files",correct:false},{text:"D. Call",correct:false}]},
+{question:"A photocopier is used to?",answers:[{text:"A. Print from computer",correct:false},{text:"B. Make copies of documents",correct:true},{text:"C. Type letters",correct:false},{text:"D. File",correct:false}]},
+{question:"A telephone is used to?",answers:[{text:"A. Type",correct:false},{text:"B. Communicate / talk to people far away",correct:true},{text:"C. Print",correct:false},{text:"D. File",correct:false}]},
+{question:"A receptionist is?",answers:[{text:"A. Cleans office",correct:false},{text:"B. Welcomes visitors, answers calls in office",correct:true},{text:"C. Drives",correct:false},{text:"D. Types only",correct:false}]},
+{question:"A clerk is?",answers:[{text:"A. Person who does clerical work - filing, typing, records",correct:true},{text:"B. Person who drives",correct:false},{text:"C. Person who cleans",correct:false},{text:"D. Person who guards",correct:false}]},
+{question:"Filing means?",answers:[{text:"A. Throwing papers away",correct:false},{text:"B. Arranging and keeping documents in order for easy retrieval",correct:true},{text:"C. Typing",correct:false},{text:"D. Printing",correct:false}]},
+{question:"Alphabetical filing is filing by?",answers:[{text:"A. Numbers",correct:false},{text:"B. Letters A-Z",correct:true},{text:"C. Dates",correct:false},{text:"D. Colours",correct:false}]},
+{question:"Numerical filing is filing by?",answers:[{text:"A. Letters",correct:false},{text:"B. Numbers",correct:true},{text:"C. Dates",correct:false},{text:"D. Subjects",correct:false}]},
+{question:"Chronological filing is filing by?",answers:[{text:"A. Letters",correct:false},{text:"B. Date / time order",correct:true},{text:"C. Numbers",correct:false},{text:"D. Colours",correct:false}]},
+{question:"A letter is?",answers:[{text:"A. Written message sent to someone",correct:true},{text:"B. Phone call",correct:false},{text:"C. Meeting",correct:false},{text:"D. Email only",correct:false}]},
+{question:"Formal letter is?",answers:[{text:"A. Letter to friend",correct:false},{text:"B. Official letter to organisations / authorities",correct:true},{text:"C. Letter to mother",correct:false},{text:"D. Text message",correct:false}]},
+{question:"Informal letter is?",answers:[{text:"A. Official letter",correct:false},{text:"B. Friendly letter to family / friends",correct:true},{text:"C. Business letter",correct:false},{text:"D. Application letter",correct:false}]},
+{question:"Parts of a formal letter include?",answers:[{text:"A. Address, date, salutation, body, complimentary close",correct:true},{text:"B. Only greeting",correct:false},{text:"C. Only body",correct:false},{text:"D. Only signature",correct:false}]},
+{question:"Salutation in formal letter is?",answers:[{text:"A. Dear Sir/Madam",correct:true},{text:"B. Hello baby",correct:false},{text:"C. Hi",correct:false},{text:"D. Yo",correct:false}]},
+{question:"Communication means?",answers:[{text:"A. Keeping quiet",correct:false},{text:"B. Sending and receiving information",correct:true},{text:"C. Writing only",correct:false},{text:"D. Talking only",correct:false}]},
+{question:"Verbal communication is?",answers:[{text:"A. Using signs",correct:false},{text:"B. Using spoken words - face to face, phone",correct:true},{text:"C. Using letters",correct:false},{text:"D. Using pictures",correct:false}]},
+{question:"Non-verbal communication is?",answers:[{text:"A. Talking",correct:false},{text:"B. Using gestures, facial expression, signs without words",correct:true},{text:"C. Writing",correct:false},{text:"D. Email",correct:false}]},
+{question:"Written communication includes?",answers:[{text:"A. Talking",correct:false},{text:"B. Letters, memos, reports, emails",correct:true},{text:"C. Gestures",correct:false},{text:"D. Nodding",correct:false}]},
+{question:"A memo means?",answers:[{text:"A. Letter to outsider",correct:false},{text:"B. Short written message within an organisation",correct:true},{text:"C. Letter to friend",correct:false},{text:"D. Report",correct:false}]},
+{question:"A market is?",answers:[{text:"A. Place where buyers and sellers meet to trade",correct:true},{text:"B. School",correct:false},{text:"C. Office",correct:false},{text:"D. Farm",correct:false}]},
+{question:"Advertising is?",answers:[{text:"A. Hiding goods",correct:false},{text:"B. Telling public about goods/services to attract buyers",correct:true},{text:"C. Selling secretly",correct:false},{text:"D. Buying",correct:false}]},
+{question:"A billboard is?",answers:[{text:"A. Radio advert",correct:false},{text:"B. Large board displaying advert outdoors",correct:true},{text:"C. TV advert",correct:false},{text:"D. Newspaper",correct:false}]},
+{question:"Transportation helps business by?",answers:[{text:"A. Making goods expensive",correct:false},{text:"B. Moving goods/people from one place to another",correct:true},{text:"C. Storing goods",correct:false},{text:"D. Making goods",correct:false}]},
+{question:"Warehousing means?",answers:[{text:"A. Selling",correct:false},{text:"B. Storing goods until needed",correct:true},{text:"C. Transporting",correct:false},{text:"D. Advertising",correct:false}]},
+{question:"Banking helps business by?",answers:[{text:"A. Keeping money safe, giving loans, transferring money",correct:true},{text:"B. Making goods",correct:false},{text:"C. Selling goods",correct:false},{text:"D. Advertising",correct:false}]},
+{question:"Insurance means?",answers:[{text:"A. Protection against loss / risk",correct:true},{text:"B. Banking",correct:false},{text:"C. Selling",correct:false},{text:"D. Farming",correct:false}]},
+{question:"Money is?",answers:[{text:"A. Anything generally accepted as medium of exchange",correct:true},{text:"B. Paper only",correct:false},{text:"C. Gold only",correct:false},{text:"D. Coin only",correct:false}]},
+{question:"Functions of money include?",answers:[{text:"A. Medium of exchange, store of value, measure of value",correct:true},{text:"B. Cooking",correct:false},{text:"C. Farming",correct:false},{text:"D. Teaching",correct:false}]},
+{question:"Barter is?",answers:[{text:"A. Using money",correct:false},{text:"B. Exchange of goods for goods without money",correct:true},{text:"C. Banking",correct:false},{text:"D. Selling",correct:false}]},
+{question:"Problems of barter include?",answers:[{text:"A. Double coincidence of wants, no measure of value",correct:true},{text:"B. Easy to carry",correct:false},{text:"C. Fast",correct:false},{text:"D. Modern",correct:false}]},
+{question:"Currency of Nigeria is?",answers:[{text:"A. Dollar",correct:false},{text:"B. Naira - ₦",correct:true},{text:"C. Cedi",correct:false},{text:"D. Euro",correct:false}]},
+{question:"Kobo is?",answers:[{text:"A. Naira note",correct:false},{text:"B. Smaller unit of Naira - 100 kobo = 1 Naira",correct:true},{text:"C. Dollar",correct:false},{text:"D. Pound",correct:false}]},
+{question:"A bank account is?",answers:[{text:"A. Money kept in bank in customer's name",correct:true},{text:"B. Money at home",correct:false},{text:"C. Money in market",correct:false},{text:"D. Money in school",correct:false}]},
+{question:"Savings account is for?",answers:[{text:"A. Business only",correct:false},{text:"B. Saving money and earning small interest",correct:true},{text:"C. Borrowing",correct:false},{text:"D. Spending only",correct:false}]},
+{question:"Current account is for?",answers:[{text:"A. Saving",correct:false},{text:"B. Daily business transactions, using cheques",correct:true},{text:"C. Children",correct:false},{text:"D. Students only",correct:false}]},
+{question:"A cheque is?",answers:[{text:"A. Cash",correct:false},{text:"B. Written order to bank to pay money",correct:true},{text:"C. Coin",correct:false},{text:"D. Note",correct:false}]},
+{question:"An ATM means?",answers:[{text:"A. Automatic Teller Machine - withdraw cash, check balance",correct:true},{text:"B. Automatic Transfer Money",correct:false},{text:"C. Any Time Money",correct:false},{text:"D. Automated Tax Machine",correct:false}]},
+{question:"Bookkeeping is?",answers:[{text:"A. Writing stories",correct:false},{text:"B. Recording business transactions in books",correct:true},{text:"C. Reading books",correct:false},{text:"D. Selling books",correct:false}]},
+{question:"A source document is?",answers:[{text:"A. Document showing business transaction happened - receipt, invoice",correct:true},{text:"B. Textbook",correct:false},{text:"C. Story book",correct:false},{text:"D. Letter",correct:false}]},
+{question:"A receipt is?",answers:[{text:"A. Proof of payment",correct:true},{text:"B. Proof of buying",correct:false},{text:"C. Order",correct:false},{text:"D. Invoice",correct:false}]},
+{question:"An invoice is?",answers:[{text:"A. Proof of payment",correct:false},{text:"B. Document asking buyer to pay for goods supplied",correct:true},{text:"C. Receipt",correct:false},{text:"D. Cheque",correct:false}]},
+{question:"A debtor is?",answers:[{text:"A. Person who owes business money",correct:true},{text:"B. Person business owes",correct:false},{text:"C. Owner",correct:false},{text:"D. Seller",correct:false}]},
+{question:"A creditor is?",answers:[{text:"A. Person who owes",correct:false},{text:"B. Person business owes money to",correct:true},{text:"C. Customer",correct:false},{text:"D. Owner",correct:false}]},
+{question:"Capital is?",answers:[{text:"A. Profit",correct:false},{text:"B. Money / assets owner puts into business to start it",correct:true},{text:"C. Loss",correct:false},{text:"D. Debt",correct:false}]},
+{question:"Assets are?",answers:[{text:"A. Things business owes",correct:false},{text:"B. Things business owns - cash, goods, building, equipment",correct:true},{text:"C. Debts",correct:false},{text:"D. Losses",correct:false}]},
+{question:"Liabilities are?",answers:[{text:"A. Things business owns",correct:false},{text:"B. Debts / what business owes",correct:true},{text:"C. Profits",correct:false},{text:"D. Cash",correct:false}]},
+{question:"Stock / Inventory means?",answers:[{text:"A. Goods kept for sale",correct:true},{text:"B. Money",correct:false},{text:"C. Building",correct:false},{text:"D. Debt",correct:false}]},
+{question:"Sales means?",answers:[{text:"A. Buying",correct:false},{text:"B. Goods sold / money from selling",correct:true},{text:"C. Expenses",correct:false},{text:"D. Loss",correct:false}]},
+{question:"Purchases means?",answers:[{text:"A. Selling",correct:false},{text:"B. Goods bought for sale",correct:true},{text:"C. Profit",correct:false},{text:"D. Loss",correct:false}]},
+{question:"Expenses are?",answers:[{text:"A. Money earned",correct:false},{text:"B. Costs of running business - rent, salary, transport",correct:true},{text:"C. Profit",correct:false},{text:"D. Capital",correct:false}]},
+{question:"Income is?",answers:[{text:"A. Money spent",correct:false},{text:"B. Money earned by business",correct:true},{text:"C. Debt",correct:false},{text:"D. Loss",correct:false}]},
+{question:"A sole proprietorship is business owned by?",answers:[{text:"A. Two people",correct:false},{text:"B. One person",correct:true},{text:"C. Government",correct:false},{text:"D. Many people",correct:false}]},
+{question:"Partnership is business owned by?",answers:[{text:"A. One person",correct:false},{text:"B. Two or more people",correct:true},{text:"C. Government",correct:false},{text:"D. One family only",correct:false}]},
+{question:"A cooperative society is?",answers:[{text:"A. Business for profit only",correct:false},{text:"B. Group of people coming together to help each other - thrift, buying",correct:true},{text:"C. Government",correct:false},{text:"D. School",correct:false}]},
+{question:"Occupations in business include?",answers:[{text:"A. Doctor, teacher",correct:false},{text:"B. Trader, banker, accountant, clerk, manager",correct:true},{text:"C. Farmer only",correct:false},{text:"D. Driver only",correct:false}]},
+{question:"A manager is?",answers:[{text:"A. Worker",correct:false},{text:"B. Person who plans, organises and controls business",correct:true},{text:"C. Customer",correct:false},{text:"D. Seller",correct:false}]},
+{question:"A cashier is?",answers:[{text:"A. Person who keeps / receives cash",correct:true},{text:"B. Person who cleans",correct:false},{text:"C. Person who drives",correct:false},{text:"D. Person who guards",correct:false}]},
+{question:"A typist is?",answers:[{text:"A. Person who types documents",correct:true},{text:"B. Person who files",correct:false},{text:"C. Person who sells",correct:false},{text:"D. Person who drives",correct:false}]},
+{question:"Shorthand is?",answers:[{text:"A. Fast writing using symbols",correct:true},{text:"B. Slow writing",correct:false},{text:"C. Typing",correct:false},{text:"D. Printing",correct:false}]},
+{question:"Keyboarding means?",answers:[{text:"A. Writing with pen",correct:false},{text:"B. Typing using keyboard correctly",correct:true},{text:"C. Filing",correct:false},{text:"D. Calling",correct:false}]},
+{question:"Which is a good work ethic?",answers:[{text:"A. Laziness",correct:false},{text:"B. Punctuality, honesty, hard work, respect",correct:true},{text:"C. Cheating",correct:false},{text:"D. Stealing",correct:false}]},
+{question:"Consumer rights include?",answers:[{text:"A. Right to be cheated",correct:false},{text:"B. Right to safety, information, choice, redress",correct:true},{text:"C. Right to steal",correct:false},{text:"D. Right to lie",correct:false}]},
+{question:"Consumer protection means?",answers:[{text:"A. Protecting sellers",correct:false},{text:"B. Protecting buyers from unfair / harmful products",correct:true},{text:"C. Protecting government",correct:false},{text:"D. Protecting workers",correct:false}]},
+{question:"SON means?",answers:[{text:"A. Standard Organisation of Nigeria - sets standards for products",correct:true},{text:"B. School of Nigeria",correct:false},{text:"C. Society of Nigeria",correct:false},{text:"D. State of Nigeria",correct:false}]},
+{question:"NAFDAC means?",answers:[{text:"A. National Agency for Food and Drug Administration and Control",correct:true},{text:"B. National Agency for Farming",correct:false},{text:"C. Nigerian Agency for Drugs",correct:false},{text:"D. National Association for Development",correct:false}]},
+{question:"Trade by barter in Nigeria used?",answers:[{text:"A. Naira",correct:false},{text:"B. Cowries, salt, kola nuts",correct:true},{text:"C. Dollar",correct:false},{text:"D. Euro",correct:false}]},
+{question:"E-commerce means?",answers:[{text:"A. Buying/selling online - Jumia, Konga",correct:true},{text:"B. Buying in market",correct:false},{text:"C. Farming",correct:false},{text:"D. Banking",correct:false}]},
+{question:"A shop is?",answers:[{text:"A. Place where goods are sold",correct:true},{text:"B. Place where goods are made",correct:false},{text:"C. Place where goods are stored",correct:false},{text:"D. Place where goods are transported",correct:false}]},
+{question:"A hawker is?",answers:[{text:"A. Sells in shop",correct:false},{text:"B. Moves from place to place selling goods",correct:true},{text:"C. Sells in market only",correct:false},{text:"D. Sells online",correct:false}]},
+{question:"A peddler is similar to?",answers:[{text:"A. Hawker",correct:true},{text:"B. Banker",correct:false},{text:"C. Teacher",correct:false},{text:"D. Farmer",correct:false}]},
+{question:"Means of transport by land include?",answers:[{text:"A. Ship, canoe",correct:false},{text:"B. Car, bus, train, lorry",correct:true},{text:"C. Aeroplane",correct:false},{text:"D. Ship only",correct:false}]},
+{question:"Means of transport by water include?",answers:[{text:"A. Car",correct:false},{text:"B. Ship, boat, canoe",correct:true},{text:"C. Train",correct:false},{text:"D. Aeroplane",correct:false}]},
+{question:"Means of transport by air include?",answers:[{text:"A. Ship",correct:false},{text:"B. Aeroplane, helicopter",correct:true},{text:"C. Train",correct:false},{text:"D. Bus",correct:false}]},
+{question:"Which transport is fastest?",answers:[{text:"A. Road",correct:false},{text:"B. Air",correct:true},{text:"C. Water",correct:false},{text:"D. Rail",correct:false}]},
+{question:"Which transport is cheapest for bulky goods?",answers:[{text:"A. Air",correct:false},{text:"B. Water / Sea",correct:true},{text:"C. Road",correct:false},{text:"D. Rail",correct:false}]},
+{question:"Production means?",answers:[{text:"A. Buying",correct:false},{text:"B. Making goods / providing services",correct:true},{text:"C. Selling",correct:false},{text:"D. Storing",correct:false}]},
+{question:"Factors of production are?",answers:[{text:"A. Land, Labour, Capital, Entrepreneur",correct:true},{text:"B. Land, Water, Air",correct:false},{text:"C. Money, Goods",correct:false},{text:"D. Shop, Market",correct:false}]},
+{question:"Land as factor of production includes?",answers:[{text:"A. Workers",correct:false},{text:"B. Natural resources - land, water, minerals, forest",correct:true},{text:"C. Money",correct:false},{text:"D. Machines",correct:false}]},
+{question:"Labour means?",answers:[{text:"A. Money",correct:false},{text:"B. Human effort / work in production",correct:true},{text:"C. Land",correct:false},{text:"D. Machine",correct:false}]},
+{question:"Reward for land is?",answers:[{text:"A. Wages",correct:false},{text:"B. Rent",correct:true},{text:"C. Interest",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Reward for labour is?",answers:[{text:"A. Rent",correct:false},{text:"B. Wages / Salary",correct:true},{text:"C. Interest",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Reward for capital is?",answers:[{text:"A. Rent",correct:false},{text:"B. Interest",correct:true},{text:"C. Wages",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Reward for entrepreneur is?",answers:[{text:"A. Rent",correct:false},{text:"B. Profit",correct:true},{text:"C. Wages",correct:false},{text:"D. Interest",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Business_JSS2',st.value);localStorage.setItem('Class_Business_JSS2',cl.value);localStorage.setItem('Score_Business_JSS2',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

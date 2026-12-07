@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS1 Marketing CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS1 Marketing CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS1A" value="SS1"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"Marketing is best defined as?",answers:[{text:"A. Selling goods only",correct:false},{text:"B. Producing goods only",correct:false},{text:"C. The process of identifying, anticipating and satisfying customer needs profitably",correct:true},{text:"D. Buying goods cheaply",correct:false}]},
+{question:"The main focus of marketing is?",answers:[{text:"A. The seller",correct:false},{text:"B. The factory",correct:false},{text:"C. The product",correct:false},{text:"D. The customer and his needs",correct:true}]},
+{question:"Which of these is a traditional definition of marketing?",answers:[{text:"A. Marketing is farming",correct:false},{text:"B. Marketing is banking",correct:false},{text:"C. Marketing is the performance of business activities that direct flow of goods to consumers",correct:true},{text:"D. Marketing is storing goods",correct:false}]},
+{question:"The American Marketing Association defines marketing as?",answers:[{text:"A. Only advertising",correct:false},{text:"B. Only selling",correct:false},{text:"C. Only distribution",correct:false},{text:"D. An activity, set of institutions and processes for creating, communicating and delivering value to customers",correct:true}]},
+{question:"A modern definition of marketing emphasizes?",answers:[{text:"A. Production first",correct:false},{text:"B. Profit only",correct:false},{text:"C. Customer satisfaction and relationship building",correct:true},{text:"D. Selling by force",correct:false}]},
+{question:"Marketing is NOT?",answers:[{text:"A. Advertising",correct:false},{text:"B. Selling",correct:false},{text:"C. Distribution",correct:false},{text:"D. Only selling and advertising",correct:true}]},
+{question:"The nature of marketing shows it is?",answers:[{text:"A. A one-time activity",correct:false},{text:"B. A production activity",correct:false},{text:"C. A continuous process of exchange",correct:true},{text:"D. A farming activity",correct:false}]},
+{question:"The scope of marketing covers?",answers:[{text:"A. Selling only",correct:false},{text:"B. Buying only",correct:false},{text:"C. Advertising only",correct:false},{text:"D. Product planning, pricing, promotion, distribution and customer service",correct:true}]},
+{question:"Which of these is within the scope of marketing?",answers:[{text:"A. Mining",correct:false},{text:"B. Farming",correct:false},{text:"C. Market research",correct:true},{text:"D. Construction",correct:false}]},
+{question:"Marketing begins and ends with?",answers:[{text:"A. Production and sales",correct:false},{text:"B. Factory and shop",correct:false},{text:"C. The consumer",correct:true},{text:"D. The wholesaler",correct:false}]},
+{question:"One importance of marketing to business is?",answers:[{text:"A. It wastes money",correct:false},{text:"B. It reduces sales",correct:false},{text:"C. It increases sales and profit",correct:true},{text:"D. It stops production",correct:false}]},
+{question:"Marketing helps society by?",answers:[{text:"A. Creating scarcity",correct:false},{text:"B. Increasing prices only",correct:false},{text:"C. Making goods available and improving standard of living",correct:true},{text:"D. Reducing employment",correct:false}]},
+{question:"Marketing creates employment through?",answers:[{text:"A. Closing factories",correct:false},{text:"B. Reducing trade",correct:false},{text:"C. Sales, advertising, distribution and research jobs",correct:true},{text:"D. Stopping production",correct:false}]},
+{question:"Marketing helps a business to?",answers:[{text:"A. Ignore customers",correct:false},{text:"B. Produce what nobody wants",correct:false},{text:"C. Know what customers want through research",correct:true},{text:"D. Avoid competition",correct:false}]},
+{question:"Without marketing, a business may?",answers:[{text:"A. Grow fast",correct:false},{text:"B. Sell everything easily",correct:false},{text:"C. Make profit easily",correct:false},{text:"D. Produce goods nobody buys and fail",correct:true}]},
+{question:"The production concept focuses on?",answers:[{text:"A. Customer needs",correct:false},{text:"B. Selling aggressively",correct:false},{text:"C. Making products widely available and cheap",correct:true},{text:"D. Building relationships",correct:false}]},
+{question:"The product concept focuses on?",answers:[{text:"A. Cheap price",correct:false},{text:"B. Aggressive selling",correct:false},{text:"C. High quality and best performance of product",correct:true},{text:"D. Customer service only",correct:false}]},
+{question:"The selling concept believes?",answers:[{text:"A. Customers will buy if left alone",correct:false},{text:"B. Good product sells itself",correct:false},{text:"C. Customers need to be persuaded through promotion and selling",correct:true},{text:"D. Production is enough",correct:false}]},
+{question:"The marketing concept believes?",answers:[{text:"A. Sell what you produce",correct:false},{text:"B. Produce in large quantity",correct:false},{text:"C. Make only quality product",correct:false},{text:"D. Produce what customers want and satisfy them better than competitors",correct:true}]},
+{question:"The societal marketing concept adds?",answers:[{text:"A. Profit only",correct:false},{text:"B. Selling only",correct:false},{text:"C. Production only",correct:false},{text:"D. Welfare of society and environment to customer satisfaction and profit",correct:true}]},
+{question:"Which marketing concept is the most modern?",answers:[{text:"A. Production concept",correct:false},{text:"B. Product concept",correct:false},{text:"C. Selling concept",correct:false},{text:"D. Societal / Holistic marketing concept",correct:true}]},
+{question:"A product is?",answers:[{text:"A. A physical good only",correct:false},{text:"B. A service only",correct:false},{text:"C. Anything offered to satisfy a need - goods, services, ideas",correct:true},{text:"D. A shop only",correct:false}]},
+{question:"Consumer products are bought for?",answers:[{text:"A. Resale",correct:false},{text:"B. Further production",correct:false},{text:"C. Personal and household use",correct:true},{text:"D. Export only",correct:false}]},
+{question:"Industrial products are bought for?",answers:[{text:"A. Personal use",correct:false},{text:"B. Household use",correct:false},{text:"C. Enjoyment",correct:false},{text:"D. Use in production or for resale",correct:true}]},
+{question:"An example of convenience product is?",answers:[{text:"A. A car",correct:false},{text:"B. A house",correct:false},{text:"C. Soap, bread, toothpaste",correct:true},{text:"D. A machine",correct:false}]},
+{question:"An example of shopping product is?",answers:[{text:"A. Salt",correct:false},{text:"B. Matches",correct:false},{text:"C. Bread",correct:false},{text:"D. Clothes, shoes, furniture - compared before buying",correct:true}]},
+{question:"An example of specialty product is?",answers:[{text:"A. Sugar",correct:false},{text:"B. Soap",correct:false},{text:"C. A branded car, designer watch bought with special effort",correct:true},{text:"D. Rice",correct:false}]},
+{question:"Unsought products are products that?",answers:[{text:"A. Customers buy daily",correct:false},{text:"B. Customers compare well",correct:false},{text:"C. Customers do not think of buying until reminded - e.g. insurance, funeral services",correct:true},{text:"D. Are cheap",correct:false}]},
+{question:"Durable products are products that?",answers:[{text:"A. Last for a short time",correct:false},{text:"B. Are consumed at once",correct:false},{text:"C. Are perishable",correct:false},{text:"D. Last long and are used repeatedly - e.g. car, fridge",correct:true}]},
+{question:"Non-durable products are?",answers:[{text:"A. Cars",correct:false},{text:"B. Houses",correct:false},{text:"C. Machines",correct:false},{text:"D. Products consumed quickly - e.g. food, soap",correct:true}]},
+{question:"Marketing mix is?",answers:[{text:"A. Only price",correct:false},{text:"B. Only product",correct:false},{text:"C. The combination of controllable variables a firm uses to satisfy customers",correct:true},{text:"D. Only promotion",correct:false}]},
+{question:"The 4Ps of marketing mix are?",answers:[{text:"A. People, Process, Place, Price",correct:false},{text:"B. Product, Profit, Place, People",correct:false},{text:"C. Product, Price, Place, Promotion",correct:true},{text:"D. Product, Price, People, Profit",correct:false}]},
+{question:"Product in marketing mix refers to?",answers:[{text:"A. Price charged",correct:false},{text:"B. Where goods are sold",correct:false},{text:"C. Advertising",correct:false},{text:"D. The good or service offered - quality, design, packaging, branding",correct:true}]},
+{question:"Price in marketing mix refers to?",answers:[{text:"A. Place of sale",correct:false},{text:"B. Advertising",correct:false},{text:"C. Amount customers pay for product",correct:true},{text:"D. Packaging",correct:false}]},
+{question:"Place in marketing mix refers to?",answers:[{text:"A. Price",correct:false},{text:"B. Promotion",correct:false},{text:"C. Distribution - how product gets to customers",correct:true},{text:"D. Product design",correct:false}]},
+{question:"Promotion in marketing mix refers to?",answers:[{text:"A. Packaging",correct:false},{text:"B. Pricing",correct:false},{text:"C. Distribution",correct:false},{text:"D. Communication to inform and persuade customers - advertising, sales promotion",correct:true}]},
+{question:"Which is an element of promotion?",answers:[{text:"A. Packaging",correct:false},{text:"B. Pricing",correct:false},{text:"C. Advertising",correct:true},{text:"D. Transport",correct:false}]},
+{question:"Branding is part of which P?",answers:[{text:"A. Price",correct:false},{text:"B. Place",correct:false},{text:"C. Product",correct:true},{text:"D. Promotion",correct:false}]},
+{question:"Discount is part of which P?",answers:[{text:"A. Product",correct:false},{text:"B. Place",correct:false},{text:"C. Price",correct:true},{text:"D. Promotion",correct:false}]},
+{question:"A channel of distribution is part of which P?",answers:[{text:"A. Product",correct:false},{text:"B. Price",correct:false},{text:"C. Promotion",correct:false},{text:"D. Place",correct:true}]},
+{question:"Marketing environment is?",answers:[{text:"A. The factory only",correct:false},{text:"B. The shop only",correct:false},{text:"C. All forces inside and outside the firm that affect marketing",correct:true},{text:"D. The market only",correct:false}]},
+{question:"Micro-environment includes?",answers:[{text:"A. Culture and economy",correct:false},{text:"B. Government and technology",correct:false},{text:"C. Forces close to the firm - suppliers, customers, competitors, intermediaries",correct:true},{text:"D. Weather only",correct:false}]},
+{question:"Macro-environment includes?",answers:[{text:"A. Suppliers",correct:false},{text:"B. Customers",correct:false},{text:"C. Competitors",correct:false},{text:"D. Broad forces - political, economic, social, technological, legal, environmental",correct:true}]},
+{question:"Which is a micro-environment factor?",answers:[{text:"A. Inflation",correct:false},{text:"B. Government law",correct:false},{text:"C. Suppliers",correct:true},{text:"D. Culture",correct:false}]},
+{question:"Which is a macro-environment factor?",answers:[{text:"A. Middlemen",correct:false},{text:"B. Publics",correct:false},{text:"C. Competitors",correct:false},{text:"D. Technology and economy",correct:true}]},
+{question:"Suppliers affect marketing because they provide?",answers:[{text:"A. Customers",correct:false},{text:"B. Money",correct:false},{text:"C. Raw materials and inputs for production",correct:true},{text:"D. Advertising",correct:false}]},
+{question:"Competitors affect marketing because they?",answers:[{text:"A. Supply raw materials",correct:false},{text:"B. Buy products",correct:false},{text:"C. Offer similar products and fight for same customers",correct:true},{text:"D. Make laws",correct:false}]},
+{question:"Economic environment affects marketing through?",answers:[{text:"A. Culture",correct:false},{text:"B. Religion",correct:false},{text:"C. Income, inflation, unemployment and purchasing power",correct:true},{text:"D. Weather",correct:false}]},
+{question:"Political / legal environment includes?",answers:[{text:"A. Beliefs",correct:false},{text:"B. Technology",correct:false},{text:"C. Government policies, laws and regulations",correct:true},{text:"D. Fashion",correct:false}]},
+{question:"Socio-cultural environment includes?",answers:[{text:"A. Laws",correct:false},{text:"B. Inflation",correct:false},{text:"C. Values, beliefs, customs, lifestyle of people",correct:true},{text:"D. Machines",correct:false}]},
+{question:"Technological environment affects marketing by?",answers:[{text:"A. Changing laws",correct:false},{text:"B. Changing culture",correct:false},{text:"C. Creating new products, new ways of selling e.g. online marketing",correct:true},{text:"D. Changing income",correct:false}]},
+{question:"A market is?",answers:[{text:"A. A shop only",correct:false},{text:"B. A place only",correct:false},{text:"C. A group of buyers and sellers coming together to exchange goods",correct:true},{text:"D. A factory",correct:false}]},
+{question:"What do markets do? Markets?",answers:[{text:"A. Stop trade",correct:false},{text:"B. Hide goods",correct:false},{text:"C. Increase prices",correct:false},{text:"D. Bring buyers and sellers together for exchange",correct:true}]},
+{question:"Markets help to determine?",answers:[{text:"A. Colour of goods",correct:false},{text:"B. Shape of goods",correct:false},{text:"C. Price through demand and supply",correct:true},{text:"D. Name of goods",correct:false}]},
+{question:"Markets provide information about?",answers:[{text:"A. Weather only",correct:false},{text:"B. Politics only",correct:false},{text:"C. What to produce, how much and at what price",correct:true},{text:"D. Nothing",correct:false}]},
+{question:"Markets encourage?",answers:[{text:"A. Laziness",correct:false},{text:"B. Scarcity",correct:false},{text:"C. Competition and better quality",correct:true},{text:"D. Monopoly only",correct:false}]},
+{question:"Markets help in distribution by?",answers:[{text:"A. Keeping goods in factory",correct:false},{text:"B. Destroying goods",correct:false},{text:"C. Making goods available where and when needed",correct:true},{text:"D. Stopping transport",correct:false}]},
+{question:"Which is a function of markets?",answers:[{text:"A. To create unemployment",correct:false},{text:"B. To hide products",correct:false},{text:"C. To allocate resources and satisfy wants",correct:true},{text:"D. To increase scarcity",correct:false}]},
+{question:"Marketing research is?",answers:[{text:"A. Selling",correct:false},{text:"B. Advertising",correct:false},{text:"C. Gathering information about customers and market",correct:true},{text:"D. Producing goods",correct:false}]},
+{question:"Customer satisfaction means?",answers:[{text:"A. Customer is cheated",correct:false},{text:"B. Customer pays high price",correct:false},{text:"C. Product meets or exceeds customer expectation",correct:true},{text:"D. Customer complains",correct:false}]},
+{question:"Customer value is?",answers:[{text:"A. Price only",correct:false},{text:"B. Cost only",correct:false},{text:"C. Benefit received minus cost paid",correct:true},{text:"D. Advertising cost",correct:false}]},
+{question:"Exchange in marketing requires?",answers:[{text:"A. One party only",correct:false},{text:"B. No value",correct:false},{text:"C. Two or more parties, something of value, willingness to exchange",correct:true},{text:"D. Force",correct:false}]},
+{question:"Which is an example of a service product?",answers:[{text:"A. Bread",correct:false},{text:"B. Car",correct:false},{text:"C. Haircut, banking, teaching",correct:true},{text:"D. Soap",correct:false}]},
+{question:"Which is an example of an industrial product?",answers:[{text:"A. Toothpaste",correct:false},{text:"B. Bread",correct:false},{text:"C. Clothes",correct:false},{text:"D. Raw materials, machinery, factory equipment",correct:true}]},
+{question:"Packaging is important because it?",answers:[{text:"A. Increases cost only",correct:false},{text:"B. Hides product",correct:false},{text:"C. Protects, preserves and attracts customers",correct:true},{text:"D. Reduces quality",correct:false}]},
+{question:"A brand is?",answers:[{text:"A. Price tag",correct:false},{text:"B. Shop name",correct:false},{text:"C. Name, symbol or design that identifies a product",correct:true},{text:"D. Packaging only",correct:false}]},
+{question:"Pricing affects?",answers:[{text:"A. Nothing",correct:false},{text:"B. Only production",correct:false},{text:"C. Demand, sales and profit",correct:true},{text:"D. Only packaging",correct:false}]},
+{question:"If price is too high, demand will likely?",answers:[{text:"A. Increase",correct:false},{text:"B. Stay same",correct:false},{text:"C. Fall",correct:true},{text:"D. Disappear completely always",correct:false}]},
+{question:"If price is too low, profit may?",answers:[{text:"A. Increase always",correct:false},{text:"B. Stay same",correct:false},{text:"C. Fall or business may run at loss",correct:true},{text:"D. Not be affected",correct:false}]},
+{question:"Direct channel of distribution is?",answers:[{text:"A. Producer - Wholesaler - Retailer - Consumer",correct:false},{text:"B. Producer - Wholesaler - Consumer",correct:false},{text:"C. Producer - Retailer - Consumer",correct:false},{text:"D. Producer - Consumer, no middleman",correct:true}]},
+{question:"Middlemen in marketing are?",answers:[{text:"A. Producers",correct:false},{text:"B. Consumers",correct:false},{text:"C. Wholesalers and retailers who help move goods",correct:true},{text:"D. Farmers",correct:false}]},
+{question:"Personal selling is?",answers:[{text:"A. Advertising on TV",correct:false},{text:"B. Selling on radio",correct:false},{text:"C. Face-to-face presentation to persuade a customer to buy",correct:true},{text:"D. Selling online",correct:false}]},
+{question:"Sales promotion includes?",answers:[{text:"A. Advertising only",correct:false},{text:"B. Personal selling only",correct:false},{text:"C. Samples, discounts, coupons, free gifts to boost sales",correct:true},{text:"D. Pricing only",correct:false}]},
+{question:"Public relations in marketing aims to?",answers:[{text:"A. Sell directly",correct:false},{text:"B. Increase price",correct:false},{text:"C. Build good image and relationship with public",correct:true},{text:"D. Distribute goods",correct:false}]},
+{question:"The 7Ps for services add?",answers:[{text:"A. Product, Price, Place",correct:false},{text:"B. Promotion, Profit, People",correct:false},{text:"C. People, Process, Physical evidence to the 4Ps",correct:true},{text:"D. Packaging, Branding, Labelling",correct:false}]},
+{question:"Which is an internal environment factor?",answers:[{text:"A. Government",correct:false},{text:"B. Competitors",correct:false},{text:"C. Company workers, management and resources - controllable by firm",correct:true},{text:"D. Economy",correct:false}]},
+{question:"Which is an external environment factor?",answers:[{text:"A. Workers",correct:false},{text:"B. Management",correct:false},{text:"C. Finance inside firm",correct:false},{text:"D. Government policy, competitors, customers - outside firm control",correct:true}]},
+{question:"Marketing helps to bridge gap between?",answers:[{text:"A. Teacher and student",correct:false},{text:"B. Farmer and miner",correct:false},{text:"C. Producer and consumer in time, place and possession",correct:true},{text:"D. Buyer and buyer",correct:false}]},
+{question:"Time utility in marketing is created by?",answers:[{text:"A. Transport",correct:false},{text:"B. Advertising",correct:false},{text:"C. Warehousing / storage - making goods available when needed",correct:true},{text:"D. Pricing",correct:false}]},
+{question:"Place utility is created by?",answers:[{text:"A. Storage",correct:false},{text:"B. Advertising",correct:false},{text:"C. Transport - moving goods to where needed",correct:true},{text:"D. Packaging",correct:false}]},
+{question:"Possession utility is created by?",answers:[{text:"A. Transport",correct:false},{text:"B. Storage",correct:false},{text:"C. Buying and selling / exchange - transferring ownership",correct:true},{text:"D. Production",correct:false}]},
+{question:"Form utility is created by?",answers:[{text:"A. Marketing",correct:false},{text:"B. Transport",correct:false},{text:"C. Production - changing raw materials to finished goods",correct:true},{text:"D. Storage",correct:false}]},
+{question:"A need is?",answers:[{text:"A. A want",correct:false},{text:"B. A luxury",correct:false},{text:"C. A basic requirement for survival - food, shelter, clothing",correct:true},{text:"D. A desire for a car",correct:false}]},
+{question:"A want is?",answers:[{text:"A. Basic need",correct:false},{text:"B. Food",correct:false},{text:"C. A desire for a specific product to satisfy a need, shaped by culture",correct:true},{text:"D. Shelter",correct:false}]},
+{question:"Demand in marketing means?",answers:[{text:"A. Want only",correct:false},{text:"B. Desire only",correct:false},{text:"C. Want backed by ability and willingness to pay",correct:true},{text:"D. Need only",correct:false}]},
+{question:"Segmentation in marketing is?",answers:[{text:"A. Selling to everyone same way",correct:false},{text:"B. Producing one product",correct:false},{text:"C. Dividing market into groups with similar needs",correct:true},{text:"D. Increasing price",correct:false}]},
+{question:"Target market is?",answers:[{text:"A. All people",correct:false},{text:"B. Competitors",correct:false},{text:"C. Specific group a firm aims to serve",correct:true},{text:"D. Suppliers",correct:false}]},
+{question:"Which is a basis for segmentation?",answers:[{text:"A. Colour",correct:false},{text:"B. Size of shop",correct:false},{text:"C. Age, income, location, lifestyle",correct:true},{text:"D. Name of firm",correct:false}]},
+{question:"Marketing helps in national development by?",answers:[{text:"A. Reducing trade",correct:false},{text:"B. Creating scarcity",correct:false},{text:"C. Increasing production, employment, government revenue and living standard",correct:true},{text:"D. Closing markets",correct:false}]},
+{question:"Which of these is a marketing activity?",answers:[{text:"A. Mining",correct:false},{text:"B. Farming",correct:false},{text:"C. Pricing, advertising, distribution and research",correct:true},{text:"D. Construction",correct:false}]},
+{question:"A marketer is a person who?",answers:[{text:"A. Produces goods",correct:false},{text:"B. Mines minerals",correct:false},{text:"C. Carries out marketing activities to satisfy customers",correct:true},{text:"D. Buys for personal use",correct:false}]},
+{question:"The ultimate goal of marketing is?",answers:[{text:"A. To produce more",correct:false},{text:"B. To advertise more",correct:false},{text:"C. To sell more",correct:false},{text:"D. To satisfy customers at a profit",correct:true}]},
+{question:"Which concept says 'the customer is king'?",answers:[{text:"A. Production concept",correct:false},{text:"B. Product concept",correct:false},{text:"C. Selling concept",correct:false},{text:"D. Marketing concept",correct:true}]},
+{question:"In a market, price is determined by?",answers:[{text:"A. Government only",correct:false},{text:"B. Producer only",correct:false},{text:"C. Interaction of demand and supply",correct:true},{text:"D. Buyer only",correct:false}]},
+{question:"Markets do all these EXCEPT?",answers:[{text:"A. Bring buyers and sellers together",correct:false},{text:"B. Determine price",correct:false},{text:"C. Provide information",correct:false},{text:"D. Stop competition and create scarcity",correct:true}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Marketing_SS1',st.value);localStorage.setItem('Class_Marketing_SS1',cl.value);localStorage.setItem('Score_Marketing_SS1',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

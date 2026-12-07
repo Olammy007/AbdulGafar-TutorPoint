@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS3 CRS CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS3 CRS - First Term CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS3A" value="SS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"Civic responsibility is?",answers:[{text:"A. Duties and actions expected of citizens for well-being of society",correct:true},{text:"B. Rights only",correct:false},{text:"C. Government work only",correct:false},{text:"D. Paying tax only",correct:false}]},
+{question:"Which is an example of civic responsibility?",answers:[{text:"A. Stealing",correct:false},{text:"B. Obedience to laws",correct:true},{text:"C. Disrespecting flag",correct:false},{text:"D. Avoiding tax",correct:false}]},
+{question:"Payment of taxes helps government to provide?",answers:[{text:"A. Private cars",correct:false},{text:"B. Roads, hospitals, schools",correct:true},{text:"C. Parties",correct:false},{text:"D. Foreign trips",correct:false}]},
+{question:"Voting is important because it enables citizens to?",answers:[{text:"A. Choose responsible leaders and hold them accountable",correct:true},{text:"B. Avoid work",correct:false},{text:"C. Get money",correct:false},{text:"D. Break laws",correct:false}]},
+{question:"Respect for national symbols includes respecting?",answers:[{text:"A. Foreign flag",correct:false},{text:"B. Party flag",correct:false},{text:"C. National flag, anthem, pledge and currency",correct:true},{text:"D. School uniform only",correct:false}]},
+{question:"In Romans 13:1-7, Paul teaches Christians to?",answers:[{text:"A. Disobey authorities",correct:false},{text:"B. Respect governing authorities because they maintain order",correct:true},{text:"C. Avoid tax",correct:false},{text:"D. Rebel",correct:false}]},
+{question:"According to Romans 13, a Christian should?",answers:[{text:"A. Pay taxes and give respect and honour",correct:true},{text:"B. Refuse to pay tax",correct:false},{text:"C. Disrespect leaders",correct:false},{text:"D. Break laws",correct:false}]},
+{question:"Acts 5:29 teaches that?",answers:[{text:"A. Obey man always",correct:false},{text:"B. Obedience to God takes priority when human authority requires sin",correct:true},{text:"C. Disobey all laws",correct:false},{text:"D. Government is supreme",correct:false}]},
+{question:"In Matthew 22:21, Jesus taught?",answers:[{text:"A. Do not pay tax",correct:false},{text:"B. Give to Caesar what belongs to Caesar and to God what belongs to God",correct:true},{text:"C. Pay tax to God only",correct:false},{text:"D. Avoid Caesar",correct:false}]},
+{question:"1 Timothy 2:1-2 encourages Christians to?",answers:[{text:"A. Curse leaders",correct:false},{text:"B. Pray for leaders / those in authority",correct:true},{text:"C. Ignore leaders",correct:false},{text:"D. Fight leaders",correct:false}]},
+{question:"A Christian citizen in Nigeria should?",answers:[{text:"A. Reject corruption and obey traffic regulations",correct:true},{text:"B. Offer bribes",correct:false},{text:"C. Evade tax",correct:false},{text:"D. Disrespect institutions",correct:false}]},
+{question:"Civic responsibility promotes national unity through?",answers:[{text:"A. Community service and respect for symbols",correct:true},{text:"B. Tribalism",correct:false},{text:"C. Corruption",correct:false},{text:"D. Disobedience",correct:false}]},
+{question:"HIV means?",answers:[{text:"A. Human Immune Virus",correct:false},{text:"B. Human Immunodeficiency Virus",correct:true},{text:"C. Human Infection Virus",correct:false},{text:"D. Human Immunity Virus",correct:false}]},
+{question:"AIDS means?",answers:[{text:"A. Acquired Immune Deficiency Syndrome",correct:false},{text:"B. Acquired Immunodeficiency Syndrome",correct:true},{text:"C. Advanced Immune Disease Syndrome",correct:false},{text:"D. Acquired Infection Disease Syndrome",correct:false}]},
+{question:"HIV attacks mainly?",answers:[{text:"A. Red blood cells",correct:false},{text:"B. CD4 / T-cells of immune system",correct:true},{text:"C. Brain only",correct:false},{text:"D. Bones",correct:false}]},
+{question:"AIDS describes?",answers:[{text:"A. Early stage of HIV",correct:false},{text:"B. Advanced stage where immune system is severely weakened",correct:true},{text:"C. Cure stage",correct:false},{text:"D. No infection",correct:false}]},
+{question:"HIV can be transmitted through?",answers:[{text:"A. Hugging",correct:false},{text:"B. Unprotected sexual intercourse",correct:true},{text:"C. Mosquito bites",correct:false},{text:"D. Sharing toilet",correct:false}]},
+{question:"HIV can be transmitted through?",answers:[{text:"A. Sharing infected needles / sharp instruments",correct:true},{text:"B. Sharing food",correct:false},{text:"C. Handshake",correct:false},{text:"D. Coughing",correct:false}]},
+{question:"Mother-to-child transmission can occur during?",answers:[{text:"A. Playing",correct:false},{text:"B. Pregnancy, childbirth or breastfeeding",correct:true},{text:"C. School",correct:false},{text:"D. Sleeping",correct:false}]},
+{question:"HIV can be transmitted through?",answers:[{text:"A. Infected blood transfusion",correct:true},{text:"B. Kissing on cheek",correct:false},{text:"C. Sharing clothes",correct:false},{text:"D. Swimming",correct:false}]},
+{question:"1 Corinthians 6:18-20 teaches believers to?",answers:[{text:"A. Enjoy immorality",correct:false},{text:"B. Flee sexual immorality and honour body as temple of Holy Spirit",correct:true},{text:"C. Ignore body",correct:false},{text:"D. Commit sin",correct:false}]},
+{question:"Hebrews 13:4 emphasizes?",answers:[{text:"A. Dishonour of marriage",correct:false},{text:"B. Honour of marriage and sexual purity",correct:true},{text:"C. Divorce",correct:false},{text:"D. Fornication",correct:false}]},
+{question:"Genesis 2:24 teaches about?",answers:[{text:"A. Polygamy",correct:false},{text:"B. Marriage - man leaving parents to join wife",correct:true},{text:"C. Divorce",correct:false},{text:"D. Single life",correct:false}]},
+{question:"1 Thessalonians 4:3-5 teaches?",answers:[{text:"A. Sexual freedom",correct:false},{text:"B. God's will is sanctification - abstain from sexual immorality",correct:true},{text:"C. Enjoy sin",correct:false},{text:"D. No control",correct:false}]},
+{question:"A consequence of immoral living is?",answers:[{text:"A. Good reputation",correct:false},{text:"B. Sexually transmitted infections",correct:true},{text:"C. Long life",correct:false},{text:"D. Peace",correct:false}]},
+{question:"Immoral living can lead to?",answers:[{text:"A. Unwanted pregnancy",correct:true},{text:"B. Good grades",correct:false},{text:"C. Strong family",correct:false},{text:"D. Honour",correct:false}]},
+{question:"Immoral living can cause?",answers:[{text:"A. Broken relationships and social stigma",correct:true},{text:"B. Success",correct:false},{text:"C. Wealth",correct:false},{text:"D. Joy",correct:false}]},
+{question:"A preventive measure against HIV is?",answers:[{text:"A. Sharing needles",correct:false},{text:"B. Abstinence",correct:true},{text:"C. Unprotected sex",correct:false},{text:"D. Multiple partners",correct:false}]},
+{question:"Faithfulness within marriage helps prevent?",answers:[{text:"A. HIV/AIDS",correct:true},{text:"B. Malaria",correct:false},{text:"C. Typhoid",correct:false},{text:"D. Cholera",correct:false}]},
+{question:"Proper screening of blood helps prevent HIV through?",answers:[{text:"A. Sex",correct:false},{text:"B. Transfusion",correct:true},{text:"C. Breastfeeding",correct:false},{text:"D. Needles",correct:false}]},
+{question:"Which is a MYTH about HIV?",answers:[{text:"A. HIV is transmitted by sex",correct:false},{text:"B. HIV is transmitted by mosquito bites",correct:true},{text:"C. HIV is transmitted by blood",correct:false},{text:"D. HIV is transmitted by needles",correct:false}]},
+{question:"Fact: HIV is NOT transmitted through?",answers:[{text:"A. Sex",correct:false},{text:"B. Casual contact like hugging or sharing toilets",correct:true},{text:"C. Blood",correct:false},{text:"D. Mother to child",correct:false}]},
+{question:"Fact: HIV is NOT?",answers:[{text:"A. A virus",correct:false},{text:"B. A curse from God or witchcraft",correct:true},{text:"C. Attacking immune system",correct:false},{text:"D. Transmitted sexually",correct:false}]},
+{question:"A person with HIV can be identified by appearance?",answers:[{text:"A. Yes always",correct:false},{text:"B. No - cannot be identified by appearance alone",correct:true},{text:"C. Yes by face",correct:false},{text:"D. Yes by weight only",correct:false}]},
+{question:"HIV is necessarily an immediate death sentence?",answers:[{text:"A. Yes",correct:false},{text:"B. No - treatment can help live long productive life",correct:true},{text:"C. Yes in all cases",correct:false},{text:"D. Yes without prayer",correct:false}]},
+{question:"Effect of HIV on individual includes?",answers:[{text:"A. Strong immune system",correct:false},{text:"B. Weakened immune system and psychological distress",correct:true},{text:"C. Wealth",correct:false},{text:"D. Popularity",correct:false}]},
+{question:"Effect of HIV on family includes?",answers:[{text:"A. Financial difficulties and orphanhood",correct:true},{text:"B. More income",correct:false},{text:"C. Less expenses",correct:false},{text:"D. Happiness",correct:false}]},
+{question:"Effect of HIV on society includes?",answers:[{text:"A. Loss of workforce and increased healthcare demands",correct:true},{text:"B. More workers",correct:false},{text:"C. Less pressure",correct:false},{text:"D. Higher life expectancy",correct:false}]},
+{question:"Christian response to people living with HIV should be?",answers:[{text:"A. Judgment and stigma",correct:false},{text:"B. Compassion, care and opposition to stigma",correct:true},{text:"C. Rejection",correct:false},{text:"D. Isolation",correct:false}]},
+{question:"Example of Christian compassion is?",answers:[{text:"A. Priest and Levite",correct:false},{text:"B. Good Samaritan",correct:true},{text:"C. Rich fool",correct:false},{text:"D. Prodigal son's brother",correct:false}]},
+{question:"1 Corinthians 6:19-20 teaches body is?",answers:[{text:"A. Our own property",correct:false},{text:"B. Temple of Holy Spirit",correct:true},{text:"C. Useless",correct:false},{text:"D. For sin",correct:false}]},
+{question:"1 Corinthians 10:31 teaches to glorify God in?",answers:[{text:"A. Church only",correct:false},{text:"B. Everything we do",correct:true},{text:"C. Prayer only",correct:false},{text:"D. Eating only",correct:false}]},
+{question:"Independence means?",answers:[{text:"A. Depending on others",correct:false},{text:"B. Ability to manage affairs, make decisions and provide for needs without being controlled",correct:true},{text:"C. Being alone",correct:false},{text:"D. Rejecting God",correct:false}]},
+{question:"Self-reliance means?",answers:[{text:"A. Depending on others",correct:false},{text:"B. Depending on oneself while accepting responsibility for actions and welfare",correct:true},{text:"C. Laziness",correct:false},{text:"D. Begging",correct:false}]},
+{question:"A form of self-reliance is?",answers:[{text:"A. Financial independence",correct:true},{text:"B. Financial dependence",correct:false},{text:"C. Begging",correct:false},{text:"D. Laziness",correct:false}]},
+{question:"Self-actualization is?",answers:[{text:"A. Realization of talents, abilities and potential",correct:true},{text:"B. Depending on others",correct:false},{text:"C. Being rich",correct:false},{text:"D. Being famous",correct:false}]},
+{question:"A way to achieve self-actualization is?",answers:[{text:"A. Discover talents and acquire skills",correct:true},{text:"B. Laziness",correct:false},{text:"C. Copy others",correct:false},{text:"D. Avoid work",correct:false}]},
+{question:"Self-actualization requires?",answers:[{text:"A. Hard work, discipline and goal setting",correct:true},{text:"B. Idleness",correct:false},{text:"C. Cheating",correct:false},{text:"D. Begging",correct:false}]},
+{question:"Joseph demonstrated self-reliance by using?",answers:[{text:"A. His father's wealth",correct:false},{text:"B. Administrative and interpretative abilities with integrity",correct:true},{text:"C. Magic",correct:false},{text:"D. Stealing",correct:false}]},
+{question:"Paul supported his ministry by working as?",answers:[{text:"A. Fisherman",correct:false},{text:"B. Tentmaker",correct:true},{text:"C. Farmer",correct:false},{text:"D. Tax collector",correct:false}]},
+{question:"The Virtuous Woman demonstrated?",answers:[{text:"A. Laziness",correct:false},{text:"B. Enterprise, wisdom, management and industry",correct:true},{text:"C. Dependence",correct:false},{text:"D. Idleness",correct:false}]},
+{question:"Parable of Talents (Matthew 25:14-30) teaches?",answers:[{text:"A. Hide talents",correct:false},{text:"B. Use God-given talents faithfully and productively",correct:true},{text:"C. Bury talents",correct:false},{text:"D. Fear to use talents",correct:false}]},
+{question:"Proverbs 3:5-6 teaches?",answers:[{text:"A. Trust in self only",correct:false},{text:"B. Trust in Lord and acknowledge Him",correct:true},{text:"C. Reject God",correct:false},{text:"D. Depend on man",correct:false}]},
+{question:"Christian self-reliance does NOT mean?",answers:[{text:"A. Using abilities",correct:false},{text:"B. Rejecting God",correct:true},{text:"C. Depending on God",correct:false},{text:"D. Working hard",correct:false}]},
+{question:"Labour is?",answers:[{text:"A. Resting",correct:false},{text:"B. Physical or mental effort used to produce goods or services",correct:true},{text:"C. Sleeping",correct:false},{text:"D. Playing",correct:false}]},
+{question:"Dignity of labour means?",answers:[{text:"A. Only white-collar jobs are honourable",correct:false},{text:"B. All honest work is honourable regardless of status or salary",correct:true},{text:"C. Only rich jobs matter",correct:false},{text:"D. Farming is shameful",correct:false}]},
+{question:"Genesis 2:15 shows Adam?",answers:[{text:"A. Resting in Eden",correct:false},{text:"B. Working and caring for Garden of Eden",correct:true},{text:"C. Sleeping",correct:false},{text:"D. Begging",correct:false}]},
+{question:"Bible teaches about work that?",answers:[{text:"A. Work is curse only",correct:false},{text:"B. Work is part of God's original plan; God Himself is worker",correct:true},{text:"C. Idleness is good",correct:false},{text:"D. Work is for poor only",correct:false}]},
+{question:"Importance of dignity of labour includes?",answers:[{text:"A. Gives self-worth and promotes independence",correct:true},{text:"B. Encourages laziness",correct:false},{text:"C. Promotes crime",correct:false},{text:"D. Causes poverty",correct:false}]},
+{question:"Consequence of idleness is?",answers:[{text:"A. Wealth",correct:false},{text:"B. Poverty and dependence",correct:true},{text:"C. Success",correct:false},{text:"D. Honour",correct:false}]},
+{question:"Idleness can lead to?",answers:[{text:"A. Gossip and vulnerability to crime",correct:true},{text:"B. Productivity",correct:false},{text:"C. Independence",correct:false},{text:"D. Good character",correct:false}]},
+{question:"Dignity of labour in Nigeria discourages?",answers:[{text:"A. Honest work",correct:false},{text:"B. Desire for quick and dishonest wealth",correct:true},{text:"C. Farming",correct:false},{text:"D. Trading",correct:false}]},
+{question:"Corruption is?",answers:[{text:"A. Honest conduct",correct:false},{text:"B. Dishonest conduct involving abuse of entrusted power for personal gain",correct:true},{text:"C. Hard work",correct:false},{text:"D. Integrity",correct:false}]},
+{question:"A form of corruption is?",answers:[{text:"A. Honesty",correct:false},{text:"B. Bribery",correct:true},{text:"C. Integrity",correct:false},{text:"D. Diligence",correct:false}]},
+{question:"Embezzlement is?",answers:[{text:"A. Stealing public funds",correct:true},{text:"B. Paying tax",correct:false},{text:"C. Working hard",correct:false},{text:"D. Helping poor",correct:false}]},
+{question:"Nepotism is?",answers:[{text:"A. Giving jobs to most qualified",correct:false},{text:"B. Giving jobs to family/friends due to favouritism",correct:true},{text:"C. Fair recruitment",correct:false},{text:"D. Merit",correct:false}]},
+{question:"Extortion is?",answers:[{text:"A. Giving freely",correct:false},{text:"B. Forcing someone to give money by threat / abuse of power",correct:true},{text:"C. Paying tax",correct:false},{text:"D. Charity",correct:false}]},
+{question:"Effect of corruption is?",answers:[{text:"A. Increases poverty and weakens public services",correct:true},{text:"B. Improves infrastructure",correct:false},{text:"C. Encourages investment",correct:false},{text:"D. Builds trust",correct:false}]},
+{question:"Corruption erodes?",answers:[{text:"A. Rule of law and public trust",correct:true},{text:"B. Poverty",correct:false},{text:"C. Inequality",correct:false},{text:"D. Crime",correct:false}]},
+{question:"Exodus 23:8 condemns?",answers:[{text:"A. Prayer",correct:false},{text:"B. Bribery - it blinds the wise",correct:true},{text:"C. Honesty",correct:false},{text:"D. Justice",correct:false}]},
+{question:"Amos 5:12 condemns?",answers:[{text:"A. Injustice and bribery against poor",correct:true},{text:"B. Prayer",correct:false},{text:"C. Charity",correct:false},{text:"D. Worship",correct:false}]},
+{question:"Micah 6:11 condemns?",answers:[{text:"A. Honest business",correct:false},{text:"B. Dishonest business practices / deceitful scales",correct:true},{text:"C. Prayer",correct:false},{text:"D. Farming",correct:false}]},
+{question:"Proverbs 17:23 condemns?",answers:[{text:"A. Bribery in secret to pervert justice",correct:true},{text:"B. Giving gifts",correct:false},{text:"C. Charity",correct:false},{text:"D. Honesty",correct:false}]},
+{question:"Luke 3:12-14 teaches tax collectors / soldiers against?",answers:[{text:"A. Extortion and dishonest gain - collect no more than required",correct:true},{text:"B. Collecting tax",correct:false},{text:"C. Working",correct:false},{text:"D. Praying",correct:false}]},
+{question:"Christian response to corruption includes?",answers:[{text:"A. Give bribes",correct:false},{text:"B. Refuse to give or receive bribes, maintain integrity",correct:true},{text:"C. Join corruption",correct:false},{text:"D. Keep quiet",correct:false}]},
+{question:"Forgiveness is?",answers:[{text:"A. Forgetting completely",correct:false},{text:"B. Deliberate decision to release resentment and desire for revenge",correct:true},{text:"C. Excusing wrongdoing",correct:false},{text:"D. Removing consequences always",correct:false}]},
+{question:"Forgiveness does NOT necessarily mean?",answers:[{text:"A. Releasing bitterness",correct:false},{text:"B. Forgetting",correct:true},{text:"C. Choosing to forgive",correct:false},{text:"D. Letting go of revenge",correct:false}]},
+{question:"Colossians 3:13 teaches forgive because?",answers:[{text:"A. People deserve it",correct:false},{text:"B. God has forgiven us",correct:true},{text:"C. To forget",correct:false},{text:"D. To be weak",correct:false}]},
+{question:"'Seventy times seven' in Matthew 18:21-22 means?",answers:[{text:"A. Forgive 490 times only",correct:false},{text:"B. Unlimited forgiveness",correct:true},{text:"C. Forgive 7 times",correct:false},{text:"D. Forgive 70 times",correct:false}]},
+{question:"Matthew 6:14-15 connects forgiveness with?",answers:[{text:"A. Our relationship with God - God forgives us as we forgive others",correct:true},{text:"B. Wealth",correct:false},{text:"C. Power",correct:false},{text:"D. Fame",correct:false}]},
+{question:"Parable of Prodigal Son (Luke 15:11-32) shows father demonstrating?",answers:[{text:"A. Anger and rejection",correct:false},{text:"B. Compassion, forgiveness and restoration",correct:true},{text:"C. Punishment",correct:false},{text:"D. Revenge",correct:false}]},
+{question:"Benefit of forgiveness to individual is?",answers:[{text:"A. More bitterness",correct:false},{text:"B. Spiritual freedom and emotional relief",correct:true},{text:"C. Revenge",correct:false},{text:"D. Hatred",correct:false}]},
+{question:"Benefit of forgiveness to society is?",answers:[{text:"A. Cycle of revenge",correct:false},{text:"B. Reconciliation, peace, breaking cycle of revenge",correct:true},{text:"C. War",correct:false},{text:"D. Division",correct:false}]},
+{question:"Perseverance is?",answers:[{text:"A. Giving up quickly",correct:false},{text:"B. Steadfast endurance - continue despite difficulties",correct:true},{text:"C. Laziness",correct:false},{text:"D. Fear",correct:false}]},
+{question:"Job persevered by?",answers:[{text:"A. Cursing God",correct:false},{text:"B. Remaining faithful during severe trials",correct:true},{text:"C. Giving up",correct:false},{text:"D. Complaining",correct:false}]},
+{question:"Joseph persevered by?",answers:[{text:"A. Committing sin",correct:false},{text:"B. Enduring injustice while maintaining integrity",correct:true},{text:"C. Running away",correct:false},{text:"D. Taking revenge",correct:false}]},
+{question:"Paul persevered by?",answers:[{text:"A. Stopping ministry",correct:false},{text:"B. Continuing ministry despite difficulties",correct:true},{text:"C. Denying faith",correct:false},{text:"D. Hiding",correct:false}]},
+{question:"Wealth means?",answers:[{text:"A. Abundance of money, property or valuable possessions",correct:true},{text:"B. Poverty",correct:false},{text:"C. Laziness",correct:false},{text:"D. Sin always",correct:false}]},
+{question:"Bible teaches wealth itself is?",answers:[{text:"A. A sin always",correct:false},{text:"B. Not a sin; danger is love of money / wrong attitude",correct:true},{text:"C. Evil",correct:false},{text:"D. Forbidden",correct:false}]},
+{question:"1 Timothy 6:10 warns that love of money is?",answers:[{text:"A. Root of all evil",correct:true},{text:"B. Good",correct:false},{text:"C. Blessing",correct:false},{text:"D. Wisdom",correct:false}]},
+{question:"Poverty is?",answers:[{text:"A. Having abundance",correct:false},{text:"B. Lacking resources for minimum standard of living",correct:true},{text:"C. Laziness only",correct:false},{text:"D. Wealth",correct:false}]},
+{question:"A cause of poverty is?",answers:[{text:"A. Hard work",correct:false},{text:"B. Laziness, corruption, oppression, natural disasters",correct:true},{text:"C. Generosity",correct:false},{text:"D. Justice",correct:false}]},
+{question:"Proverbs 19:17 teaches?",answers:[{text:"A. Ignore poor",correct:false},{text:"B. Kindness to poor is lending to Lord / charity",correct:true},{text:"C. Oppress poor",correct:false},{text:"D. Hate poor",correct:false}]},
+{question:"Early church response to poverty in Acts 4:32-35 was?",answers:[{text:"A. Selfishness",correct:false},{text:"B. Communal care - sharing possessions, no one in need",correct:true},{text:"C. Hoarding",correct:false},{text:"D. Ignoring poor",correct:false}]},
+{question:"Biblical response to poverty also includes?",answers:[{text:"A. Justice - addressing systems that worsen poverty",correct:true},{text:"B. Oppression",correct:false},{text:"C. Corruption",correct:false},{text:"D. Laziness",correct:false}]},
+{question:"A civic responsibility students can practise in school is?",answers:[{text:"A. Littering",correct:false},{text:"B. Keeping school clean, obeying rules, respecting prefects",correct:true},{text:"C. Bullying",correct:false},{text:"D. Cheating",correct:false}]},
+{question:"Which is NOT a civic responsibility?",answers:[{text:"A. Voting",correct:false},{text:"B. Paying tax",correct:false},{text:"C. Assisting law enforcement",correct:false},{text:"D. Evading tax and breaking laws",correct:true}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_CRS_SS3',st.value);localStorage.setItem('Class_CRS_SS3',cl.value);localStorage.setItem('Score_CRS_SS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

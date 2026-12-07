@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS3 Chemistry CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS3 Chemistry - First Term CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS3A" value="SS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"Food chemistry deals with?",answers:[{text:"A. Study of rocks",correct:false},{text:"B. Chemical nature of food substances and their roles in nutrition",correct:true},{text:"C. Study of drugs only",correct:false},{text:"D. Study of air",correct:false}]},
+{question:"General formula of carbohydrates is?",answers:[{text:"A. Cx(H2O)y",correct:true},{text:"B. CnH2n",correct:false},{text:"C. CxHyOz",correct:false},{text:"D. CnH2n+2",correct:false}]},
+{question:"Which is a monosaccharide?",answers:[{text:"A. Sucrose",correct:false},{text:"B. Starch",correct:false},{text:"C. Glucose",correct:true},{text:"D. Maltose",correct:false}]},
+{question:"Fructose is also called?",answers:[{text:"A. Grape sugar",correct:false},{text:"B. Cane sugar",correct:false},{text:"C. Milk sugar",correct:false},{text:"D. Fruit sugar",correct:true}]},
+{question:"Sucrose = ?",answers:[{text:"A. Glucose + Glucose",correct:false},{text:"B. Glucose + Fructose",correct:true},{text:"C. Glucose + Galactose",correct:false},{text:"D. Fructose + Galactose",correct:false}]},
+{question:"Maltose is made of?",answers:[{text:"A. Glucose + Fructose",correct:false},{text:"B. Glucose + Glucose",correct:true},{text:"C. Glucose + Galactose",correct:false},{text:"D. Fructose + Fructose",correct:false}]},
+{question:"Lactose is?",answers:[{text:"A. Glucose + Galactose",correct:true},{text:"B. Glucose + Glucose",correct:false},{text:"C. Glucose + Fructose",correct:false},{text:"D. Galactose + Galactose",correct:false}]},
+{question:"Which is a polysaccharide?",answers:[{text:"A. Sucrose",correct:false},{text:"B. Glucose",correct:false},{text:"C. Starch",correct:true},{text:"D. Lactose",correct:false}]},
+{question:"Starch gives what colour with iodine?",answers:[{text:"A. Red",correct:false},{text:"B. Violet",correct:true},{text:"C. Yellow",correct:false},{text:"D. Blue-black",correct:true}]},
+{question:"1g of carbohydrate yields about?",answers:[{text:"A. 37 kJ",correct:false},{text:"B. 17 kJ / 4 kcal",correct:true},{text:"C. 9 kcal",correct:false},{text:"D. 2 kcal",correct:false}]},
+{question:"Proteins are polymers of?",answers:[{text:"A. Glucose",correct:false},{text:"B. Necleotides",correct:false},{text:"C. Fatty acids",correct:false},{text:"D. Amino acids",correct:true}]},
+{question:"Amino acids are linked by?",answers:[{text:"A. Glycosidic bond",correct:false},{text:"B. Peptide bond",correct:true},{text:"C. Hydrogen bond",correct:false},{text:"D. Ester bond",correct:false}]},
+{question:"Quaternary structure example is?",answers:[{text:"A. Alpha-helix",correct:false},{text:"B. Bet-sheet",correct:false},{text:"C. Primary chain",correct:false},{text:"D. Haemoglobin",correct:true}]},
+{question:"Denaturation of protein means?",answers:[{text:"A. Loss of structure and function due to heat/acid",correct:true},{text:"B. Formation of protein",correct:false},{text:"C. Digestion",correct:false},{text:"D. Synthesis",correct:false}]},
+{question:"Biuret test gives what colour for protein?",answers:[{text:"A. Yellow",correct:false},{text:"B. Blue-black",correct:false},{text:"C. Red",correct:false},{text:"D. Violet",correct:true}]},
+{question:"Xanthoproteic test uses?",answers:[{text:"A. Conc. HNO3 giving yellow colour",correct:true},{text:"B. NaOH",correct:false},{text:"C. Iodine",correct:false},{text:"D. Benedict's",correct:false}]},
+{question:"Fats and oils are esters of glycerol with?",answers:[{text:"A. Amino acids",correct:false},{text:"B. Fatty acids",correct:true},{text:"C. Glucose",correct:false},{text:"D. Alcohols",correct:false}]},
+{question:"Fats are solid at room temperature and rich in?",answers:[{text:"A. Unsaturated fatty acids",correct:false},{text:"B. Saturated fatty acids",correct:true},{text:"C. Proteins",correct:false},{text:"D. Sugars",correct:false}]},
+{question:"Oils are liquid and usually of?",answers:[{text:"A. Animal origin",correct:false},{text:"B. Plant origin",correct:true},{text:"C. Mineral origin",correct:false},{text:"D. Synthetic only",correct:false}]},
+{question:"Saponification is reaction of fat/oil with?",answers:[{text:"A. Acid to give soap",correct:false},{text:"B. Alkali to give soap + glycerol",correct:true},{text:"C. Water to give acid",correct:false},{text:"D. Alcohol",correct:false}]},
+{question:"Hydrogenation of oil produces?",answers:[{text:"A. Soap",correct:false},{text:"B. Margarine",correct:true},{text:"C. Glycerol",correct:false},{text:"D. Ethanol",correct:false}]},
+{question:"Rancidity is due to?",answers:[{text:"A. Oxidation of fats/oils",correct:true},{text:"B. Reduction",correct:false},{text:"C. Hydrolysis",correct:false},{text:"D. Freezing",correct:false}]},
+{question:"Grease spot test is for?",answers:[{text:"A. Proteins",correct:false},{text:"B. Fats and oils",correct:true},{text:"C. Carbohydrates",correct:false},{text:"D. Vitamins",correct:false}]},
+{question:"1g of fat yields about?",answers:[{text:"A. 17 kJ",correct:false},{text:"B. 37 kJ / 9 kcal",correct:true},{text:"C. 4 kcal",correct:false},{text:"D. 10 kJ",correct:false}]},
+{question:"Lack of protein causes?",answers:[{text:"A. Diabetes",correct:false},{text:"B. Kwashiorkor",correct:true},{text:"C. Obesity",correct:false},{text:"D. Rickets",correct:false}]},
+{question:"Excess fat causes?",answers:[{text:"A. Kwashiorkor",correct:false},{text:"B. Obesity and heart disease",correct:true},{text:"C. Diabetes only",correct:false},{text:"D. Anaemia",correct:false}]},
+{question:"Poor utilization of carbohydrate leads to?",answers:[{text:"A. Kwashiorkor",correct:false},{text:"B. Diabetes mellitus",correct:true},{text:"C. Obesity",correct:false},{text:"D. Goitre",correct:false}]},
+{question:"A drug is?",answers:[{text:"A. Chemical substance that modifies normal body functions",correct:true},{text:"B. Food only",correct:false},{text:"C. Poison only",correct:false},{text:"D. Vitamin only",correct:false}]},
+{question:"Morphine is obtained from?",answers:[{text:"A. Cinchona bark",correct:false},{text:"B. Poppy plant",correct:true},{text:"C. Coffee",correct:false},{text:"D. Fish",correct:false}]},
+{question:"Quinine is obtained from?",answers:[{text:"A. Poppy",correct:false},{text:"B. Cinchona bark",correct:true},{text:"C. Tea",correct:false},{text:"D. Cow pancreas",correct:false}]},
+{question:"Insulin is obtained from?",answers:[{text:"A. Plant",correct:false},{text:"B. Pig/cow pancreas",correct:true},{text:"C. Mineral",correct:false},{text:"D. Synthetic only",correct:false}]},
+{question:"An ideal drug should be?",answers:[{text:"A. Highly effective in small doses, minimal side effects",correct:true},{text:"B. Addictive",correct:false},{text:"C. Toxic",correct:false},{text:"D. Unstable",correct:false}]},
+{question:"Aspirin is an example of?",answers:[{text:"A. Antibiotic",correct:false},{text:"B. Vaccine",correct:true},{text:"C. Antimalarial",correct:false},{text:"D. Analgesic",correct:true}]},
+{question:"Penicillin is an example of?",answers:[{text:"A. Analgesic",correct:false},{text:"B. Sedative",correct:false},{text:"C. Antiseptic",correct:false},{text:"D. Antibiotic",correct:true}]},
+{question:"Artemisinin is used as?",answers:[{text:"A. Pain reliever",correct:false},{text:"B. Antimalarial",correct:true},{text:"C. Antibiotic",correct:false},{text:"D. Vaccine",correct:false}]},
+{question:"Dettol is an example of?",answers:[{text:"A. Antiseptic",correct:true},{text:"B. Analgesic",correct:false},{text:"C. Antibiotic",correct:false},{text:"D. Vaccine",correct:false}]},
+{question:"Diazepam (Valium) is a?",answers:[{text:"A. Stimulant",correct:false},{text:"B. Sedative / Tranquilizer",correct:true},{text:"C. Antibiotic",correct:false},{text:"D. Vaccine",correct:false}]},
+{question:"Drug misuse is?",answers:[{text:"A. Deliberate use for pleasure",correct:false},{text:"B. Wrong use of prescribed drugs e.g. not completing dosage",correct:true},{text:"C. Correct use",correct:false},{text:"D. No use",correct:false}]},
+{question:"Drug abuse is?",answers:[{text:"A. Correct use",correct:false},{text:"B. Deliberate excessive use for pleasure",correct:true},{text:"C. Taking vitamins",correct:false},{text:"D. Taking water",correct:false}]},
+{question:"Cocaine is a?",answers:[{text:"A. Depressant",correct:false},{text:"B. Stimulant",correct:true},{text:"C. Narcotic",correct:false},{text:"D. Hallucinogen",correct:false}]},
+{question:"Heroin is a?",answers:[{text:"A. Stimulant",correct:false},{text:"B. Solvent",correct:false},{text:"C. Hallucinogen",correct:false},{text:"D. Narcotic",correct:false}]},
+{question:"LSD is a?",answers:[{text:"A. Hallucinogen",correct:true},{text:"B. Antibiotic",correct:false},{text:"C. Analgesic",correct:false},{text:"D. Vaccine",correct:false}]},
+{question:"The dose makes the poison was coined by?",answers:[{text:"A. Paracelsus",correct:true},{text:"B. Linnaeus",correct:false},{text:"C. Dalton",correct:false},{text:"D. Newton",correct:false}]},
+{question:"Overdose of paracetamol causes?",answers:[{text:"A. Liver failure",correct:true},{text:"B. Kidney stone only",correct:false},{text:"C. Cancer",correct:false},{text:"D. Malaria",correct:false}]},
+{question:"NDLEA stands for?",answers:[{text:"A. National Drug Law Enforcement Agency",correct:true},{text:"B. National Drug Legal Agency",correct:false},{text:"C. Nigeria Drug Law Agency",correct:false},{text:"D. National Development Law Agency",correct:false}]},
+{question:"NAFDAC stands for?",answers:[{text:"A. National Agency for Food and Drug Administration and Control",correct:true},{text:"B. National Food Agency",correct:false},{text:"C. Nigeria Food and Drug Council",correct:false},{text:"D. National Agency for Drugs",correct:false}]},
+{question:"Chemistry is called central science because it connects?",answers:[{text:"A. Physics, biology, agriculture, medicine etc.",correct:true},{text:"B. Only physics",correct:false},{text:"C. Only biology",correct:false},{text:"D. Only maths",correct:false}]},
+{question:"Petrochemical industry is based on?",answers:[{text:"A. Coal only",correct:false},{text:"B. Crude oil and natural gas",correct:true},{text:"C. Wood",correct:false},{text:"D. Water",correct:false}]},
+{question:"Haber process is used to produce?",answers:[{text:"A. Sulphuric acid",correct:false},{text:"B. Ammonia",correct:true},{text:"C. Cement",correct:false},{text:"D. Glass",correct:false}]},
+{question:"Contact process is used for?",answers:[{text:"A. Ammonia",correct:false},{text:"B. Sulphuric acid",correct:true},{text:"C. Nitric acid",correct:false},{text:"D. Urea",correct:false}]},
+{question:"Nylon, terylene are examples of?",answers:[{text:"A. Natural fibres",correct:false},{text:"B. Synthetic fibres",correct:true},{text:"C. Metals",correct:false},{text:"D. Ceramics",correct:false}]},
+{question:"Blast furnace is used for extraction of?",answers:[{text:"A. Aluminium",correct:false},{text:"B. Iron",correct:true},{text:"C. Copper",correct:false},{text:"D. Zinc",correct:false}]},
+{question:"Cement is made by heating?",answers:[{text:"A. Glass and Soda",correct:false},{text:"B. Sand and water",correct:false},{text:"C. Iron and coal",correct:false},{text:"D. Limestone and clay",correct:true}]},
+{question:"Glass is made by fusing?",answers:[{text:"A. Silica, sodium carbonate and calcium oxide",correct:true},{text:"B. Limestone and clay",correct:false},{text:"C. Iron and carbon",correct:false},{text:"D. Sand and oil",correct:false}]},
+{question:"Sodium benzoate is used as?",answers:[{text:"A. Fertilizer",correct:false},{text:"B. Food preservative",correct:true},{text:"C. Drug",correct:false},{text:"D. Fuel",correct:false}]},
+{question:"Environmental chemistry studies?",answers:[{text:"A. Chemical processes in air, water, soil and living organisms",correct:true},{text:"B. Only air",correct:false},{text:"C. Only water",correct:false},{text:"D. Only rocks",correct:false}]},
+{question:"Pollution is?",answers:[{text:"A. Undesirable alteration of environment by harmful substances",correct:true},{text:"B. Cleaning environment",correct:false},{text:"C. Planting trees",correct:false},{text:"D. Recycling",correct:false}]},
+{question:"Primary pollutants are?",answers:[{text:"A. Formed from reactions",correct:false},{text:"B. Emitted directly into environment",correct:true},{text:"C. Biodegradable only",correct:false},{text:"D. Non-toxic",correct:false}]},
+{question:"Secondary pollutant example is?",answers:[{text:"A. CO",correct:false},{text:"B. Ozone / Smog",correct:true},{text:"C. SO2",correct:false},{text:"D. CH4",correct:false}]},
+{question:"Biodegradable pollutant example is?",answers:[{text:"A. Plastics",correct:false},{text:"B. Food waste / Sewage",correct:true},{text:"C. DDT",correct:false},{text:"D. Heavy metals",correct:false}]},
+{question:"Carbon monoxide interferes with?",answers:[{text:"A. Oxygen transport in blood",correct:true},{text:"B. Digestion",correct:false},{text:"C. Photosynthesis",correct:false},{text:"D. Hearing",correct:false}]},
+{question:"Sulphur dioxide causes?",answers:[{text:"A. Ozone depletion",correct:false},{text:"B. Acid rain and respiratory diseases",correct:true},{text:"C. Eutrophication",correct:false},{text:"D. Noise",correct:false}]},
+{question:"CFCs cause?",answers:[{text:"A. Acid rain",correct:false},{text:"B. Ozone layer depletion",correct:true},{text:"C. Eutrophication",correct:false},{text:"D. Soil pollution",correct:false}]},
+{question:"Eutrophication is?",answers:[{text:"A. Excess nutrients → algal bloom → oxygen depletion",correct:true},{text:"B. Air pollution",correct:false},{text:"C. Noise pollution",correct:false},{text:"D. Thermal pollution",correct:false}]},
+{question:"Bioremediation uses?",answers:[{text:"A. Plants to absorb metals",correct:false},{text:"B. Bacteria/fungi to break down pollutants",correct:true},{text:"C. Lime to neutralize",correct:false},{text:"D. Activated carbon",correct:false}]},
+{question:"Phytoremediation uses?",answers:[{text:"A. Bacteria",correct:false},{text:"B. Plants like water hyacinth to absorb heavy metals",correct:true},{text:"C. Ozone",correct:false},{text:"D. Lime",correct:false}]},
+{question:"Green chemistry aims to?",answers:[{text:"A. Increase pollution",correct:false},{text:"B. Minimize environmental impact, design eco-friendly processes",correct:true},{text:"C. Use more chemicals",correct:false},{text:"D. Burn waste",correct:false}]},
+{question:"Industrial chemistry deals with?",answers:[{text:"A. Large-scale production of chemicals",correct:true},{text:"B. Small lab experiments only",correct:false},{text:"C. Food only",correct:false},{text:"D. Drugs only",correct:false}]},
+{question:"Heavy industries example is?",answers:[{text:"A. Soap",correct:false},{text:"B. Cement, steel, petroleum refining",correct:true},{text:"C. Cosmetics",correct:false},{text:"D. Beverages",correct:false}]},
+{question:"Cement raw materials are?",answers:[{text:"A. Silica and soda",correct:false},{text:"B. Limestone, clay, gypsum",correct:true},{text:"C. Crude oil",correct:false},{text:"D. Cotton",correct:false}]},
+{question:"Soap production process is?",answers:[{text:"A. Fermentation",correct:false},{text:"B. Saponification",correct:true},{text:"C. Fractional distillation",correct:false},{text:"D. Polymerization",correct:false}]},
+{question:"Fertilizer product Urea formula is?",answers:[{text:"A. (NH2)2CO",correct:true},{text:"B. NH4NO3",correct:false},{text:"C. (NH4)2SO4",correct:false},{text:"D. NH3",correct:false}]},
+{question:"Petroleum refining process is?",answers:[{text:"A. Saponification",correct:false},{text:"B. Fractional distillation",correct:true},{text:"C. Fermentation",correct:false},{text:"D. Electrolysis",correct:false}]},
+{question:"Fractional distillation separates crude oil into?",answers:[{text:"A. LPG, petrol, kerosene, diesel, bitumen",correct:true},{text:"B. Soap and glycerol",correct:false},{text:"C. Cement and clinker",correct:false},{text:"D. Glass and sand",correct:false}]},
+{question:"Alcohol production uses?",answers:[{text:"A. Fermentation of glucose by yeast",correct:true},{text:"B. Distillation of oil",correct:false},{text:"C. Saponification",correct:false},{text:"D. Electrolysis",correct:false}]},
+{question:"Paint raw materials include?",answers:[{text:"A. Pigments, resins, solvents",correct:true},{text:"B. Limestone, clay",correct:false},{text:"C. Crude oil only",correct:false},{text:"D. Cotton",correct:false}]},
+{question:"Textile industry locations in Nigeria include?",answers:[{text:"A. Kano, Kaduna, Aba",correct:true},{text:"B. Warri only",correct:false},{text:"C. Sokoto only",correct:false},{text:"D. Calabar only",correct:false}]},
+{question:"Glass raw materials are?",answers:[{text:"A. Silica sand, soda ash, limestone",correct:true},{text:"B. Limestone, clay, gypsum",correct:false},{text:"C. Fats and NaOH",correct:false},{text:"D. Sugar and yeast",correct:false}]},
+{question:"A major challenge of chemical industries in Nigeria is?",answers:[{text:"A. Stable power",correct:false},{text:"B. Power/energy shortages",correct:true},{text:"C. Excess raw materials",correct:false},{text:"D. Too many workers",correct:false}]},
+{question:"Catalytic converters in vehicles help control?",answers:[{text:"A. Water pollution",correct:false},{text:"B. Air pollution",correct:true},{text:"C. Soil pollution",correct:false},{text:"D. Noise pollution",correct:false}]},
+{question:"Activated carbon is used to?",answers:[{text:"A. Remove toxins from water by adsorption",correct:true},{text:"B. Neutralize acid soil",correct:false},{text:"C. Degrade oil",correct:false},{text:"D. Produce ozone",correct:false}]},
+{question:"Lime Ca(OH)2 is used to?",answers:[{text:"A. Neutralize acidic soils",correct:true},{text:"B. Produce soap",correct:false},{text:"C. Make glass",correct:false},{text:"D. Refine oil",correct:false}]},
+{question:"Thermal pollution is?",answers:[{text:"A. Rise in temperature of water bodies from heated discharge",correct:true},{text:"B. Noise",correct:false},{text:"C. Soil contamination",correct:false},{text:"D. Air pollution",correct:false}]},
+{question:"Noise pollution effect is?",answers:[{text:"A. Hearing impairment and stress",correct:true},{text:"B. Eutrophication",correct:false},{text:"C. Acid rain",correct:false},{text:"D. Ozone depletion",correct:false}]},
+{question:"Which vitamin is fat-soluble?",answers:[{text:"A. Vitamin C",correct:false},{text:"B. Vitamin A",correct:true},{text:"C. Vitamin B",correct:false},{text:"D. Vitamin B12",correct:false}]},
+{question:"Millon's test indicates presence of?",answers:[{text:"A. Tyrosine - red colour",correct:true},{text:"B. Glucose",correct:false},{text:"C. Starch",correct:false},{text:"D. Fat",correct:false}]},
+{question:"Antagonist drug action means?",answers:[{text:"A. Stimulates response",correct:false},{text:"B. Blocks or reduces biological response",correct:true},{text:"C. No effect",correct:false},{text:"D. Increases effect",correct:false}]},
+{question:"Agonist drug action means?",answers:[{text:"A. Blocks response",correct:false},{text:"B. Stimulates biological response",correct:true},{text:"C. No effect",correct:false},{text:"D. Destroys cells",correct:false}]},
+{question:"Which is a volatile solvent abused?",answers:[{text:"A. Petrol / Glue",correct:true},{text:"B. Aspirin",correct:false},{text:"C. Paracetamol",correct:false},{text:"D. Quinine",correct:false}]},
+{question:"Cement location Shagamu is in which state?",answers:[{text:"A. Enugu",correct:false},{text:"B. Ogun",correct:true},{text:"C. Sokoto",correct:false},{text:"D. Rivers",correct:false}]},
+{question:"Fertilizer industry location Onne is in?",answers:[{text:"A. Rivers",correct:true},{text:"B. Kano",correct:false},{text:"C. Lagos",correct:false},{text:"D. Kaduna",correct:false}]},
+{question:"Which process converts unsaturated oil to saturated fat?",answers:[{text:"A. Saponification",correct:false},{text:"B. Hydrogenation",correct:true},{text:"C. Fermentation",correct:false},{text:"D. Hydrolysis",correct:false}]},
+{question:"Bile salts help in?",answers:[{text:"A. Emulsification of fats",correct:true},{text:"B. Digestion of protein",correct:false},{text:"C. Absorption of glucose",correct:false},{text:"D. Production of soap",correct:false}]},
+{question:"Which is a conjugated protein?",answers:[{text:"A. Albumin",correct:false},{text:"B. Haemoglobin",correct:true},{text:"C. Globulin",correct:false},{text:"D. Insulin",correct:false}]},
+{question:"Secondary structure of protein includes?",answers:[{text:"A. Alpha-helix",correct:true},{text:"B. Sequence of amino acids",correct:false},{text:"C. Combination of chains",correct:false},{text:"D. 3D folding",correct:false}]},
+{question:"Primary structure is?",answers:[{text:"A. Sequence of amino acids",correct:true},{text:"B. Alpha-helix",correct:false},{text:"C. 3D arrangement",correct:false},{text:"D. Multiple chains",correct:false}]},
+{question:"Which drug is used to block nerve signals during surgery?",answers:[{text:"A. Anaesthetic - Lidocaine",correct:true},{text:"B. Analgesic",correct:false},{text:"C. Antibiotic",correct:false},{text:"D. Vaccine",correct:false}]},
+{question:"Vaccines work by?",answers:[{text:"A. Killing bacteria directly",correct:false},{text:"B. Triggering antibody production for immunity",correct:true},{text:"C. Relieving pain",correct:false},{text:"D. Reducing anxiety",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Chemistry_SS3',st.value);localStorage.setItem('Class_Chemistry_SS3',cl.value);localStorage.setItem('Score_Chemistry_SS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS1 Commerce CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS1 Commerce - First Term CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS1A" value="SS1"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"Commerce is defined as?",answers:[{text:"A. Production of goods only",correct:false},{text:"B. All activities involved in distribution of goods and services to final consumers",correct:true},{text:"C. Buying only",correct:false},{text:"D. Selling only",correct:false}]},
+{question:"Commerce includes trade and?",answers:[{text:"A. Aids to trade",correct:true},{text:"B. Farming only",correct:false},{text:"C. Mining only",correct:false},{text:"D. Manufacturing only",correct:false}]},
+{question:"Which is an aid to trade?",answers:[{text:"A. Farming",correct:false},{text:"B. Banking",correct:true},{text:"C. Mining",correct:false},{text:"D. Fishing",correct:false}]},
+{question:"Which is NOT an aid to trade?",answers:[{text:"A. Insurance",correct:false},{text:"B. Transport",correct:false},{text:"C. Production",correct:true},{text:"D. Advertising",correct:false}]},
+{question:"The main aim of commerce is to?",answers:[{text:"A. Make goods reach consumers at right time, place and price",correct:true},{text:"B. Produce goods",correct:false},{text:"C. Extract minerals",correct:false},{text:"D. Grow crops",correct:false}]},
+{question:"Commerce bridges the gap between?",answers:[{text:"A. Buyer and seller",correct:false},{text:"B. Producer and consumer",correct:true},{text:"C. Farmer and miner",correct:false},{text:"D. Teacher and student",correct:false}]},
+{question:"Which of these is a commercial occupation?",answers:[{text:"A. Doctor",correct:false},{text:"B. Trader",correct:true},{text:"C. Farmer",correct:false},{text:"D. Carpenter",correct:false}]},
+{question:"Trade is?",answers:[{text:"A. Buying and selling of goods and services",correct:true},{text:"B. Producing goods",correct:false},{text:"C. Transporting goods",correct:false},{text:"D. Insuring goods",correct:false}]},
+{question:"An example of direct service in commerce is?",answers:[{text:"A. Banking",correct:true},{text:"B. Farming",correct:false},{text:"C. Fishing",correct:false},{text:"D. Mining",correct:false}]},
+{question:"History of commerce began with?",answers:[{text:"A. Money economy",correct:false},{text:"B. Barter system",correct:true},{text:"C. Banking",correct:false},{text:"D. E-commerce",correct:false}]},
+{question:"Barter system is?",answers:[{text:"A. Exchange of goods for goods",correct:true},{text:"B. Exchange of goods for money",correct:false},{text:"C. Buying on credit",correct:false},{text:"D. Selling for profit",correct:false}]},
+{question:"A major problem of barter is?",answers:[{text:"A. Lack of double coincidence of wants",correct:true},{text:"B. Too much money",correct:false},{text:"C. Easy storage",correct:false},{text:"D. Standard measure",correct:false}]},
+{question:"Which of these was used as early money?",answers:[{text:"A. Paper notes",correct:false},{text:"B. Cowries, salt, cattle",correct:true},{text:"C. Cheques",correct:false},{text:"D. ATM cards",correct:false}]},
+{question:"The introduction of money solved barter problem of?",answers:[{text:"A. Indivisibility and double coincidence",correct:true},{text:"B. Over-production",correct:false},{text:"C. Transport",correct:false},{text:"D. Advertising",correct:false}]},
+{question:"In early times, trade was mainly?",answers:[{text:"A. Foreign trade",correct:false},{text:"B. Local / subsistence trade",correct:true},{text:"C. Online trade",correct:false},{text:"D. International trade",correct:false}]},
+{question:"Occupation is?",answers:[{text:"A. Any lawful work a person does to earn a living",correct:true},{text:"B. Playing football",correct:false},{text:"C. Sleeping",correct:false},{text:"D. Begging",correct:false}]},
+{question:"Which is an example of occupation?",answers:[{text:"A. Teaching",correct:true},{text:"B. Stealing",correct:false},{text:"C. Gambling",correct:false},{text:"D. Loitering",correct:false}]},
+{question:"Occupations are divided into?",answers:[{text:"A. Industrial, commercial and services",correct:true},{text:"B. Farming only",correct:false},{text:"C. Trading only",correct:false},{text:"D. Banking only",correct:false}]},
+{question:"Industrial occupation involves?",answers:[{text:"A. Production of goods",correct:true},{text:"B. Distribution of goods",correct:false},{text:"C. Rendering services",correct:false},{text:"D. Buying and selling",correct:false}]},
+{question:"Which is an industrial occupation?",answers:[{text:"A. Banking",correct:false},{text:"B. Farming / Manufacturing",correct:true},{text:"C. Teaching",correct:false},{text:"D. Insurance",correct:false}]},
+{question:"Commercial occupation involves?",answers:[{text:"A. Distribution of goods and services",correct:true},{text:"B. Growing crops",correct:false},{text:"C. Mining",correct:false},{text:"D. Construction",correct:false}]},
+{question:"Service occupation involves?",answers:[{text:"A. Rendering personal services for a reward",correct:true},{text:"B. Producing goods",correct:false},{text:"C. Selling goods",correct:false},{text:"D. Transporting goods",correct:false}]},
+{question:"Which is a service occupation?",answers:[{text:"A. Doctor, teacher, lawyer",correct:true},{text:"B. Farmer",correct:false},{text:"C. Miner",correct:false},{text:"D. Trader",correct:false}]},
+{question:"Extractive industry involves?",answers:[{text:"A. Taking raw materials from nature",correct:true},{text:"B. Changing raw materials to finished goods",correct:false},{text:"C. Building houses",correct:false},{text:"D. Selling goods",correct:false}]},
+{question:"An example of extractive industry is?",answers:[{text:"A. Baking",correct:false},{text:"B. Fishing / Mining",correct:true},{text:"C. Teaching",correct:false},{text:"D. Banking",correct:false}]},
+{question:"Manufacturing industry involves?",answers:[{text:"A. Converting raw materials into finished goods",correct:true},{text:"B. Extracting raw materials",correct:false},{text:"C. Rendering services",correct:false},{text:"D. Buying goods",correct:false}]},
+{question:"Construction industry involves?",answers:[{text:"A. Building structures like roads, bridges, houses",correct:true},{text:"B. Farming",correct:false},{text:"C. Fishing",correct:false},{text:"D. Mining",correct:false}]},
+{question:"Production is?",answers:[{text:"A. Creation of goods and services to satisfy wants",correct:true},{text:"B. Buying goods",correct:false},{text:"C. Selling goods",correct:false},{text:"D. Storing goods",correct:false}]},
+{question:"Which is a factor of production?",answers:[{text:"A. Land",correct:true},{text:"B. Money",correct:false},{text:"C. Bank",correct:false},{text:"D. Market",correct:false}]},
+{question:"Reward for land is?",answers:[{text:"A. Wages",correct:false},{text:"B. Rent",correct:true},{text:"C. Interest",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Reward for labour is?",answers:[{text:"A. Rent",correct:false},{text:"B. Wages / Salaries",correct:true},{text:"C. Interest",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Reward for capital is?",answers:[{text:"A. Rent",correct:false},{text:"B. Interest",correct:true},{text:"C. Wages",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Reward for entrepreneur is?",answers:[{text:"A. Wages",correct:false},{text:"B. Profit",correct:true},{text:"C. Rent",correct:false},{text:"D. Interest",correct:false}]},
+{question:"Division of labour is?",answers:[{text:"A. Breaking production into small tasks shared among workers",correct:true},{text:"B. Working alone",correct:false},{text:"C. Producing everything",correct:false},{text:"D. Sharing money",correct:false}]},
+{question:"Specialization is?",answers:[{text:"A. Concentrating on producing what one does best",correct:true},{text:"B. Producing everything",correct:false},{text:"C. Doing no work",correct:false},{text:"D. Sharing work equally",correct:false}]},
+{question:"An advantage of division of labour is?",answers:[{text:"A. Increases efficiency and output",correct:true},{text:"B. Causes boredom only",correct:false},{text:"C. Reduces skill",correct:false},{text:"D. Wastes time",correct:false}]},
+{question:"A disadvantage of division of labour is?",answers:[{text:"A. Monotony / boredom",correct:true},{text:"B. Higher output",correct:false},{text:"C. More skill",correct:false},{text:"D. Faster production",correct:false}]},
+{question:"Exchange is?",answers:[{text:"A. Giving out goods for other goods or money",correct:true},{text:"B. Producing goods",correct:false},{text:"C. Storing goods",correct:false},{text:"D. Consuming goods",correct:false}]},
+{question:"Exchange is necessary because of?",answers:[{text:"A. Specialization - no one produces all he needs",correct:true},{text:"B. Too much money",correct:false},{text:"C. Laziness",correct:false},{text:"D. Over-production",correct:false}]},
+{question:"Which is a type of production?",answers:[{text:"A. Primary production",correct:true},{text:"B. Secondary exchange",correct:false},{text:"C. Tertiary mining",correct:false},{text:"D. Primary banking",correct:false}]},
+{question:"Primary production includes?",answers:[{text:"A. Farming, fishing, mining",correct:true},{text:"B. Baking, tailoring",correct:false},{text:"C. Teaching, banking",correct:false},{text:"D. Trading",correct:false}]},
+{question:"Secondary production includes?",answers:[{text:"A. Manufacturing and construction",correct:true},{text:"B. Farming",correct:false},{text:"C. Fishing",correct:false},{text:"D. Teaching",correct:false}]},
+{question:"Tertiary production includes?",answers:[{text:"A. Services like banking, transport, teaching",correct:true},{text:"B. Farming",correct:false},{text:"C. Mining",correct:false},{text:"D. Manufacturing",correct:false}]},
+{question:"Trade is divided into?",answers:[{text:"A. Home trade and foreign trade",correct:true},{text:"B. Wholesale and manufacturing",correct:false},{text:"C. Retail and banking",correct:false},{text:"D. Local and production",correct:false}]},
+{question:"Home trade is?",answers:[{text:"A. Buying and selling within a country",correct:true},{text:"B. Buying and selling between countries",correct:false},{text:"C. Selling abroad",correct:false},{text:"D. Importing goods",correct:false}]},
+{question:"Foreign trade is?",answers:[{text:"A. Trade within a country",correct:false},{text:"B. Trade between countries",correct:true},{text:"C. Trade in a village",correct:false},{text:"D. Trade in a state",correct:false}]},
+{question:"Home trade is divided into?",answers:[{text:"A. Wholesale and retail",correct:true},{text:"B. Import and export",correct:false},{text:"C. Visible and invisible",correct:false},{text:"D. Internal and external",correct:false}]},
+{question:"Wholesaler buys from?",answers:[{text:"A. Retailer",correct:false},{text:"B. Producer / Manufacturer in bulk",correct:true},{text:"C. Consumer",correct:false},{text:"D. Government",correct:false}]},
+{question:"Retailer sells to?",answers:[{text:"A. Wholesaler",correct:false},{text:"B. Final consumers in small quantities",correct:true},{text:"C. Producer",correct:false},{text:"D. Manufacturer",correct:false}]},
+{question:"A function of wholesaler is?",answers:[{text:"A. Breaking bulk",correct:true},{text:"B. Selling to consumers in small units",correct:false},{text:"C. Producing goods",correct:false},{text:"D. Farming",correct:false}]},
+{question:"A function of retailer is?",answers:[{text:"A. Buying in bulk",correct:false},{text:"B. Selling in small quantities to consumers",correct:true},{text:"C. Manufacturing",correct:false},{text:"D. Importing",correct:false}]},
+{question:"Which is a type of retailer?",answers:[{text:"A. Hawker / Supermarket",correct:true},{text:"B. Wholesaler",correct:false},{text:"C. Manufacturer",correct:false},{text:"D. Importer",correct:false}]},
+{question:"Foreign trade is divided into?",answers:[{text:"A. Import, export and entrepot",correct:true},{text:"B. Wholesale and retail",correct:false},{text:"C. Home and local",correct:false},{text:"D. Visible and retail",correct:false}]},
+{question:"Import is?",answers:[{text:"A. Buying goods from other countries",correct:true},{text:"B. Selling goods to other countries",correct:false},{text:"C. Buying within country",correct:false},{text:"D. Re-exporting",correct:false}]},
+{question:"Export is?",answers:[{text:"A. Buying from abroad",correct:false},{text:"B. Selling goods to other countries",correct:true},{text:"C. Buying locally",correct:false},{text:"D. Storing goods",correct:false}]},
+{question:"Entrepot trade is?",answers:[{text:"A. Importing goods for re-export",correct:true},{text:"B. Importing for consumption",correct:false},{text:"C. Exporting for consumption",correct:false},{text:"D. Local trade",correct:false}]},
+{question:"Visible trade involves?",answers:[{text:"A. Tangible goods",correct:true},{text:"B. Services",correct:false},{text:"C. Insurance",correct:false},{text:"D. Banking",correct:false}]},
+{question:"Invisible trade involves?",answers:[{text:"A. Goods",correct:false},{text:"B. Services like insurance, banking, tourism",correct:true},{text:"C. Cars",correct:false},{text:"D. Oil",correct:false}]},
+{question:"Balance of trade is difference between?",answers:[{text:"A. Visible exports and visible imports",correct:true},{text:"B. Invisible exports and imports",correct:false},{text:"C. Total revenue",correct:false},{text:"D. Profit and loss",correct:false}]},
+{question:"Balance of payments includes?",answers:[{text:"A. Visible and invisible trade",correct:true},{text:"B. Visible only",correct:false},{text:"C. Invisible only",correct:false},{text:"D. Local trade",correct:false}]},
+{question:"A favourable balance of trade means?",answers:[{text:"A. Exports > Imports",correct:true},{text:"B. Imports > Exports",correct:false},{text:"C. Exports = Imports",correct:false},{text:"D. No trade",correct:false}]},
+{question:"An unfavourable balance of trade means?",answers:[{text:"A. Exports > Imports",correct:false},{text:"B. Imports > Exports",correct:true},{text:"C. Exports = Imports",correct:false},{text:"D. No export",correct:false}]},
+{question:"Which document is used in home trade?",answers:[{text:"A. Bill of lading",correct:false},{text:"B. Invoice / Receipt",correct:true},{text:"C. Certificate of origin",correct:false},{text:"D. Consular invoice",correct:false}]},
+{question:"Which document is used in foreign trade?",answers:[{text:"A. Receipt",correct:false},{text:"B. Bill of lading",correct:true},{text:"C. Local invoice",correct:false},{text:"D. Cash memo",correct:false}]},
+{question:"Transport as aid to trade helps to?",answers:[{text:"A. Move goods from producer to consumer",correct:true},{text:"B. Store goods",correct:false},{text:"C. Insure goods",correct:false},{text:"D. Advertise goods",correct:false}]},
+{question:"Warehousing helps to?",answers:[{text:"A. Store goods until needed",correct:true},{text:"B. Move goods",correct:false},{text:"C. Produce goods",correct:false},{text:"D. Sell goods",correct:false}]},
+{question:"Insurance as aid to trade provides?",answers:[{text:"A. Protection against risks / losses",correct:true},{text:"B. Transport",correct:false},{text:"C. Storage",correct:false},{text:"D. Advertising",correct:false}]},
+{question:"Banking as aid to trade provides?",answers:[{text:"A. Money, credit and payment facilities",correct:true},{text:"B. Storage",correct:false},{text:"C. Transport",correct:false},{text:"D. Insurance",correct:false}]},
+{question:"Advertising helps to?",answers:[{text:"A. Inform and persuade consumers to buy",correct:true},{text:"B. Store goods",correct:false},{text:"C. Transport goods",correct:false},{text:"D. Insure goods",correct:false}]},
+{question:"Communication as aid to trade helps to?",answers:[{text:"A. Transmit information between buyer and seller",correct:true},{text:"B. Store goods",correct:false},{text:"C. Move goods",correct:false},{text:"D. Produce goods",correct:false}]},
+{question:"Which is a benefit of commerce to society?",answers:[{text:"A. Provides employment",correct:true},{text:"B. Causes scarcity",correct:false},{text:"C. Increases prices",correct:false},{text:"D. Reduces goods",correct:false}]},
+{question:"Commerce helps to increase?",answers:[{text:"A. Standard of living",correct:true},{text:"B. Poverty",correct:false},{text:"C. Unemployment",correct:false},{text:"D. Scarcity",correct:false}]},
+{question:"The person who organizes other factors of production is?",answers:[{text:"A. Labour",correct:false},{text:"B. Entrepreneur",correct:true},{text:"C. Capital",correct:false},{text:"D. Land",correct:false}]},
+{question:"Capital as factor includes?",answers:[{text:"A. Money, machines, buildings",correct:true},{text:"B. Land only",correct:false},{text:"C. Workers only",correct:false},{text:"D. Raw materials only",correct:false}]},
+{question:"Labour as factor includes?",answers:[{text:"A. Human effort, mental and physical",correct:true},{text:"B. Machines",correct:false},{text:"C. Land",correct:false},{text:"D. Money",correct:false}]},
+{question:"Land as factor includes?",answers:[{text:"A. Natural resources - soil, water, minerals",correct:true},{text:"B. Machines",correct:false},{text:"C. Money",correct:false},{text:"D. Workers",correct:false}]},
+{question:"Which is a limitation of barter?",answers:[{text:"A. Difficulty in storing wealth",correct:true},{text:"B. Easy divisibility",correct:false},{text:"C. Standard measure",correct:false},{text:"D. Double coincidence easy",correct:false}]},
+{question:"Money as medium of exchange must be?",answers:[{text:"A. Generally acceptable",correct:true},{text:"B. Heavy",correct:false},{text:"C. Perishable",correct:false},{text:"D. Scarce in supply only",correct:false}]},
+{question:"Which is a characteristic of a good occupation?",answers:[{text:"A. It must be lawful and provide income",correct:true},{text:"B. It must be illegal",correct:false},{text:"C. It must be unpaid",correct:false},{text:"D. It must be temporary",correct:false}]},
+{question:"A trader who sells goods in a shop is a?",answers:[{text:"A. Retailer",correct:true},{text:"B. Wholesaler",correct:false},{text:"C. Manufacturer",correct:false},{text:"D. Farmer",correct:false}]},
+{question:"A market woman selling in small quantities is a?",answers:[{text:"A. Retailer",correct:true},{text:"B. Wholesaler",correct:false},{text:"C. Producer",correct:false},{text:"D. Importer",correct:false}]},
+{question:"Which is an example of foreign trade for Nigeria?",answers:[{text:"A. Selling yams in Lagos market",correct:false},{text:"B. Exporting crude oil to USA",correct:true},{text:"C. Selling clothes in Kano",correct:false},{text:"D. Buying from Lagos to Abuja",correct:false}]},
+{question:"Nigeria imports mainly?",answers:[{text:"A. Machinery, vehicles, electronics",correct:true},{text:"B. Crude oil only",correct:false},{text:"C. Yams only",correct:false},{text:"D. Cocoa only",correct:false}]},
+{question:"Nigeria exports mainly?",answers:[{text:"A. Crude oil, cocoa, groundnut",correct:true},{text:"B. Cars",correct:false},{text:"C. Computers",correct:false},{text:"D. Phones",correct:false}]},
+{question:"The difference between home and foreign trade is?",answers:[{text:"A. Home is within country, foreign is between countries",correct:true},{text:"B. Home uses foreign currency",correct:false},{text:"C. Foreign uses local currency only",correct:false},{text:"D. No difference",correct:false}]},
+{question:"Which factor makes foreign trade difficult?",answers:[{text:"A. Language barrier, currency differences, distance",correct:true},{text:"B. Same currency",correct:false},{text:"C. Same language",correct:false},{text:"D. Short distance",correct:false}]},
+{question:"Customs duty is tax on?",answers:[{text:"A. Goods imported or exported",correct:true},{text:"B. Local goods",correct:false},{text:"C. Services only",correct:false},{text:"D. Income",correct:false}]},
+{question:"Which is a reason for international trade?",answers:[{text:"A. Differences in natural resources and climate",correct:true},{text:"B. Same resources",correct:false},{text:"C. No specialization",correct:false},{text:"D. Self-sufficiency",correct:false}]},
+{question:"Division of labour leads to?",answers:[{text:"A. Specialization",correct:true},{text:"B. No trade",correct:false},{text:"C. Self-sufficiency",correct:false},{text:"D. Less production",correct:false}]},
+{question:"A hawker is an example of?",answers:[{text:"A. Itinerant retailer",correct:true},{text:"B. Wholesaler",correct:false},{text:"C. Manufacturer",correct:false},{text:"D. Importer",correct:false}]},
+{question:"A supermarket is an example of?",answers:[{text:"A. Large-scale retailer",correct:true},{text:"B. Wholesaler",correct:false},{text:"C. Producer",correct:false},{text:"D. Importer",correct:false}]},
+{question:"Mail order is a type of?",answers:[{text:"A. Retail trade by post",correct:true},{text:"B. Wholesale trade",correct:false},{text:"C. Foreign trade",correct:false},{text:"D. Production",correct:false}]},
+{question:"Which is a disadvantage of specialization?",answers:[{text:"A. Over-dependence on others",correct:true},{text:"B. Higher skill",correct:false},{text:"C. More output",correct:false},{text:"D. Better quality",correct:false}]},
+{question:"Which is an advantage of specialization to a country?",answers:[{text:"A. Produces goods at lower cost and trades surplus",correct:true},{text:"B. Produces all goods",correct:false},{text:"C. No need for trade",correct:false},{text:"D. Less output",correct:false}]},
+{question:"Production is complete when goods reach?",answers:[{text:"A. Factory",correct:false},{text:"B. Final consumer",correct:true},{text:"C. Wholesaler",correct:false},{text:"D. Warehouse",correct:false}]},
+{question:"Commerce is part of?",answers:[{text:"A. Production - distribution aspect",correct:true},{text:"B. Consumption only",correct:false},{text:"C. Exchange only",correct:false},{text:"D. Farming only",correct:false}]},
+{question:"Business is?",answers:[{text:"A. Any activity carried on for profit",correct:true},{text:"B. Only trading",correct:false},{text:"C. Only farming",correct:false},{text:"D. Only banking",correct:false}]},
+{question:"An entrepreneur bears?",answers:[{text:"A. Risks of business",correct:true},{text:"B. No risk",correct:false},{text:"C. Wages only",correct:false},{text:"D. Rent only",correct:false}]},
+{question:"Which occupation is in primary production?",answers:[{text:"A. Teacher",correct:false},{text:"B. Miner",correct:true},{text:"C. Banker",correct:false},{text:"D. Trader",correct:false}]},
+{question:"Which occupation is in tertiary production?",answers:[{text:"A. Farmer",correct:false},{text:"B. Banker",correct:true},{text:"C. Manufacturer",correct:false},{text:"D. Miner",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Commerce_SS1',st.value);localStorage.setItem('Class_Commerce_SS1',cl.value);localStorage.setItem('Score_Commerce_SS1',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS3 CRS CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>JSS 3 Christian Religious Studies CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS 3A" value="JSS 3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"The Holy Spirit is which person of the Trinity?",answers:[{text:"A. First",correct:false},{text:"B. Second",correct:false},{text:"C. Third",correct:true},{text:"D. Fourth",correct:false}]},
+{question:"Jesus promised the Holy Spirit in which book?",answers:[{text:"A. Genesis",correct:false},{text:"B. John 14",correct:true},{text:"C. Exodus",correct:false},{text:"D. Psalms",correct:false}]},
+{question:"The Holy Spirit is also called?",answers:[{text:"A. Comforter",correct:true},{text:"B. Destroyer",correct:false},{text:"C. Judge",correct:false},{text:"D. Warrior",correct:false}]},
+{question:"One role of the Holy Spirit is?",answers:[{text:"A. To confuse believers",correct:false},{text:"B. To teach believers into all truth",correct:true},{text:"C. To punish believers",correct:false},{text:"D. To leave believers alone",correct:false}]},
+{question:"Jesus told disciples to wait in which city?",answers:[{text:"A. Nazareth",correct:false},{text:"B. Bethlehem",correct:false},{text:"C. Jerusalem",correct:true},{text:"D. Jericho",correct:false}]},
+{question:"How many days did Jesus teach after resurrection before ascension?",answers:[{text:"A. 10 days",correct:false},{text:"B. 40 days",correct:true},{text:"C. 7 days",correct:false},{text:"D. 50 days",correct:false}]},
+{question:"Pentecost was originally a Jewish festival celebrated how many days after Passover?",answers:[{text:"A. 40 days",correct:false},{text:"B. 50 days",correct:true},{text:"C. 30 days",correct:false},{text:"D. 7 days",correct:false}]},
+{question:"Pentecost in Hebrew is called?",answers:[{text:"A. Passover",correct:false},{text:"B. Shavuot, Feast of Weeks",correct:true},{text:"C. Tabernacles",correct:false},{text:"D. Purim",correct:false}]},
+{question:"On Day of Pentecost, what sound was heard?",answers:[{text:"A. Sound of thunder",correct:false},{text:"B. Sound like mighty rushing wind",correct:true},{text:"C. Sound of trumpet",correct:false},{text:"D. Sound of rain",correct:false}]},
+{question:"Tongues as of fire symbolize?",answers:[{text:"A. Destruction only",correct:false},{text:"B. Purification, power and presence of God",correct:true},{text:"C. Anger",correct:false},{text:"D. Fear",correct:false}]},
+{question:"On Pentecost disciples began to speak in?",answers:[{text:"A. Hebrew only",correct:false},{text:"B. Different tongues as Spirit enabled",correct:true},{text:"C. Latin only",correct:false},{text:"D. Greek only",correct:false}]},
+{question:"Which people were NOT present at Pentecost?",answers:[{text:"A. Parthians",correct:false},{text:"B. Egyptians",correct:false},{text:"C. Nigerians",correct:true},{text:"D. Romans",correct:false}]},
+{question:"One reaction of people at Pentecost was?",answers:[{text:"A. Mockery - accusing disciples of being drunk",correct:true},{text:"B. Sleeping",correct:false},{text:"C. Running away",correct:false},{text:"D. Fighting",correct:false}]},
+{question:"Pentecost fulfilled prophecy of which prophet?",answers:[{text:"A. Isaiah",correct:false},{text:"B. Joel",correct:true},{text:"C. Jeremiah",correct:false},{text:"D. Amos",correct:false}]},
+{question:"Pentecost is regarded as birthday of?",answers:[{text:"A. Jesus",correct:false},{text:"B. Christian Church",correct:true},{text:"C. Peter",correct:false},{text:"D. Paul",correct:false}]},
+{question:"Before Pentecost, Peter had denied Jesus how many times?",answers:[{text:"A. Once",correct:false},{text:"B. Twice",correct:false},{text:"C. Three times",correct:true},{text:"D. Five times",correct:false}]},
+{question:"Peter explained disciples were not drunk but filled with?",answers:[{text:"A. Wine",correct:false},{text:"B. Holy Spirit",correct:true},{text:"C. Food",correct:false},{text:"D. Fear",correct:false}]},
+{question:"Peter told people to do what to receive forgiveness?",answers:[{text:"A. Pay money",correct:false},{text:"B. Repent and be baptized",correct:true},{text:"C. Run away",correct:false},{text:"D. Keep quiet",correct:false}]},
+{question:"How many souls were converted after Peter's first speech?",answers:[{text:"A. 500",correct:false},{text:"B. 1,000",correct:false},{text:"C. About 3,000",correct:true},{text:"D. 5,000",correct:false}]},
+{question:"People were 'cut to the heart' means they were?",answers:[{text:"A. Angry",correct:false},{text:"B. Convicted of sin",correct:true},{text:"C. Happy",correct:false},{text:"D. Confused",correct:false}]},
+{question:"Fellowship in early church means?",answers:[{text:"A. Close relationship and communion among believers",correct:true},{text:"B. Fighting",correct:false},{text:"C. Living alone",correct:false},{text:"D. Paying tax",correct:false}]},
+{question:"Acts 2:44 says all that believed were together and had?",answers:[{text:"A. Separate houses",correct:false},{text:"B. All things in common",correct:true},{text:"C. Different gods",correct:false},{text:"D. No food",correct:false}]},
+{question:"Breaking of bread refers to?",answers:[{text:"A. Baking bread",correct:false},{text:"B. Communal meals and Lord's Supper",correct:true},{text:"C. Selling bread",correct:false},{text:"D. Throwing bread",correct:false}]},
+{question:"Ananias and Sapphira sin was?",answers:[{text:"A. Stealing from temple",correct:false},{text:"B. Lying to Holy Spirit about money from land",correct:true},{text:"C. Not praying",correct:false},{text:"D. Fighting",correct:false}]},
+{question:"What happened to Ananias after Peter confronted him?",answers:[{text:"A. He ran away",correct:false},{text:"B. He fell down and died",correct:true},{text:"C. He repented",correct:false},{text:"D. He was jailed",correct:false}]},
+{question:"Sapphira also died because she?",answers:[{text:"A. Told same lie",correct:true},{text:"B. Ran away",correct:false},{text:"C. Stole food",correct:false},{text:"D. Did not come",correct:false}]},
+{question:"Murmuring in Acts 6 was because?",answers:[{text:"A. Hellenist widows were neglected in daily food distribution",correct:true},{text:"B. Apostles were lazy",correct:false},{text:"C. No food at all",correct:false},{text:"D. Peter was sick",correct:false}]},
+{question:"How many deacons were appointed?",answers:[{text:"A. 5",correct:false},{text:"B. 7",correct:true},{text:"C. 12",correct:false},{text:"D. 3",correct:false}]},
+{question:"First deacon mentioned is?",answers:[{text:"A. Philip",correct:false},{text:"B. Stephen",correct:true},{text:"C. Nicolas",correct:false},{text:"D. Timon",correct:false}]},
+{question:"Qualities required for deacons include?",answers:[{text:"A. Good reputation, full of Holy Spirit and wisdom",correct:true},{text:"B. Rich and tall",correct:false},{text:"C. Old age only",correct:false},{text:"D. Ability to sing",correct:false}]},
+{question:"Deacons were to allow apostles to focus on?",answers:[{text:"A. Serving tables",correct:false},{text:"B. Prayer and ministry of the Word",correct:true},{text:"C. Farming",correct:false},{text:"D. Trading",correct:false}]},
+{question:"Peter and John healed a lame man at which gate?",answers:[{text:"A. Golden Gate",correct:false},{text:"B. Beautiful Gate",correct:true},{text:"C. Iron Gate",correct:false},{text:"D. Eastern Gate",correct:false}]},
+{question:"Peter said to lame man: Silver and gold I have none, but?",answers:[{text:"A. Go home",correct:false},{text:"B. In name of Jesus Christ, rise up and walk",correct:true},{text:"C. Beg no more",correct:false},{text:"D. Pray",correct:false}]},
+{question:"Peter and John were arrested by?",answers:[{text:"A. Romans only",correct:false},{text:"B. Priests, captain of temple and Sadducees",correct:true},{text:"C. Pharisees only",correct:false},{text:"D. Herod only",correct:false}]},
+{question:"Peter and John replied to council: We must obey?",answers:[{text:"A. Men rather than God",correct:false},{text:"B. God rather than men",correct:true},{text:"C. Herod",correct:false},{text:"D. Priests",correct:false}]},
+{question:"Stephen was one of the?",answers:[{text:"A. Apostles",correct:false},{text:"B. Seven deacons",correct:true},{text:"C. Pharisees",correct:false},{text:"D. Sadducees",correct:false}]},
+{question:"Stephen's face appeared like that of?",answers:[{text:"A. A lion",correct:false},{text:"B. An angel",correct:true},{text:"C. A king",correct:false},{text:"D. A prophet",correct:false}]},
+{question:"Stephen was stoned after accusing leaders of?",answers:[{text:"A. Resisting Holy Spirit and murdering Jesus",correct:true},{text:"B. Stealing",correct:false},{text:"C. Lying",correct:false},{text:"D. Not praying",correct:false}]},
+{question:"Stephen's last prayer was?",answers:[{text:"A. Lord, punish them",correct:false},{text:"B. Lord Jesus, receive my spirit, do not hold this sin against them",correct:true},{text:"C. Lord, save me",correct:false},{text:"D. Lord, kill them",correct:false}]},
+{question:"Stephen is known as?",answers:[{text:"A. First Christian martyr",correct:true},{text:"B. First apostle",correct:false},{text:"C. First pope",correct:false},{text:"D. First prophet",correct:false}]},
+{question:"Witnesses laid garments at feet of?",answers:[{text:"A. Peter",correct:false},{text:"B. Saul",correct:true},{text:"C. John",correct:false},{text:"D. James",correct:false}]},
+{question:"Saul went from house to house doing what?",answers:[{text:"A. Preaching",correct:false},{text:"B. Dragging men and women to prison",correct:true},{text:"C. Giving food",correct:false},{text:"D. Praying",correct:false}]},
+{question:"Saul obtained letters from high priest to go to?",answers:[{text:"A. Jerusalem",correct:false},{text:"B. Damascus",correct:true},{text:"C. Rome",correct:false},{text:"D. Antioch",correct:false}]},
+{question:"James, brother of John, was killed by?",answers:[{text:"A. Sword ordered by Herod Agrippa I",correct:true},{text:"B. Stoning",correct:false},{text:"C. Crucifixion",correct:false},{text:"D. Poison",correct:false}]},
+{question:"James was first of twelve apostles to be?",answers:[{text:"A. Martyred",correct:true},{text:"B. Healed",correct:false},{text:"C. Baptized",correct:false},{text:"D. Ordained",correct:false}]},
+{question:"Effect of persecution was?",answers:[{text:"A. Gospel stopped",correct:false},{text:"B. Scattering of Christians helped spread gospel",correct:true},{text:"C. Church closed",correct:false},{text:"D. All died",correct:false}]},
+{question:"Simon the Magician offered money to buy?",answers:[{text:"A. Power to confer Holy Spirit",correct:true},{text:"B. Food",correct:false},{text:"C. Church building",correct:false},{text:"D. Bible",correct:false}]},
+{question:"Peter rebuked Simon because spiritual gifts?",answers:[{text:"A. Can be bought",correct:false},{text:"B. Cannot be bought, are gift of God",correct:true},{text:"C. Are for rich only",correct:false},{text:"D. Are useless",correct:false}]},
+{question:"Aeneas had been bedridden for how many years?",answers:[{text:"A. 5",correct:false},{text:"B. 8",correct:true},{text:"C. 12",correct:false},{text:"D. 3",correct:false}]},
+{question:"Peter healed Aeneas in which town?",answers:[{text:"A. Joppa",correct:false},{text:"B. Lydda",correct:true},{text:"C. Jerusalem",correct:false},{text:"D. Damascus",correct:false}]},
+{question:"Dorcas is also called?",answers:[{text:"A. Tabitha",correct:true},{text:"B. Mary",correct:false},{text:"C. Martha",correct:false},{text:"D. Lydia",correct:false}]},
+{question:"Dorcas was known for?",answers:[{text:"A. Good works and helping widows",correct:true},{text:"B. Singing",correct:false},{text:"C. Preaching only",correct:false},{text:"D. Farming",correct:false}]},
+{question:"Peter raised Dorcas by saying?",answers:[{text:"A. Rise up and walk",correct:false},{text:"B. Tabitha, arise",correct:true},{text:"C. Come forth",correct:false},{text:"D. Wake up",correct:false}]},
+{question:"Cornelius was a?",answers:[{text:"A. Roman centurion in Caesarea",correct:true},{text:"B. Jewish priest",correct:false},{text:"C. Fisherman",correct:false},{text:"D. Tax collector",correct:false}]},
+{question:"Cornelius was described as?",answers:[{text:"A. Wicked",correct:false},{text:"B. Devout, God-fearing, generous and prayerful",correct:true},{text:"C. Idol worshipper",correct:false},{text:"D. Persecutor",correct:false}]},
+{question:"Peter's vision contained?",answers:[{text:"A. Sheet with clean and unclean animals",correct:true},{text:"B. Fire only",correct:false},{text:"C. Angel only",correct:false},{text:"D. Book",correct:false}]},
+{question:"God told Peter: Do not call impure what?",answers:[{text:"A. I have rejected",correct:false},{text:"B. I have made clean",correct:true},{text:"C. Jews eat",correct:false},{text:"D. Gentiles eat",correct:false}]},
+{question:"Holy Spirit fell on Cornelius household while Peter was?",answers:[{text:"A. Sleeping",correct:false},{text:"B. Still speaking",correct:true},{text:"C. Eating",correct:false},{text:"D. Praying alone",correct:false}]},
+{question:"Jewish believers criticized Peter for?",answers:[{text:"A. Eating with Gentiles",correct:true},{text:"B. Preaching",correct:false},{text:"C. Healing",correct:false},{text:"D. Travelling",correct:false}]},
+{question:"After Peter's defence, Jewish believers concluded God granted Gentiles?",answers:[{text:"A. Money",correct:false},{text:"B. Repentance unto life",correct:true},{text:"C. Land",correct:false},{text:"D. Power",correct:false}]},
+{question:"Peter was imprisoned by which king?",answers:[{text:"A. Herod Agrippa I",correct:true},{text:"B. Caesar",correct:false},{text:"C. Pilate",correct:false},{text:"D. Saul",correct:false}]},
+{question:"While Peter was in prison, church was?",answers:[{text:"A. Sleeping",correct:false},{text:"B. Earnestly praying for him",correct:true},{text:"C. Fighting",correct:false},{text:"D. Fleeing",correct:false}]},
+{question:"Peter was released by?",answers:[{text:"A. Soldier",correct:false},{text:"B. Angel of the Lord",correct:true},{text:"C. Herod",correct:false},{text:"D. John",correct:false}]},
+{question:"After release, Peter went to house of?",answers:[{text:"A. Mary, mother of John Mark",correct:true},{text:"B. Cornelius",correct:false},{text:"C. Dorcas",correct:false},{text:"D. Simon",correct:false}]},
+{question:"Herod died because he?",answers:[{text:"A. Accepted praise as god and did not give glory to God",correct:true},{text:"B. Was sick",correct:false},{text:"C. Was old",correct:false},{text:"D. Was poisoned",correct:false}]},
+{question:"Paul was originally known as?",answers:[{text:"A. Peter",correct:false},{text:"B. Saul",correct:true},{text:"C. Barnabas",correct:false},{text:"D. Stephen",correct:false}]},
+{question:"Paul was born in?",answers:[{text:"A. Jerusalem",correct:false},{text:"B. Tarsus",correct:true},{text:"C. Damascus",correct:false},{text:"D. Antioch",correct:false}]},
+{question:"Paul studied under which teacher?",answers:[{text:"A. Gamaliel",correct:true},{text:"B. Peter",correct:false},{text:"C. John",correct:false},{text:"D. James",correct:false}]},
+{question:"Paul belonged to tribe of?",answers:[{text:"A. Judah",correct:false},{text:"B. Benjamin",correct:true},{text:"C. Levi",correct:false},{text:"D. Dan",correct:false}]},
+{question:"Paul was a Roman citizen by?",answers:[{text:"A. Birth",correct:true},{text:"B. Purchase",correct:false},{text:"C. Marriage",correct:false},{text:"D. Adoption",correct:false}]},
+{question:"At stoning of Stephen, Saul kept?",answers:[{text:"A. Stones",correct:false},{text:"B. Garments of those who stoned him",correct:true},{text:"C. Money",correct:false},{text:"D. Food",correct:false}]},
+{question:"On way to Damascus, Saul heard voice saying?",answers:[{text:"A. Saul, Saul, why do you persecute me?",correct:true},{text:"B. Saul, go home",correct:false},{text:"C. Saul, stop",correct:false},{text:"D. Saul, pray",correct:false}]},
+{question:"After encounter, Saul was blind for how many days?",answers:[{text:"A. 7",correct:false},{text:"B. 3",correct:true},{text:"C. 5",correct:false},{text:"D. 1",correct:false}]},
+{question:"Who restored Saul's sight?",answers:[{text:"A. Peter",correct:false},{text:"B. Ananias",correct:true},{text:"C. Barnabas",correct:false},{text:"D. John",correct:false}]},
+{question:"Paul's first missionary journey companion was?",answers:[{text:"A. Peter",correct:false},{text:"B. Barnabas",correct:true},{text:"C. John",correct:false},{text:"D. Silas",correct:false}]},
+{question:"Paul's first missionary journey started from?",answers:[{text:"A. Antioch",correct:true},{text:"B. Jerusalem",correct:false},{text:"C. Rome",correct:false},{text:"D. Damascus",correct:false}]},
+{question:"Cities visited on first journey include?",answers:[{text:"A. Rome and Corinth",correct:false},{text:"B. Iconium, Lystra and Derbe",correct:true},{text:"C. Lagos and Abuja",correct:false},{text:"D. Cairo and Alexandria",correct:false}]},
+{question:"Council at Jerusalem was called to resolve dispute about?",answers:[{text:"A. Baptism",correct:false},{text:"B. Circumcision of Gentiles for salvation",correct:true},{text:"C. Eating food",correct:false},{text:"D. Prayer",correct:false}]},
+{question:"James final judgment: Gentiles should abstain from?",answers:[{text:"A. Praying",correct:false},{text:"B. Things polluted by idols, fornication, strangled animals and blood",correct:true},{text:"C. Eating bread",correct:false},{text:"D. Going to church",correct:false}]},
+{question:"A wrong way of resolving conflict is?",answers:[{text:"A. Dialogue",correct:false},{text:"B. Violence and gossip",correct:true},{text:"C. Prayer",correct:false},{text:"D. Patience",correct:false}]},
+{question:"A right way of resolving conflict is?",answers:[{text:"A. Insulting others",correct:false},{text:"B. Dialogue, prayer and forgiveness",correct:true},{text:"C. Keeping malice",correct:false},{text:"D. Threats",correct:false}]},
+{question:"Jesus prayed in John 17:21 that followers may be?",answers:[{text:"A. Rich",correct:false},{text:"B. One",correct:true},{text:"C. Famous",correct:false},{text:"D. Powerful",correct:false}]},
+{question:"Christian Association of Nigeria is abbreviated as?",answers:[{text:"A. PFN",correct:false},{text:"B. CAN",correct:true},{text:"C. SU",correct:false},{text:"D. CCN",correct:false}]},
+{question:"PFN stands for?",answers:[{text:"A. Pentecostal Fellowship of Nigeria",correct:true},{text:"B. Peoples Fellowship of Nigeria",correct:false},{text:"C. Presbyterian Fellowship of Nigeria",correct:false},{text:"D. Protestant Fellowship of Nigeria",correct:false}]},
+{question:"Scripture Union focuses on?",answers:[{text:"A. Politics",correct:false},{text:"B. Bible study, evangelism and discipling students",correct:true},{text:"C. Business",correct:false},{text:"D. Sports",correct:false}]},
+{question:"Interdenominational cooperation means?",answers:[{text:"A. Fighting between churches",correct:false},{text:"B. Collaboration between different denominations",correct:true},{text:"C. One church only",correct:false},{text:"D. Closing churches",correct:false}]},
+{question:"Christian giving should be?",answers:[{text:"A. Forced",correct:false},{text:"B. Voluntary, cheerful and sacrificial",correct:true},{text:"C. Sad",correct:false},{text:"D. For show",correct:false}]},
+{question:"Macedonian Christians gave?",answers:[{text:"A. Beyond their ability",correct:true},{text:"B. Nothing",correct:false},{text:"C. Little",correct:false},{text:"D. For profit",correct:false}]},
+{question:"Giving is compared to sowing seed in?",answers:[{text:"A. 2 Cor 9:6-15",correct:true},{text:"B. John 3:16",correct:false},{text:"C. Psalm 23",correct:false},{text:"D. Genesis 1",correct:false}]},
+{question:"Teaching that fosters unity: Love one another is in?",answers:[{text:"A. John 13:34-35",correct:true},{text:"B. Genesis 1",correct:false},{text:"C. Exodus 20",correct:false},{text:"D. Matthew 5",correct:false}]},
+{question:"Bear one another's burdens is in?",answers:[{text:"A. Gal 6:2",correct:true},{text:"B. Rom 12",correct:false},{text:"C. 1 Cor 1",correct:false},{text:"D. Eph 4",correct:false}]},
+{question:"Christians attitude to persecution should be?",answers:[{text:"A. Retaliate with evil",correct:false},{text:"B. Endure with faith, pray for persecutors",correct:true},{text:"C. Run away forever",correct:false},{text:"D. Fight back",correct:false}]},
+{question:"Jesus taught in Matt 5:44 to?",answers:[{text:"A. Hate enemies",correct:false},{text:"B. Pray for those who persecute you",correct:true},{text:"C. Curse enemies",correct:false},{text:"D. Ignore enemies",correct:false}]},
+{question:"The Philippians supported Paul how?",answers:[{text:"A. Financially",correct:true},{text:"B. With stones",correct:false},{text:"C. With weapons",correct:false},{text:"D. Not at all",correct:false}]},
+{question:"Which is a function of Christian organisations?",answers:[{text:"A. Promote unity and preach gospel",correct:true},{text:"B. Cause division",correct:false},{text:"C. Promote hatred",correct:false},{text:"D. Collect tax",correct:false}]},
+{question:"All believers are members of one body in Christ is in?",answers:[{text:"A. Rom 12:4-5",correct:true},{text:"B. John 1:1",correct:false},{text:"C. Acts 2",correct:false},{text:"D. Psalm 1",correct:false}]},
+{question:"The Council at Jerusalem letter was sent with Paul, Barnabas and?",answers:[{text:"A. Judas Barsabbas and Silas",correct:true},{text:"B. Peter and John",correct:false},{text:"C. Stephen and Philip",correct:false},{text:"D. James and Jude",correct:false}]},
+{question:"Which city did Peter heal Aeneas and later Dorcas nearby?",answers:[{text:"A. Lydda and Joppa",correct:true},{text:"B. Rome and Corinth",correct:false},{text:"C. Damascus and Antioch",correct:false},{text:"D. Jerusalem and Bethlehem",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_CRS_JSS3',st.value);localStorage.setItem('Class_CRS_JSS3',cl.value);localStorage.setItem('Score_CRS_JSS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS3 Further Mathematics CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS3 Further Mathematics CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS3A" value="SS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"If f(x) = 2x + 3, f(4) = ?",answers:[{text:"A. 9",correct:false},{text:"B. 11",correct:true},{text:"C. 8",correct:false},{text:"D. 14",correct:false}]},
+{question:"If f(x) = x² - 4x + 3, f(1) = ?",answers:[{text:"A. 0",correct:true},{text:"B. 2",correct:false},{text:"C. -1",correct:false},{text:"D. 4",correct:false}]},
+{question:"Simplify: (x² - 9) / (x - 3)",answers:[{text:"A. x - 3",correct:false},{text:"B. x + 3",correct:true},{text:"C. x² + 3",correct:false},{text:"D. x - 9",correct:false}]},
+{question:"Solve: 2x² - 5x + 2 = 0",answers:[{text:"A. x = 2 or 1/2",correct:true},{text:"B. x = 1 or 2",correct:false},{text:"C. x = -2 or -1/2",correct:false},{text:"D. x = 2 or -1/2",correct:false}]},
+{question:"If log₂ 8 = x, x = ?",answers:[{text:"A. 2",correct:false},{text:"B. 4",correct:false},{text:"C. 3",correct:true},{text:"D. 8",correct:false}]},
+{question:"log 10 + log 100 = ?",answers:[{text:"A. 2",correct:false},{text:"B. 3",correct:true},{text:"C. 1000",correct:false},{text:"D. 10",correct:false}]},
+{question:"If 3ˣ = 27, x = ?",answers:[{text:"A. 2",correct:false},{text:"B. 3",correct:true},{text:"C. 9",correct:false},{text:"D. 27",correct:false}]},
+{question:"Simplify: (a³)²",answers:[{text:"A. a⁵",correct:false},{text:"B. a⁶",correct:true},{text:"C. a⁹",correct:false},{text:"D. a²",correct:false}]},
+{question:"If i² = -1, (2 + 3i) + (1 - i) = ?",answers:[{text:"A. 3 + 2i",correct:true},{text:"B. 3 - 2i",correct:false},{text:"C. 1 + 2i",correct:false},{text:"D. 3 + 4i",correct:false}]},
+{question:"Modulus of 3 + 4i is?",answers:[{text:"A. 7",correct:false},{text:"B. 5",correct:true},{text:"C. 25",correct:false},{text:"D. 1",correct:false}]},
+{question:"Argument of (1 + i) is?",answers:[{text:"A. 30°",correct:false},{text:"B. 45°",correct:true},{text:"C. 60°",correct:false},{text:"D. 90°",correct:false}]},
+{question:"If z = 2 - 3i, conjugate is?",answers:[{text:"A. 2 + 3i",correct:true},{text:"B. -2 - 3i",correct:false},{text:"C. -2 + 3i",correct:false},{text:"D. 2 - 3i",correct:false}]},
+{question:"Binomial: (1 + x)³ = ?",answers:[{text:"A. 1 + 3x + 3x² + x³",correct:true},{text:"B. 1 + x + x² + x³",correct:false},{text:"C. 1 + 3x + x²",correct:false},{text:"D. 1 + 2x + x²",correct:false}]},
+{question:"Coefficient of x² in (1 + 2x)⁴ is?",answers:[{text:"A. 12",correct:false},{text:"B. 24",correct:true},{text:"C. 8",correct:false},{text:"D. 16",correct:false}]},
+{question:"ⁿC₀ = ?",answers:[{text:"A. 0",correct:false},{text:"B. 1",correct:true},{text:"C. n",correct:false},{text:"D. n!",correct:false}]},
+{question:"If A = [2 1; 0 3], det A = ?",answers:[{text:"A. 5",correct:false},{text:"B. 6",correct:true},{text:"C. 2",correct:false},{text:"D. 0",correct:false}]},
+{question:"If A = [1 2; 3 4], A + A = ?",answers:[{text:"A. [2 4; 6 8]",correct:true},{text:"B. [1 2; 3 4]",correct:false},{text:"C. [2 2; 3 3]",correct:false},{text:"D. [1 4; 9 16]",correct:false}]},
+{question:"Transpose of [1 2; 3 4] is?",answers:[{text:"A. [1 3; 2 4]",correct:true},{text:"B. [1 2; 3 4]",correct:false},{text:"C. [4 3; 2 1]",correct:false},{text:"D. [2 1; 4 3]",correct:false}]},
+{question:"If |a| = 5, |b| = 3, a·b = 0, they are?",answers:[{text:"A. Parallel",correct:false},{text:"B. Perpendicular",correct:true},{text:"C. Equal",correct:false},{text:"D. Collinear",correct:false}]},
+{question:"Vector a = 3i + 4j, |a| = ?",answers:[{text:"A. 7",correct:false},{text:"B. 5",correct:true},{text:"C. 25",correct:false},{text:"D. 1",correct:false}]},
+{question:"Unit vector along i is?",answers:[{text:"A. 2i",correct:false},{text:"B. i",correct:true},{text:"C. 0",correct:false},{text:"D. j",correct:false}]},
+{question:"If a = (2,3) and b = (1,-1), a + b = ?",answers:[{text:"A. (3,2)",correct:true},{text:"B. (1,4)",correct:false},{text:"C. (2,2)",correct:false},{text:"D. (3,4)",correct:false}]},
+{question:"If a = (2,3), b = (1,-1), a·b = ?",answers:[{text:"A. 5",correct:false},{text:"B. -1",correct:true},{text:"C. 1",correct:false},{text:"D. 2",correct:false}]},
+{question:"sin 30° = ?",answers:[{text:"A. 1",correct:false},{text:"B. 1/2",correct:true},{text:"C. √3/2",correct:false},{text:"D. 0",correct:false}]},
+{question:"cos 60° = ?",answers:[{text:"A. 1/2",correct:true},{text:"B. √3/2",correct:false},{text:"C. 1",correct:false},{text:"D. 0",correct:false}]},
+{question:"tan 45° = ?",answers:[{text:"A. 0",correct:false},{text:"B. 1",correct:true},{text:"C. √3",correct:false},{text:"D. 1/√3",correct:false}]},
+{question:"sin²θ + cos²θ = ?",answers:[{text:"A. 0",correct:false},{text:"B. 1",correct:true},{text:"C. 2",correct:false},{text:"D. tanθ",correct:false}]},
+{question:"If sin θ = 3/5, cos θ = ?",answers:[{text:"A. 3/5",correct:false},{text:"B. 4/5",correct:true},{text:"C. 5/3",correct:false},{text:"D. 5/4",correct:false}]},
+{question:"cos 2θ = ?",answers:[{text:"A. 2cos²θ - 1",correct:true},{text:"B. 2sin²θ",correct:false},{text:"C. cosθ - sinθ",correct:false},{text:"D. 1 - sinθ",correct:false}]},
+{question:"sin 2θ = ?",answers:[{text:"A. cos²θ - sin²θ",correct:false},{text:"B. 2sinθcosθ",correct:true},{text:"C. sinθ + cosθ",correct:false},{text:"D. 2tanθ",correct:false}]},
+{question:"Solve: sin x = 1/2, 0° ≤ x ≤ 360°, x = ?",answers:[{text:"A. 30°, 150°",correct:true},{text:"B. 30°, 60°",correct:false},{text:"C. 60°, 120°",correct:false},{text:"D. 45°, 135°",correct:false}]},
+{question:"Derivative of x³ is?",answers:[{text:"A. x²",correct:false},{text:"B. 3x²",correct:true},{text:"C. 3x",correct:false},{text:"D. x³",correct:false}]},
+{question:"Derivative of sin x is?",answers:[{text:"A. -sin x",correct:false},{text:"B. cos x",correct:true},{text:"C. -cos x",correct:false},{text:"D. tan x",correct:false}]},
+{question:"Derivative of cos x is?",answers:[{text:"A. cos x",correct:false},{text:"B. -sin x",correct:true},{text:"C. sin x",correct:false},{text:"D. sec²x",correct:false}]},
+{question:"Derivative of eˣ is?",answers:[{text:"A. eˣ",correct:true},{text:"B. xeˣ",correct:false},{text:"C. 0",correct:false},{text:"D. ln x",correct:false}]},
+{question:"Derivative of ln x is?",answers:[{text:"A. x",correct:false},{text:"B. 1/x",correct:true},{text:"C. ln x",correct:false},{text:"D. eˣ",correct:false}]},
+{question:"If y = 2x² + 3x, dy/dx at x=1 is?",answers:[{text:"A. 5",correct:false},{text:"B. 7",correct:true},{text:"C. 4",correct:false},{text:"D. 6",correct:false}]},
+{question:"∫ 2x dx = ?",answers:[{text:"A. x² + C",correct:true},{text:"B. 2x² + C",correct:false},{text:"C. x + C",correct:false},{text:"D. 2 + C",correct:false}]},
+{question:"∫ cos x dx = ?",answers:[{text:"A. -sin x + C",correct:false},{text:"B. sin x + C",correct:true},{text:"C. cos x + C",correct:false},{text:"D. tan x + C",correct:false}]},
+{question:"∫ 1/x dx = ?",answers:[{text:"A. ln x + C",correct:true},{text:"B. 1/x² + C",correct:false},{text:"C. x + C",correct:false},{text:"D. eˣ + C",correct:false}]},
+{question:"∫₀¹ x dx = ?",answers:[{text:"A. 1",correct:false},{text:"B. 1/2",correct:true},{text:"C. 2",correct:false},{text:"D. 0",correct:false}]},
+{question:"Area under y = x from 0 to 2 is?",answers:[{text:"A. 4",correct:false},{text:"B. 2",correct:true},{text:"C. 1",correct:false},{text:"D. 8",correct:false}]},
+{question:"If y = x², dy/dx = 0 at?",answers:[{text:"A. x = 1",correct:false},{text:"B. x = 0",correct:true},{text:"C. x = -1",correct:false},{text:"D. x = 2",correct:false}]},
+{question:"Second derivative of x³ is?",answers:[{text:"A. 3x²",correct:false},{text:"B. 6x",correct:true},{text:"C. 6",correct:false},{text:"D. x",correct:false}]},
+{question:"Limit: lim x→2 (x² - 4)/(x - 2) = ?",answers:[{text:"A. 2",correct:false},{text:"B. 4",correct:true},{text:"C. 0",correct:false},{text:"D. 1",correct:false}]},
+{question:"Arithmetic progression: 2,5,8,... 10th term = ?",answers:[{text:"A. 29",correct:true},{text:"B. 26",correct:false},{text:"C. 32",correct:false},{text:"D. 23",correct:false}]},
+{question:"Sum of first 5 terms of 2,5,8,... = ?",answers:[{text:"A. 40",correct:true},{text:"B. 35",correct:false},{text:"C. 45",correct:false},{text:"D. 30",correct:false}]},
+{question:"Geometric progression: 2,4,8,... 5th term = ?",answers:[{text:"A. 16",correct:false},{text:"B. 32",correct:true},{text:"C. 64",correct:false},{text:"D. 24",correct:false}]},
+{question:"Sum to infinity of 1 + 1/2 + 1/4 + ... = ?",answers:[{text:"A. 1",correct:false},{text:"B. 2",correct:true},{text:"C. 3",correct:false},{text:"D. 0",correct:false}]},
+{question:"If P(A) = 0.4, P(not A) = ?",answers:[{text:"A. 0.4",correct:false},{text:"B. 0.6",correct:true},{text:"C. 1.4",correct:false},{text:"D. 0",correct:false}]},
+{question:"Probability of getting a 6 on a die is?",answers:[{text:"A. 1/2",correct:false},{text:"B. 1/6",correct:true},{text:"C. 1/3",correct:false},{text:"D. 5/6",correct:false}]},
+{question:"Probability of head in coin toss is?",answers:[{text:"A. 1/2",correct:true},{text:"B. 1/4",correct:false},{text:"C. 1",correct:false},{text:"D. 0",correct:false}]},
+{question:"If P(A)=0.5, P(B)=0.3 and independent, P(A and B) = ?",answers:[{text:"A. 0.8",correct:false},{text:"B. 0.15",correct:true},{text:"C. 0.2",correct:false},{text:"D. 0.5",correct:false}]},
+{question:"Mean of 2,4,6,8 = ?",answers:[{text:"A. 4",correct:false},{text:"B. 5",correct:true},{text:"C. 6",correct:false},{text:"D. 20",correct:false}]},
+{question:"Median of 1,3,5,7,9 = ?",answers:[{text:"A. 3",correct:false},{text:"B. 5",correct:true},{text:"C. 7",correct:false},{text:"D. 1",correct:false}]},
+{question:"Mode of 2,2,3,4,4,4,5 = ?",answers:[{text:"A. 2",correct:false},{text:"B. 4",correct:true},{text:"C. 3",correct:false},{text:"D. 5",correct:false}]},
+{question:"Variance of 2,4,6 is? Mean=4",answers:[{text:"A. 2",correct:false},{text:"B. 8/3",correct:true},{text:"C. 4",correct:false},{text:"D. 3",correct:false}]},
+{question:"Standard deviation is square root of?",answers:[{text:"A. Mean",correct:false},{text:"B. Variance",correct:true},{text:"C. Mode",correct:false},{text:"D. Range",correct:false}]},
+{question:"If y = sin 2x, dy/dx = ?",answers:[{text:"A. cos 2x",correct:false},{text:"B. 2cos 2x",correct:true},{text:"C. -cos 2x",correct:false},{text:"D. sin 2x",correct:false}]},
+{question:"If y = (x+1)², dy/dx = ?",answers:[{text:"A. 2x+1",correct:false},{text:"B. 2(x+1)",correct:true},{text:"C. x+1",correct:false},{text:"D. 2x",correct:false}]},
+{question:"Chain rule: d/dx (3x²+1)³ at x=0 is?",answers:[{text:"A. 0",correct:true},{text:"B. 3",correct:false},{text:"C. 1",correct:false},{text:"D. 9",correct:false}]},
+{question:"Product rule: d/dx (x·sin x) = ?",answers:[{text:"A. sin x + x cos x",correct:true},{text:"B. cos x",correct:false},{text:"C. sin x",correct:false},{text:"D. x cos x",correct:false}]},
+{question:"Quotient rule: d/dx (x/(x+1)) at x=1 = ?",answers:[{text:"A. 1/2",correct:false},{text:"B. 1/4",correct:true},{text:"C. 1",correct:false},{text:"D. 0",correct:false}]},
+{question:"Equation of tangent to y=x² at x=1 is?",answers:[{text:"A. y = 2x -1",correct:true},{text:"B. y = x+1",correct:false},{text:"C. y = 2x+1",correct:false},{text:"D. y = x-1",correct:false}]},
+{question:"Stationary point of y = x² -4x +3 is?",answers:[{text:"A. (2,-1)",correct:true},{text:"B. (1,0)",correct:false},{text:"C. (0,3)",correct:false},{text:"D. (-2,15)",correct:false}]},
+{question:"∫ (3x²) dx = ?",answers:[{text:"A. x³ + C",correct:true},{text:"B. 3x³ + C",correct:false},{text:"C. 6x + C",correct:false},{text:"D. x² + C",correct:false}]},
+{question:"∫ eˣ dx = ?",answers:[{text:"A. eˣ + C",correct:true},{text:"B. xeˣ + C",correct:false},{text:"C. ln x + C",correct:false},{text:"D. 0",correct:false}]},
+{question:"If f(x)=x²+2x, f'(x)=?",answers:[{text:"A. 2x+2",correct:true},{text:"B. x+2",correct:false},{text:"C. 2x",correct:false},{text:"D. x²",correct:false}]},
+{question:"Inverse of matrix [2 0; 0 2] is?",answers:[{text:"A. [1/2 0; 0 1/2]",correct:true},{text:"B. [2 0; 0 2]",correct:false},{text:"C. [0 2; 2 0]",correct:false},{text:"D. [1 0; 0 1]",correct:false}]},
+{question:"If det A = 0, matrix is?",answers:[{text:"A. Invertible",correct:false},{text:"B. Singular",correct:true},{text:"C. Identity",correct:false},{text:"D. Zero",correct:false}]},
+{question:"Solve: |x - 2| = 3, x = ?",answers:[{text:"A. 5 or -1",correct:true},{text:"B. 5 or 1",correct:false},{text:"C. -5 or 1",correct:false},{text:"D. 2 or 3",correct:false}]},
+{question:"Solve: x² - 3x - 10 = 0",answers:[{text:"A. 5 or -2",correct:true},{text:"B. 5 or 2",correct:false},{text:"C. -5 or 2",correct:false},{text:"D. 10 or -1",correct:false}]},
+{question:"Sum of roots of x² -5x +6=0 is?",answers:[{text:"A. 6",correct:false},{text:"B. 5",correct:true},{text:"C. -5",correct:false},{text:"D. -6",correct:false}]},
+{question:"Product of roots of x² -5x +6=0 is?",answers:[{text:"A. 5",correct:false},{text:"B. 6",correct:true},{text:"C. -6",correct:false},{text:"D. 1",correct:false}]},
+{question:"Discriminant of x² +2x +1 = ?",answers:[{text:"A. 0",correct:true},{text:"B. 4",correct:false},{text:"C. 8",correct:false},{text:"D. -4",correct:false}]},
+{question:"If roots are equal, discriminant = ?",answers:[{text:"A. >0",correct:false},{text:"B. 0",correct:true},{text:"C. <0",correct:false},{text:"D. 1",correct:false}]},
+{question:"Partial fractions: 1/(x(x+1)) = ?",answers:[{text:"A. 1/x - 1/(x+1)",correct:true},{text:"B. 1/x + 1/(x+1)",correct:false},{text:"C. 1/x²",correct:false},{text:"D. 1/(x+1)",correct:false}]},
+{question:"If A ⊂ B and B ⊂ A, then?",answers:[{text:"A. A = B",correct:true},{text:"B. A ≠ B",correct:false},{text:"C. A > B",correct:false},{text:"D. A ∩ B = ∅",correct:false}]},
+{question:"n(A)=5, n(B)=3, n(A∩B)=2, n(A∪B)=?",answers:[{text:"A. 8",correct:false},{text:"B. 6",correct:true},{text:"C. 10",correct:false},{text:"D. 5",correct:false}]},
+{question:"De Morgan: (A∪B)' = ?",answers:[{text:"A. A' ∩ B'",correct:true},{text:"B. A' ∪ B'",correct:false},{text:"C. A ∩ B",correct:false},{text:"D. A ∪ B",correct:false}]},
+{question:"Function f(x)=2x is?",answers:[{text:"A. One-to-one",correct:true},{text:"B. Many-to-one",correct:false},{text:"C. Constant",correct:false},{text:"D. Not a function",correct:false}]},
+{question:"Inverse of f(x)=2x+1 is?",answers:[{text:"A. (x-1)/2",correct:true},{text:"B. (x+1)/2",correct:false},{text:"C. 2x-1",correct:false},{text:"D. x/2+1",correct:false}]},
+{question:"If g(x)=x² and f(x)=x+1, (f∘g)(2) = ?",answers:[{text:"A. 4",correct:false},{text:"B. 5",correct:true},{text:"C. 6",correct:false},{text:"D. 3",correct:false}]},
+{question:"Domain of 1/(x-2) is?",answers:[{text:"A. All x ≠ 2",correct:true},{text:"B. All x",correct:false},{text:"C. x > 2",correct:false},{text:"D. x < 2",correct:false}]},
+{question:"Range of y = x² is?",answers:[{text:"A. y ≥ 0",correct:true},{text:"B. y ≤ 0",correct:false},{text:"C. All y",correct:false},{text:"D. y > 1",correct:false}]},
+{question:"If tan θ = 1, θ = ?",answers:[{text:"A. 30°",correct:false},{text:"B. 45°",correct:true},{text:"C. 60°",correct:false},{text:"D. 90°",correct:false}]},
+{question:"sec θ = 1/cos θ, cosec θ = ?",answers:[{text:"A. 1/sin θ",correct:true},{text:"B. 1/tan θ",correct:false},{text:"C. sin θ",correct:false},{text:"D. cos θ",correct:false}]},
+{question:"cot θ = ?",answers:[{text:"A. 1/tan θ",correct:true},{text:"B. tan θ",correct:false},{text:"C. sin θ",correct:false},{text:"D. cos θ",correct:false}]},
+{question:"If a triangle has sides 3,4,5, it is?",answers:[{text:"A. Isosceles",correct:false},{text:"B. Right-angled",correct:true},{text:"C. Equilateral",correct:false},{text:"D. Obtuse",correct:false}]},
+{question:"Cosine rule: c² = ?",answers:[{text:"A. a² + b² - 2ab cos C",correct:true},{text:"B. a² + b² + 2ab cos C",correct:false},{text:"C. a² - b²",correct:false},{text:"D. a² + b²",correct:false}]},
+{question:"Sine rule: a/sin A = ?",answers:[{text:"A. 2R",correct:true},{text:"B. R",correct:false},{text:"C. 2r",correct:false},{text:"D. b/sin B + c",correct:false}]},
+{question:"Area of triangle = 1/2 ab sin ?",answers:[{text:"A. A",correct:false},{text:"B. C",correct:true},{text:"C. B + C",correct:false},{text:"D. 90°",correct:false}]},
+{question:"If |a| = 2, |b| = 3, angle 60°, a·b = ?",answers:[{text:"A. 6",correct:false},{text:"B. 3",correct:true},{text:"C. 2",correct:false},{text:"D. 5",correct:false}]},
+{question:"Cross product |a × b| = |a||b| sin ?",answers:[{text:"A. θ",correct:true},{text:"B. 2θ",correct:false},{text:"C. cos θ",correct:false},{text:"D. 0",correct:false}]},
+{question:"Equation of line through (0,0) and (1,2) is?",answers:[{text:"A. y = 2x",correct:true},{text:"B. y = x+1",correct:false},{text:"C. y = x",correct:false},{text:"D. y = 2x+1",correct:false}]},
+{question:"Slope of line y = 3x + 2 is?",answers:[{text:"A. 2",correct:false},{text:"B. 3",correct:true},{text:"C. 1",correct:false},{text:"D. 0",correct:false}]},
+{question:"Distance between (0,0) and (3,4) is?",answers:[{text:"A. 7",correct:false},{text:"B. 5",correct:true},{text:"C. 25",correct:false},{text:"D. 1",correct:false}]},
+{question:"Midpoint of (0,0) and (2,4) is?",answers:[{text:"A. (1,2)",correct:true},{text:"B. (2,4)",correct:false},{text:"C. (0,2)",correct:false},{text:"D. (1,4)",correct:false}]},
+{question:"Circle: x² + y² = 25, radius = ?",answers:[{text:"A. 25",correct:false},{text:"B. 5",correct:true},{text:"C. 10",correct:false},{text:"D. 2",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_FMaths_SS3',st.value);localStorage.setItem('Class_FMaths_SS3',cl.value);localStorage.setItem('Score_FMaths_SS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

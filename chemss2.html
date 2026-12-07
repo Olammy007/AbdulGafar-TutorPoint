@@ -1,1299 +1,155 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <title>AbdulGafar Awesome ICT Exam</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS2 Chemistry CBT</title>
 <style>
-
-* {
-
-    margin: 0;
-
-    padding: 0;
-
-    font-family: 'Poppins',sans-seriff;
-
-    box-sizing: border-box;
-
-}
-
-body{
-
-    background: orange;
-
-}
-
-.app{
-
-    background: lightgreen;
-
-    width: 90%;
-
-    max-width: 600px;
-
-    margin: 100px auto 0;
-
-    border: 6px solid brown; 
-
-    border-radius: 10px;
-
-    padding: 30px;
-
-}
-
-.app h1{
-
-    font-weight: 25px;
-
-    color: #001e4d;
-
-    font-weight: 600;
-
-    border-bottom: 1px solid #333;
-
-    padding-bottom: 30px;
-
-    text-align: center;
-
-}
-
-.quiz{
-
-    padding: 20px 0;
-
-}
-
-.quiz h2{
-
-    font-size: 18px;
-
-    color: #001e4d;
-
-    font-weight: 600;
-
-}
-
-.btn{
-
-    background: #fff;
-
-    color: #222;
-
-    font-weight: 500;
-
-    width: 100%;
-
-    border: 1px solid #222;
-
-    padding: 10px;
-
-    margin: 10px 0;
-
-    text-align: left;
-
-    border-radius: 4px;
-
-    cursor: pointer;
-
-    transition: all 0.3s;
-
-}
-
-.btn:hover:not([disabled]){
-
-    background: #222;
-
-    color: #fff;
-
-}
-
-.btn:disabled{
-
-    cursor: no-drop;
-
-}
-
-#next-btn{
-
-    background: #001e4d;
-
-    color: #fff;
-
-    font-weight: 500;
-
-    width: 150px;
-
-    border: 0;
-
-    padding: 10px;
-
-    margin: 20px auto 0;
-
-    border-radius: 4px;
-
-    cursor: pointer;
-
-    display: none;
-
-}
-
-.correct{
-
-    background: #9aeabc;
-
-}
-
-.incorrect{
-
-    background: #ff9393;
-
-}
-
-.b{
-
-    display: flex;
-
-    background: #001e4d;
-
-    gap: 80px;
-
-    justify-content: center;
-
-    align-items: center;
-
-    align-content: center;
-
-}
-
-.b button{
-
-    background-color: purple;
-
-    color: white;
-
-}
-
-#st{
-
-    font: 0.7em sans-serif;
-
-    font-weight: bold;
-
-}
-
-#cl{
-
-    font: 0.7em sans-serif;
-
-    font-weight: bold;
-
-}
-
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
 </style>
-
 </head>
-
 <body>
-
 <div class="app">
-
-    <h1><img src="logo2.png" width="100" height="100" align="left">AbdulGafar TutorPoint Periodic CBT Evaluation</h1>
-
-<h3 align="center">
-
-<form >
-
-Subject:<input type="text" id="st" name="uname"/>
-
-</form>
-
-Class:<input type="text" id="cl" class="uclass"/>
-
-<br/>
-
-<div class="container">
-
-<h5>Time Left<br> <span id="demo"></span></h5>
-
-<h5 align = "left">(<span id="number">0</span> of 50)</h5></div>
-
-</h3>
-
-    <div class="quiz">
-
-        <h2 id="question">Question goes here</h2>
-
-        <div id="answer-buttons">
-
-            <button class="btn">Answer 1</button>
-
-            <button class="btn">Answer 2</button>
-
-            <button class="btn">Answer 3</button>
-
-            <button class="btn">Answer 4</button>
-
-        </div>
-
-           <button id="next-btn">Next</button>
-
-   <div class="b">
-
-         <button hidden id="clear-btn" onclick="location.reload()">Reset</button>
-
-         <button hidden id="print-btn" onclick="myfunc()">Submit</button>
-
-   </div>
-
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS2 Chemistry CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS2A" value="SS2"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
 <script>
-
 const questions = [
-{
-
-question: ". Travelling by air nowadays is an*essential evil*",
-
-answers: [
-
-    { text: "A.Metaphor", correct: false},
-
-    { text: "B.Oxymoron", correct: true},
-
-    { text: "C.Litotes", correct: false},
-
-]
-
-},
-
-{
-
-question: "Everyone should realize *life is but deferred death*.",
-
-answers: [
-
-    { text: "A.Simile", correct: false},
-
-    { text: "B.Hyperbole", correct: false},
-
-    { text: "C.Paradox", correct: true},
-
-]
-
-},
-
-{
-
-question:".*If you want to live long, drive very fast*",
-
-answers: [
-
-    { text: "A.Irony", correct: true},
-
-    { text: "B.Oxymoron", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-
-{
-
-question: ".The Man often tells his wife that he has *an ocean of love for her*",
-
-answers: [
-
-    { text: "A. Oxymoron", correct: false},
-
-    { text: "B.Simile", correct: false},
-
-    { text: "C.Hyperbole", correct: true},
-
-]
-
-},
-
-{
-
-question: ". Desmond is a speaker of *no little ability*",
-
-answers: [
-
-    { text: "A.Oxymoron", correct: false},
-
-    { text: "B.Hyperbole", correct: false},
-
-    { text: "C.litotes", correct: true},
-
-]
-
-},
-
-{
-
-question: ".We have a *slim chance* of winning the game",
-
-answers: [
-
-    { text: "A.Simile", correct: false},
-
-    { text: "B.Metarphor", correct: true},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-
-{
-
-question: ".*The latest book of the author spoke* of his proficiency",
-
-answers: [
-
-    { text: "Metonymy", correct: false},
-
-    { text: "Personification", correct: true},
-
-    { text: "Synecdoche", correct: false},
-
-]
-
-},
-
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: "*How great is your mercy oh Lord?*.",
-
-answers: [
-
-    { text: "A.Rhetorical", correct: true},
-
-    { text: "B.Synecdoche", correct: false},
-
-    { text: "C.litotes", correct: false},
-
-]
-
-},
-{
-
-question: ". The host invited *so many queens of the night* to the party",
-
-answers: [
-
-    { text: "A.Metonymy", correct: false},
-
-    { text: "B.Euphemism", correct: true},
-
-    { text: "C.Oxymoron", correct: false},
-
-]
-
-},
-
-{
-
-question: ". Uneasy lies *the head* that wears a crown",
-
-answers: [
-
-    { text: "A.Litotes", correct: false},
-
-    { text: "B.Synecdoche", correct: true},
-
-    { text: "C.Metarphor", correct: false},
-
-]
-
-}
-
-    
-
+{question:"Chemistry is the study of?",answers:[{text:"A. Living things only",correct:false},{text:"B. Composition, structure and properties of matter",correct:true},{text:"C. Rocks only",correct:false},{text:"D. Energy only",correct:false}]},
+{question:"Which is a physical change?",answers:[{text:"A. Burning of wood",correct:false},{text:"B. Melting of ice",correct:true},{text:"C. Rusting of iron",correct:false},{text:"D. Cooking food",correct:false}]},
+{question:"Which is a chemical change?",answers:[{text:"A. Dissolving salt",correct:false},{text:"B. Burning of paper",correct:true},{text:"C. Freezing water",correct:false},{text:"D. Breaking glass",correct:false}]},
+{question:"An element is?",answers:[{text:"A. Substance made of two elements",correct:false},{text:"B. Substance that cannot be split into simpler substances",correct:true},{text:"C. Mixture of two compounds",correct:false},{text:"D. Solution",correct:false}]},
+{question:"Which is an element?",answers:[{text:"A. Water",correct:false},{text:"B. Sodium chloride",correct:false},{text:"C. Iron",correct:true},{text:"D. Carbon dioxide",correct:false}]},
+{question:"Which is a compound?",answers:[{text:"A. Oxygen",correct:false},{text:"B. Water",correct:true},{text:"C. Gold",correct:false},{text:"D. Hydrogen",correct:false}]},
+{question:"Which is a mixture?",answers:[{text:"A. Air",correct:true},{text:"B. Water",correct:false},{text:"C. Salt",correct:false},{text:"D. Sugar",correct:false}]},
+{question:"Atomic number is number of?",answers:[{text:"A. Neutrons",correct:false},{text:"B. Protons",correct:true},{text:"C. Electrons + neutrons",correct:false},{text:"D. Mass",correct:false}]},
+{question:"Mass number = ?",answers:[{text:"A. Protons + neutrons",correct:true},{text:"B. Protons only",correct:false},{text:"C. Electrons only",correct:false},{text:"D. Neutrons - protons",correct:false}]},
+{question:"Isotopes have same?",answers:[{text:"A. Mass number",correct:false},{text:"B. Atomic number, different mass number",correct:true},{text:"C. Neutrons",correct:false},{text:"D. Electrons different",correct:false}]},
+{question:"Which is an isotope of carbon?",answers:[{text:"A. Carbon-12 and Carbon-14",correct:true},{text:"B. Carbon and Oxygen",correct:false},{text:"C. Carbon and Nitrogen",correct:false},{text:"D. Carbon-12 only",correct:false}]},
+{question:"Electronic configuration of Sodium (11) is?",answers:[{text:"A. 2,8,1",correct:true},{text:"B. 2,8,2",correct:false},{text:"C. 2,8,8",correct:false},{text:"D. 2,7",correct:false}]},
+{question:"Electronic configuration of Oxygen (8) is?",answers:[{text:"A. 2,6",correct:true},{text:"B. 2,8",correct:false},{text:"C. 2,4",correct:false},{text:"D. 2,8,6",correct:false}]},
+{question:"Group in periodic table means?",answers:[{text:"A. Horizontal row",correct:false},{text:"B. Vertical column",correct:true},{text:"C. Diagonal",correct:false},{text:"D. Block",correct:false}]},
+{question:"Period in periodic table means?",answers:[{text:"A. Vertical column",correct:false},{text:"B. Horizontal row",correct:true},{text:"C. Group",correct:false},{text:"D. Family",correct:false}]},
+{question:"Group 1 elements are called?",answers:[{text:"A. Halogens",correct:false},{text:"B. Alkali metals",correct:true},{text:"C. Noble gases",correct:false},{text:"D. Alkaline earth metals",correct:false}]},
+{question:"Group 7 elements are called?",answers:[{text:"A. Alkali metals",correct:false},{text:"B. Halogens",correct:true},{text:"C. Noble gases",correct:false},{text:"D. Transition metals",correct:false}]},
+{question:"Group 0 elements are called?",answers:[{text:"A. Halogens",correct:false},{text:"B. Noble gases",correct:true},{text:"C. Alkali metals",correct:false},{text:"D. Metals",correct:false}]},
+{question:"Which is a noble gas?",answers:[{text:"A. Chlorine",correct:false},{text:"B. Argon",correct:true},{text:"C. Sodium",correct:false},{text:"D. Calcium",correct:false}]},
+{question:"Valency of Oxygen is?",answers:[{text:"A. 1",correct:false},{text:"B. 2",correct:true},{text:"C. 3",correct:false},{text:"D. 4",correct:false}]},
+{question:"Valency of Sodium is?",answers:[{text:"A. 2",correct:false},{text:"B. 1",correct:true},{text:"C. 3",correct:false},{text:"D. 0",correct:false}]},
+{question:"Formula of sodium chloride is?",answers:[{text:"A. NaCl2",correct:false},{text:"B. NaCl",correct:true},{text:"C. Na2Cl",correct:false},{text:"D. NaO",correct:false}]},
+{question:"Formula of water is?",answers:[{text:"A. CO2",correct:false},{text:"B. H2O",correct:true},{text:"C. O2",correct:false},{text:"D. H2SO4",correct:false}]},
+{question:"Formula of carbon dioxide is?",answers:[{text:"A. CO",correct:false},{text:"B. CO2",correct:true},{text:"C. C2O",correct:false},{text:"D. CaO",correct:false}]},
+{question:"Mole is amount containing?",answers:[{text:"A. 6.02 x 10^23 particles",correct:true},{text:"B. 1 particle",correct:false},{text:"C. 100 particles",correct:false},{text:"D. 6.02 x 10^12",correct:false}]},
+{question:"Avogadro's number is?",answers:[{text:"A. 6.02 x 10^23",correct:true},{text:"B. 1.6 x 10^-19",correct:false},{text:"C. 3.0 x 10^8",correct:false},{text:"D. 9.11 x 10^-31",correct:false}]},
+{question:"Molar mass of H2O (H=1, O=16) is?",answers:[{text:"A. 16",correct:false},{text:"B. 18 g/mol",correct:true},{text:"C. 17",correct:false},{text:"D. 20",correct:false}]},
+{question:"Molar mass of CO2 (C=12, O=16) is?",answers:[{text:"A. 28",correct:false},{text:"B. 44 g/mol",correct:true},{text:"C. 32",correct:false},{text:"D. 12",correct:false}]},
+{question:"Molar mass of NaCl (Na=23, Cl=35.5) is?",answers:[{text:"A. 58.5 g/mol",correct:true},{text:"B. 35.5",correct:false},{text:"C. 23",correct:false},{text:"D. 81.5",correct:false}]},
+{question:"Number of moles in 36g of water is?",answers:[{text:"A. 1",correct:false},{text:"B. 2",correct:true},{text:"C. 3",correct:false},{text:"D. 4",correct:false}]},
+{question:"Empirical formula is?",answers:[{text:"A. Simplest whole number ratio of atoms",correct:true},{text:"B. Actual number of atoms",correct:false},{text:"C. Mass ratio",correct:false},{text:"D. Volume ratio",correct:false}]},
+{question:"Molecular formula of glucose C6H12O6, empirical formula is?",answers:[{text:"A. C6H12O6",correct:false},{text:"B. CH2O",correct:true},{text:"C. C2H4O2",correct:false},{text:"D. CHO",correct:false}]},
+{question:"Acid turns blue litmus?",answers:[{text:"A. Blue",correct:false},{text:"B. Red",correct:true},{text:"C. No change",correct:false},{text:"D. Green",correct:false}]},
+{question:"Base turns red litmus?",answers:[{text:"A. Red",correct:false},{text:"B. Blue",correct:true},{text:"C. Yellow",correct:false},{text:"D. No change",correct:false}]},
+{question:"pH of neutral solution is?",answers:[{text:"A. 0",correct:false},{text:"B. 7",correct:true},{text:"C. 14",correct:false},{text:"D. 1",correct:false}]},
+{question:"pH of acid is?",answers:[{text:"A. Greater than 7",correct:false},{text:"B. Less than 7",correct:true},{text:"C. Equal 7",correct:false},{text:"D. 14",correct:false}]},
+{question:"Which is a strong acid?",answers:[{text:"A. Ethanoic acid",correct:false},{text:"B. Hydrochloric acid",correct:true},{text:"C. Carbonic acid",correct:false},{text:"D. Citric acid",correct:false}]},
+{question:"Which is a weak acid?",answers:[{text:"A. H2SO4",correct:false},{text:"B. Ethanoic acid",correct:true},{text:"C. HCl",correct:false},{text:"D. HNO3",correct:false}]},
+{question:"Neutralization reaction: Acid + Base → ?",answers:[{text:"A. Salt + Water",correct:true},{text:"B. Salt + Hydrogen",correct:false},{text:"C. Salt + Oxygen",correct:false},{text:"D. Water + Gas",correct:false}]},
+{question:"HCl + NaOH → ?",answers:[{text:"A. NaCl + H2O",correct:true},{text:"B. NaCl + H2",correct:false},{text:"C. Na2O + H2O",correct:false},{text:"D. NaH + Cl",correct:false}]},
+{question:"Which is a salt?",answers:[{text:"A. NaOH",correct:false},{text:"B. NaCl",correct:true},{text:"C. HCl",correct:false},{text:"D. H2SO4",correct:false}]},
+{question:"Oxidation is?",answers:[{text:"A. Gain of electrons / loss of hydrogen",correct:false},{text:"B. Loss of electrons / gain of oxygen",correct:true},{text:"C. Gain of electrons",correct:false},{text:"D. Loss of oxygen",correct:false}]},
+{question:"Reduction is?",answers:[{text:"A. Loss of electrons",correct:false},{text:"B. Gain of electrons / loss of oxygen",correct:true},{text:"C. Gain of oxygen",correct:false},{text:"D. Loss of hydrogen",correct:false}]},
+{question:"Oxidizing agent is substance that?",answers:[{text:"A. Causes oxidation of others, itself reduced",correct:true},{text:"B. Causes reduction",correct:false},{text:"C. Gains oxygen",correct:false},{text:"D. Loses electrons",correct:false}]},
+{question:"Electrolysis is?",answers:[{text:"A. Breaking down by heat",correct:false},{text:"B. Decomposition by electric current",correct:true},{text:"C. Breaking down by light",correct:false},{text:"D. Mixing",correct:false}]},
+{question:"In electrolysis, anode is?",answers:[{text:"A. Negative electrode",correct:false},{text:"B. Positive electrode",correct:true},{text:"C. Neutral",correct:false},{text:"D. Cathode",correct:false}]},
+{question:"In electrolysis, cathode is?",answers:[{text:"A. Positive",correct:false},{text:"B. Negative electrode",correct:true},{text:"C. Neutral",correct:false},{text:"D. Anode",correct:false}]},
+{question:"Electrolysis of water gives?",answers:[{text:"A. Hydrogen at cathode, oxygen at anode",correct:true},{text:"B. Oxygen at cathode",correct:false},{text:"C. Hydrogen at anode",correct:false},{text:"D. Chlorine",correct:false}]},
+{question:"Which is used as electrolyte?",answers:[{text:"A. Distilled water",correct:false},{text:"B. Acidified water / salt solution",correct:true},{text:"C. Pure water",correct:false},{text:"D. Oil",correct:false}]},
+{question:"Rate of reaction increases with?",answers:[{text:"A. Decrease in temperature",correct:false},{text:"B. Increase in temperature and concentration",correct:true},{text:"C. Decrease in surface area",correct:false},{text:"D. No catalyst",correct:false}]},
+{question:"Catalyst does what?",answers:[{text:"A. Increases rate without being consumed",correct:true},{text:"B. Decreases rate",correct:false},{text:"C. Is consumed",correct:false},{text:"D. Changes products",correct:false}]},
+{question:"Equilibrium means?",answers:[{text:"A. Reaction stops",correct:false},{text:"B. Forward rate = backward rate",correct:true},{text:"C. Only forward",correct:false},{text:"D. Only backward",correct:false}]},
+{question:"Le Chatelier's principle states system counteracts?",answers:[{text:"A. Change imposed",correct:true},{text:"B. Catalyst",correct:false},{text:"C. Temperature only",correct:false},{text:"D. Pressure only",correct:false}]},
+{question:"Exothermic reaction?",answers:[{text:"A. Absorbs heat",correct:false},{text:"B. Gives out heat",correct:true},{text:"C. No heat",correct:false},{text:"D. Cold",correct:false}]},
+{question:"Endothermic reaction?",answers:[{text:"A. Gives out heat",correct:false},{text:"B. Absorbs heat",correct:true},{text:"C. No heat",correct:false},{text:"D. Explodes",correct:false}]},
+{question:"Which gas turns limewater milky?",answers:[{text:"A. Oxygen",correct:false},{text:"B. Carbon dioxide",correct:true},{text:"C. Hydrogen",correct:false},{text:"D. Nitrogen",correct:false}]},
+{question:"Hydrogen gas test: burning splint gives?",answers:[{text:"A. Pop sound",correct:true},{text:"B. Relights splint",correct:false},{text:"C. No sound",correct:false},{text:"D. Blue flame",correct:false}]},
+{question:"Oxygen gas test: glowing splint?",answers:[{text:"A. Pops",correct:false},{text:"B. Relights",correct:true},{text:"C. Goes out",correct:false},{text:"D. No effect",correct:false}]},
+{question:"Which gas is used in balloons?",answers:[{text:"A. Oxygen",correct:false},{text:"B. Helium / Hydrogen",correct:true},{text:"C. CO2",correct:false},{text:"D. Nitrogen",correct:false}]},
+{question:"Water is made of hydrogen and oxygen in ratio?",answers:[{text:"A. 1:1",correct:false},{text:"B. 2:1 by volume",correct:true},{text:"C. 1:2",correct:false},{text:"D. 1:8 by mass is 1:8 but volume 2:1",correct:false}]},
+{question:"Hard water contains?",answers:[{text:"A. Na+ salts",correct:false},{text:"B. Ca2+ and Mg2+ salts",correct:true},{text:"C. K+ salts",correct:false},{text:"D. Pure water",correct:false}]},
+{question:"Temporary hardness is removed by?",answers:[{text:"A. Boiling",correct:true},{text:"B. Filtering",correct:false},{text:"C. Cooling",correct:false},{text:"D. Adding salt",correct:false}]},
+{question:"Which is a gas at room temperature?",answers:[{text:"A. Iron",correct:false},{text:"B. Oxygen",correct:true},{text:"C. Sodium",correct:false},{text:"D. Sulphur",correct:false}]},
+{question:"Boyle's law: At constant T, P proportional to?",answers:[{text:"A. V",correct:false},{text:"B. 1/V",correct:true},{text:"C. T",correct:false},{text:"D. n",correct:false}]},
+{question:"Charles' law: At constant P, V proportional to?",answers:[{text:"A. 1/T",correct:false},{text:"B. T (Kelvin)",correct:true},{text:"C. P",correct:false},{text:"D. n",correct:false}]},
+{question:"General gas equation is?",answers:[{text:"A. PV = nRT",correct:true},{text:"B. P = V/T",correct:false},{text:"C. V = P/T",correct:false},{text:"D. PV = T",correct:false}]},
+{question:"Molar volume at STP is?",answers:[{text:"A. 22.4 dm³",correct:true},{text:"B. 24 dm³",correct:false},{text:"C. 10 dm³",correct:false},{text:"D. 1 dm³",correct:false}]},
+{question:"Diffusion is?",answers:[{text:"A. Movement from high to low concentration",correct:true},{text:"B. Low to high",correct:false},{text:"C. No movement",correct:false},{text:"D. Chemical reaction",correct:false}]},
+{question:"Graham's law: Rate of diffusion proportional to?",answers:[{text:"A. 1/√density",correct:true},{text:"B. Density",correct:false},{text:"C. Mass",correct:false},{text:"D. Temperature",correct:false}]},
+{question:"Which diffuses faster: H2 or O2?",answers:[{text:"A. O2",correct:false},{text:"B. H2 (lighter)",correct:true},{text:"C. Same",correct:false},{text:"D. Neither",correct:false}]},
+{question:"Organic chemistry is study of?",answers:[{text:"A. Metals",correct:false},{text:"B. Carbon compounds",correct:true},{text:"C. Inorganic salts",correct:false},{text:"D. Gases",correct:false}]},
+{question:"General formula of alkanes is?",answers:[{text:"A. CnH2n",correct:false},{text:"B. CnH2n+2",correct:true},{text:"C. CnH2n-2",correct:false},{text:"D. CnHn",correct:false}]},
+{question:"General formula of alkenes is?",answers:[{text:"A. CnH2n+2",correct:false},{text:"B. CnH2n",correct:true},{text:"C. CnH2n-2",correct:false},{text:"D. CnHn",correct:false}]},
+{question:"General formula of alkynes is?",answers:[{text:"A. CnH2n",correct:false},{text:"B. CnH2n-2",correct:true},{text:"C. CnH2n+2",correct:false},{text:"D. CnH2n-1",correct:false}]},
+{question:"First member of alkane series is?",answers:[{text:"A. Ethane",correct:false},{text:"B. Methane",correct:true},{text:"C. Propane",correct:false},{text:"D. Butane",correct:false}]},
+{question:"Ethene decolourises?",answers:[{text:"A. Bromine water",correct:true},{text:"B. Limewater",correct:false},{text:"C. Litmus",correct:false},{text:"D. Acid",correct:false}]},
+{question:"Combustion of methane produces?",answers:[{text:"A. CO + H2",correct:false},{text:"B. CO2 + H2O",correct:true},{text:"C. C + H2O",correct:false},{text:"D. CO2 + H2",correct:false}]},
+{question:"Functional group of alcohols is?",answers:[{text:"A. -COOH",correct:false},{text:"B. -OH",correct:true},{text:"C. -CHO",correct:false},{text:"D. -NH2",correct:false}]},
+{question:"Functional group of carboxylic acids is?",answers:[{text:"A. -OH",correct:false},{text:"B. -COOH",correct:true},{text:"C. -CHO",correct:false},{text:"D. -CO-",correct:false}]},
+{question:"Ethanol is used as?",answers:[{text:"A. Fuel and solvent",correct:true},{text:"B. Fertilizer",correct:false},{text:"C. Soap",correct:false},{text:"D. Cement",correct:false}]},
+{question:"Saponification produces?",answers:[{text:"A. Soap + glycerol",correct:true},{text:"B. Soap + water",correct:false},{text:"C. Ester + water",correct:false},{text:"D. Acid + alcohol",correct:false}]},
+{question:"Which is a fossil fuel?",answers:[{text:"A. Wood",correct:false},{text:"B. Coal, petroleum, natural gas",correct:true},{text:"C. Solar",correct:false},{text:"D. Wind",correct:false}]},
+{question:"Fractional distillation of petroleum separates based on?",answers:[{text:"A. Boiling points",correct:true},{text:"B. Melting points",correct:false},{text:"C. Density only",correct:false},{text:"D. Colour",correct:false}]},
+{question:"Cracking is?",answers:[{text:"A. Breaking large hydrocarbons into smaller ones",correct:true},{text:"B. Joining small molecules",correct:false},{text:"C. Burning",correct:false},{text:"D. Distillation",correct:false}]},
+{question:"Which is used to test for starch?",answers:[{text:"A. Benedict's",correct:false},{text:"B. Iodine solution",correct:true},{text:"C. Biuret",correct:false},{text:"D. Litmus",correct:false}]},
+{question:"Benedict's test is for?",answers:[{text:"A. Starch",correct:false},{text:"B. Reducing sugar",correct:true},{text:"C. Protein",correct:false},{text:"D. Fat",correct:false}]},
+{question:"Biuret test is for?",answers:[{text:"A. Sugar",correct:false},{text:"B. Protein",correct:true},{text:"C. Starch",correct:false},{text:"D. Fat",correct:false}]},
+{question:"Which is a polymer?",answers:[{text:"A. Glucose",correct:false},{text:"B. Starch / Polythene",correct:true},{text:"C. Ethanol",correct:false},{text:"D. Methane",correct:false}]},
+{question:"Polymerization is?",answers:[{text:"A. Joining monomers to form polymer",correct:true},{text:"B. Breaking polymer",correct:false},{text:"C. Burning",correct:false},{text:"D. Dissolving",correct:false}]},
+{question:"Which is a natural polymer?",answers:[{text:"A. Polythene",correct:false},{text:"B. Starch / Protein",correct:true},{text:"C. PVC",correct:false},{text:"D. Nylon",correct:false}]},
+{question:"Acid rain is caused by?",answers:[{text:"A. CO2 only",correct:false},{text:"B. SO2 and NO2",correct:true},{text:"C. O2",correct:false},{text:"D. H2",correct:false}]},
+{question:"Ozone layer depletion is caused by?",answers:[{text:"A. CO2",correct:false},{text:"B. CFCs",correct:true},{text:"C. SO2",correct:false},{text:"D. Methane",correct:false}]},
+{question:"Greenhouse gases include?",answers:[{text:"A. CO2, CH4, water vapour",correct:true},{text:"B. O2, N2",correct:false},{text:"C. H2, He",correct:false},{text:"D. Argon",correct:false}]},
+{question:"Which metal is liquid at room temperature?",answers:[{text:"A. Iron",correct:false},{text:"B. Mercury",correct:true},{text:"C. Copper",correct:false},{text:"D. Aluminium",correct:false}]},
+{question:"Which metal is most reactive?",answers:[{text:"A. Gold",correct:false},{text:"B. Potassium",correct:true},{text:"C. Copper",correct:false},{text:"D. Iron",correct:false}]},
+{question:"Rusting requires?",answers:[{text:"A. Oxygen and water",correct:true},{text:"B. Oxygen only",correct:false},{text:"C. Water only",correct:false},{text:"D. Carbon dioxide only",correct:false}]},
+{question:"Galvanizing is coating iron with?",answers:[{text:"A. Tin",correct:false},{text:"B. Zinc",correct:true},{text:"C. Copper",correct:false},{text:"D. Aluminium",correct:false}]},
+{question:"Alloy of copper and zinc is?",answers:[{text:"A. Bronze",correct:false},{text:"B. Brass",correct:true},{text:"C. Steel",correct:false},{text:"D. Solder",correct:false}]},
+{question:"Alloy of copper and tin is?",answers:[{text:"A. Brass",correct:false},{text:"B. Bronze",correct:true},{text:"C. Steel",correct:false},{text:"D. Duralumin",correct:false}]},
+{question:"Steel is alloy of iron and?",answers:[{text:"A. Zinc",correct:false},{text:"B. Carbon",correct:true},{text:"C. Tin",correct:false},{text:"D. Copper",correct:false}]},
 ];
-
-
-
-const questionElement = document.getElementById("question");
-
-const answerButtons = document.getElementById("answer-buttons");
-
-const nextButton = document.getElementById("next-btn");
-
-const resetButton = document.getElementById("clear-btn");
-
-const st4 = document.getElementById("st");
-
-const cl4 = document.getElementById("cl");
-
-const printButton = document.getElementById("print-btn");
-
-const number = document.getElementById("number")
-
-let currentQuestionIndex = 0;
-
-let score = 0;
-
-
-
-function startQuiz(){
-
-    currentQuestionIndex = 0;
-
-    score = 0;
-
-    nextButton.innerHTML = "Next";
-
-    showQuestion();
-
-}
-
-
-
-// Set the date we're counting down to
-
-var countDownDate = new Date(Date.now() + (1 * 60 * 1000)).getTime();
-
-
-
-// Update the count down every 1 second
-
-var x = setInterval(function() {
-
-
-
-  // Get today's date and time
-
-  var now = new Date().getTime();
-
-    
-
-  // Find the distance between now and the count down date
-
-  var distance = countDownDate - now;
-
-    
-
-  // Time calculations for days, hours, minutes and seconds
-
-  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-
-  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-
-  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-
-  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    
-
-  // Output the result in an element with id="demo"
-
-  document.getElementById("demo").innerHTML = hours + "0:"
-
-  + minutes + ":" + seconds + "";
-
-    
-
-  // If the count down is over, write some text 
-
-  if (distance < 0) {
-
-    clearInterval(x);
-
-    document.getElementById("demo").innerHTML = "EXPIRED";
-
-    showScore();
-
-
-
-  }
-
-}, 1000);
-
-
-
-function showQuestion(){
-
-    resetState();
-
-    let currentQuestion = questions[currentQuestionIndex];
-
-    let questionNo = currentQuestionIndex + 1;
-
-    
-
-    questionElement.innerHTML = questionNo + " " + currentQuestion.question;
-
-    number.innerHTML = questionNo + " ";
-
-    
-
-  
-
-    currentQuestion.answers.forEach(answer => {                            
-
-        const button = document.createElement("button");
-
-        button.innerHTML = answer.text;
-
-        button.classList.add("btn");
-
-        answerButtons.appendChild(button);
-
-        if(answer.correct){
-
-            button.dataset.correct = answer.correct;
-
-        }
-
-        button.addEventListener("click",selectAnswer);                     
-
-    });
-
-}
-
-
-
-
-
-function resetState(){
-
-    nextButton.style.display = "none";
-
-   while(answerButtons.firstChild){
-
-        answerButtons.removeChild(answerButtons.firstChild);    
-
-    } 
-
-}
-
-
-
-
-
-
-
-function selectAnswer(e){
-
-    const selectedBtn = e.target;
-
-    const isCorrect = selectedBtn.dataset.correct === "true";
-
-    if(isCorrect){
-
-        selectedBtn.classList.add("correct");
-
-        score++;
-
-    }else{
-
-        selectedBtn.classList.add("incorrect");
-
-    }
-
-    Array.from(answerButtons.children).forEach(button => {
-
-        if(button.dataset.correct=== "true"){
-
-            button.classList.add("correct");
-
-        }
-
-        button.disabled = true;
-
-    });
-
-    nextButton.style.display = "block";
-
-}
-//Save data to local storage
-function myfunc() {
-    //event.preventDefault();
-    st.value;
-    cl.value;
-    score;
-
-    
-
-    localStorage.setItem('Name4', st.value);
-    localStorage.setItem('Class4', cl.value);
-    localStorage.setItem('Score4', score);
-    alert('Your result has been stored in the archive');
-    window.location.href ="subjectss2.html";
-}
-
-
-function showScore(){
-
-    resetState();
-
-    clearInterval(x);
-
-    questionElement.innerHTML = `Congratulations ${st.value}, you scored ${score} out of ${questions.length}!`;
-
-    nextButton.innerHTML = "Next Student";
-
-    resetButton.style.display = "block";
-
-    printButton.style.display = "block";
-
-
-
-
-
-}
-
-
-
-function handleNextButton(){
-
-    currentQuestionIndex++;
-
-    if(currentQuestionIndex < questions.length){
-
-        showQuestion()
-
-    }else{
-
-        showScore();
-
-    }
-
-}
-
-
-
-
-
-
-
-nextButton.addEventListener("click",()=>{
-
-    if(currentQuestionIndex < questions.length){
-
-        handleNextButton();
-
-    }else{
-
-        startQuiz();
-
-
-
-    }
-
-});
-
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Chemistry_SS2',st.value);localStorage.setItem('Class_Chemistry_SS2',cl.value);localStorage.setItem('Score_Chemistry_SS2',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
 startQuiz();
-
 </script>
-
-</p>
-
 </body>
-
 </html>

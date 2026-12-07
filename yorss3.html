@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS3 Yoruba CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS3 Yoruba CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS3A" value="SS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"Ede Yoruba je ede ti a n so ni?",answers:[{text:"A. Ghana nikan",correct:false},{text:"B. Guusu Iwọ-oorun Naijiria",correct:true},{text:"C. Ariwa Naijiria nikan",correct:false},{text:"D. Cameroun nikan",correct:false}]},
+{question:"Awon faweli Yoruba melo ni?",answers:[{text:"A. Marun",correct:false},{text:"B. Meje - a, e, ẹ, i, o, ọ, u",correct:true},{text:"C. Meji",correct:false},{text:"D. Meji-le-logun",correct:false}]},
+{question:"Awon konsonanti Yoruba ti a ko ni ami ni?",answers:[{text:"A. b, d, f",correct:false},{text:"B. gb, ṣ, ẹ",correct:false},{text:"C. m, n, r, l, y, w",correct:true},{text:"D. a, e, i",correct:false}]},
+{question:"Ami ohun wo ni o wa lori 'ọmọ'?",answers:[{text:"A. Ami isale nikan",correct:false},{text:"B. Ami aarin",correct:false},{text:"C. Ami oke",correct:false},{text:"D. Ami isale lori ọ, ami aarin lori mọ",correct:true}]},
+{question:"Ami ohun melo ni o wa ni Yoruba?",answers:[{text:"A. Meji",correct:false},{text:"B. Meta - oke, aarin, isale",correct:true},{text:"C. Marun",correct:false},{text:"D. Mefa",correct:false}]},
+{question:"Kini itumo 'ọmọ'?",answers:[{text:"A. Ile",correct:false},{text:"B. Omi",correct:false},{text:"C. Child / ọmọde",correct:true},{text:"D. Oko",correct:false}]},
+{question:"Kini itumo 'ilé'?",answers:[{text:"A. Omi",correct:false},{text:"B. Oko",correct:false},{text:"C. Ogun",correct:false},{text:"D. Ile / house",correct:true}]},
+{question:"Ewo ni oruko amutorunwa?",answers:[{text:"A. Ade",correct:false},{text:"B. Taiwo",correct:true},{text:"C. Segun",correct:false},{text:"D. Kunle",correct:false}]},
+{question:"Oruko amutorunwa keji ni?",answers:[{text:"A. Taiwo",correct:false},{text:"B. Kehinde",correct:true},{text:"C. Idowu",correct:false},{text:"D. Alaba",correct:false}]},
+{question:"Ọmọ ti a bi leyin ibeji ni a n pe ni?",answers:[{text:"A. Taiwo",correct:false},{text:"B. Kehinde",correct:false},{text:"C. Idowu",correct:true},{text:"D. Alaba",correct:false}]},
+{question:"Ọmọ ti a bi leyin Idowu ni?",answers:[{text:"A. Idowu",correct:false},{text:"B. Taiwo",correct:false},{text:"C. Kehinde",correct:false},{text:"D. Alaba",correct:true}]},
+{question:"Kini itumo oruko 'Ayọdele'?",answers:[{text:"A. Ogun de ile",correct:false},{text:"B. Ayọ de ile / Joy has come home",correct:true},{text:"C. Owo de",correct:false},{text:"D. Ọmọ de",correct:false}]},
+{question:"Ewo ni owe Yoruba?",answers:[{text:"A. Omi tutu",correct:false},{text:"B. Ile nla",correct:false},{text:"C. Bi ina ba n jo, aṣọ ki i sun",correct:true},{text:"D. Oko nla",correct:false}]},
+{question:"Owe: 'Agbajo ọwọ ni a fi n soya' tumọ si?",answers:[{text:"A. Ija dara",correct:false},{text:"B. Isọkan / unity is strength",correct:true},{text:"C. Owo dara",correct:false},{text:"D. Iya dara",correct:false}]},
+{question:"Owe: 'Ile la ti n ko eso rode' tumọ si?",answers:[{text:"A. Oko dara",correct:false},{text:"B. Charity begins at home / iwa dara bere ni ile",correct:true},{text:"C. Omi dara",correct:false},{text:"D. Ogun dara",correct:false}]},
+{question:"Owe: 'Eni ti o ba da ori, ko da ori' tumọ si?",answers:[{text:"A. Ori dara",correct:false},{text:"B. Eniti o ba gbagbe orisun re",correct:false},{text:"C. Ẹni ti ko mọ orisun rẹ ko ni ojo iwaju",correct:true},{text:"D. Ori buru",correct:false}]},
+{question:"Kini 'akọọlẹ'?",answers:[{text:"A. Orin",correct:false},{text:"B. Iwe",correct:false},{text:"C. Iwe itan / written literature",correct:true},{text:"D. Ere",correct:false}]},
+{question:"Kini 'alo'?",answers:[{text:"A. Orin",correct:false},{text:"B. Itan aroso / story telling",correct:true},{text:"C. Ere",correct:false},{text:"D. Iwe",correct:false}]},
+{question:"Alo apamo ni?",answers:[{text:"A. Alo ti o ni orin",correct:false},{text:"B. Alo ti o ni adojuru / riddle story",correct:true},{text:"C. Alo ti o ni ere",correct:false},{text:"D. Alo ti o ni owe",correct:false}]},
+{question:"Kini 'orin ibile'?",answers:[{text:"A. Orin igbalode",correct:false},{text:"B. Orin ti awon baba nla wa n ko",correct:true},{text:"C. Orin oyinbo",correct:false},{text:"D. Orin ile-ẹkọ",correct:false}]},
+{question:"Ewo ni iru orin ibile?",answers:[{text:"A. Hip-hop",correct:false},{text:"B. Ijala, rara, ewi",correct:true},{text:"C. Afrobeats",correct:false},{text:"D. Gospel",correct:false}]},
+{question:"Ijala ni orin ti awon wo n ko?",answers:[{text:"A. Awon obinrin",correct:false},{text:"B. Awon ode / hunters",correct:true},{text:"C. Awon agbe",correct:false},{text:"D. Awon ọmọde",correct:false}]},
+{question:"Ewi ni?",answers:[{text:"A. Orin ode",correct:false},{text:"B. Ewi / poetic chant",correct:true},{text:"C. Ere",correct:false},{text:"D. Alo",correct:false}]},
+{question:"Kini 'asa'?",answers:[{text:"A. Ogun",correct:false},{text:"B. Ise",correct:false},{text:"C. Ọna igbe aye awon eniyan - culture",correct:true},{text:"D. Owo",correct:false}]},
+{question:"Ewo ni apẹẹrẹ asa Yoruba?",answers:[{text:"A. Ibọwo fun agba",correct:true},{text:"B. Ija",correct:false},{text:"C. Ole",correct:false},{text:"D. Iro",correct:false}]},
+{question:"Ọmọ Yoruba fi bọwo fun agba okunrin nipa?",answers:[{text:"A. Dide",correct:false},{text:"B. Dọbalẹ / prostrating",correct:true},{text:"C. Joko",correct:false},{text:"D. Sare",correct:false}]},
+{question:"Ọmọbirin Yoruba fi bọwo fun agba nipa?",answers:[{text:"A. Dọbalẹ",correct:false},{text:"B. Kunle / kneeling",correct:true},{text:"C. Dide",correct:false},{text:"D. Joko",correct:false}]},
+{question:"Kini 'ọwọ' tumọ si ni gbolohun 'Fi ọwọ si iṣẹ'?",answers:[{text:"A. Owo",correct:false},{text:"B. Hand",correct:true},{text:"C. Ese",correct:false},{text:"D. Ori",correct:false}]},
+{question:"Gbolohun 'Mo n lọ si ile-ẹkọ' jẹ gbolohun wo?",answers:[{text:"A. Gbolohun aṣẹ",correct:false},{text:"B. Gbolohun ibeere",correct:false},{text:"C. Gbolohun alaye / declarative",correct:true},{text:"D. Gbolohun ariwo",correct:false}]},
+{question:"Gbolohun 'Ṣe o ti jẹun?' jẹ?",answers:[{text:"A. Alaye",correct:false},{text:"B. Aṣẹ",correct:false},{text:"C. Ibeere / question",correct:true},{text:"D. Ariwo",correct:false}]},
+{question:"Gbolohun 'Joko sibẹ!' jẹ?",answers:[{text:"A. Alaye",correct:false},{text:"B. Ibeere",correct:false},{text:"C. Aṣẹ / command",correct:true},{text:"D. Ariwo",correct:false}]},
+{question:"Ewo ni orọ-ise ni gbolohun 'Ade n ka iwe'?",answers:[{text:"A. Ade",correct:false},{text:"B. Iwe",correct:false},{text:"C. Ka",correct:true},{text:"D. N",correct:false}]},
+{question:"Ewo ni orọ-orukọ ni 'Ade n ka iwe'?",answers:[{text:"A. Ka",correct:false},{text:"B. Ade ati iwe",correct:true},{text:"C. N",correct:false},{text:"D. Ko si",correct:false}]},
+{question:"Kini 'ọrọ-apejuwe'?",answers:[{text:"A. Orọ ti n ṣe apejuwe orukọ - adjective",correct:true},{text:"B. Orọ-ise",correct:false},{text:"C. Orọ-orukọ",correct:false},{text:"D. Orọ-arọpo",correct:false}]},
+{question:"Ewo ni orọ-apejuwe ninu 'Ọmọ rere'?",answers:[{text:"A. Ọmọ",correct:false},{text:"B. Rere",correct:true},{text:"C. Ko si",correct:false},{text:"D. Ọmọ rere",correct:false}]},
+{question:"Kini 'ọrọ-arọpo-orukọ'?",answers:[{text:"A. Orọ ti n duro fun orukọ - pronoun e.g. oun, emi",correct:true},{text:"B. Orọ-ise",correct:false},{text:"C. Orọ-apejuwe",correct:false},{text:"D. Orọ-orukọ",correct:false}]},
+{question:"Ewo ni orọ-arọpo-orukọ?",answers:[{text:"A. Ade",correct:false},{text:"B. Oun",correct:true},{text:"C. Iwe",correct:false},{text:"D. Ile",correct:false}]},
+{question:"Kini itumo 'ìlú'?",answers:[{text:"A. Ile",correct:false},{text:"B. Town / ilu",correct:true},{text:"C. Oko",correct:false},{text:"D. Omi",correct:false}]},
+{question:"Kini itumo 'ọba'?",answers:[{text:"A. Oye",correct:false},{text:"B. King / Ọba",correct:true},{text:"C. Ijoye",correct:false},{text:"D. Ogbon",correct:false}]},
+{question:"Oluaye ti ilu Ibadan ni a n pe ni?",answers:[{text:"A. Ooni",correct:false},{text:"B. Alaafin",correct:false},{text:"C. Olubadan",correct:true},{text:"D. Oba ti Lagos",correct:false}]},
+{question:"Ọba ilu Ife ni?",answers:[{text:"A. Olubadan",correct:false},{text:"B. Ooni ti Ife",correct:true},{text:"C. Alaafin",correct:false},{text:"D. Awujale",correct:false}]},
+{question:"Ọba ilu Oyo ni?",answers:[{text:"A. Ooni",correct:false},{text:"B. Olubadan",correct:false},{text:"C. Alaafin ti Oyo",correct:true},{text:"D. Oba ti Ijebu",correct:false}]},
+{question:"Ọba ilu Ijebu ni?",answers:[{text:"A. Alaafin",correct:false},{text:"B. Ooni",correct:false},{text:"C. Awujale",correct:true},{text:"D. Olubadan",correct:false}]},
+{question:"Kini 'ẹsin ibile Yoruba'?",answers:[{text:"A. Kristiẹni",correct:false},{text:"B. Musulumi",correct:false},{text:"C. Ifa / Orisa worship",correct:true},{text:"D. Ẹsin oyinbo",correct:false}]},
+{question:"Orisa ti o n ṣe ọlọrun irin ni?",answers:[{text:"A. Sango",correct:false},{text:"B. Ogun - god of iron",correct:true},{text:"C. Obatala",correct:false},{text:"D. Yemoja",correct:false}]},
+{question:"Orisa ti o n ṣe ọlọrun mana / àrá ni?",answers:[{text:"A. Ogun",correct:false},{text:"B. Sango - god of thunder",correct:true},{text:"C. Oya",correct:false},{text:"D. Osun",correct:false}]},
+{question:"Orisa obinrin ti odo Osun ni?",answers:[{text:"A. Yemoja",correct:false},{text:"B. Osun - goddess of river Osun",correct:true},{text:"C. Oya",correct:false},{text:"D. Ogun",correct:false}]},
+{question:"Kini 'Ifa'?",answers:[{text:"A. Orin",correct:false},{text:"B. Eto asotele ati ọgbọn Yoruba",correct:true},{text:"C. Ere",correct:false},{text:"D. Owe",correct:false}]},
+{question:"Babalawo ni ẹni ti o?",answers:[{text:"A. N ko orin",correct:false},{text:"B. N ṣe Ifa / divination",correct:true},{text:"C. N ta oja",correct:false},{text:"D. N ṣe agbe",correct:false}]},
+{question:"Kini 'ẹbọ'?",answers:[{text:"A. Orin",correct:false},{text:"B. Sacrifice / offering",correct:true},{text:"C. Ere",correct:false},{text:"D. Owe",correct:false}]},
+{question:"Ewo ni ajọdun Yoruba?",answers:[{text:"A. Christmas",correct:false},{text:"B. Eyo, Osun-Osogbo, Ojude Oba",correct:true},{text:"C. Eid",correct:false},{text:"D. Easter",correct:false}]},
+{question:"Ajọdun Osun-Osogbo waye ni?",answers:[{text:"A. Lagos",correct:false},{text:"B. Osogbo",correct:true},{text:"C. Ibadan",correct:false},{text:"D. Oyo",correct:false}]},
+{question:"Ajọdun Eyo waye ni?",answers:[{text:"A. Ibadan",correct:false},{text:"B. Lagos - Isale Eko",correct:true},{text:"C. Oyo",correct:false},{text:"D. Ife",correct:false}]},
+{question:"Ojude Oba waye ni?",answers:[{text:"A. Lagos",correct:false},{text:"B. Ijebu-Ode",correct:true},{text:"C. Ibadan",correct:false},{text:"D. Oyo",correct:false}]},
+{question:"Kini 'ìwà'?",answers:[{text:"A. Owo",correct:false},{text:"B. Character / behaviour",correct:true},{text:"C. Ile",correct:false},{text:"D. Oko",correct:false}]},
+{question:"Owe: 'Iwa lẹwa' tumọ si?",answers:[{text:"A. Owo lẹwa",correct:false},{text:"B. Character is beauty",correct:true},{text:"C. Ile lẹwa",correct:false},{text:"D. Aṣọ lẹwa",correct:false}]},
+{question:"Kini 'omoluabi'?",answers:[{text:"A. Eni ti o ni owo",correct:false},{text:"B. Eni ti o ni iwa rere, ọgbọn, otitọ",correct:true},{text:"C. Eni ti o ni ile nla",correct:false},{text:"D. Eni ti o ni oko",correct:false}]},
+{question:"Ewo ni iwa omoluabi?",answers:[{text:"A. Ole",correct:false},{text:"B. Otitọ, suuru, iteriba, aanu",correct:true},{text:"C. Iro",correct:false},{text:"D. Ija",correct:false}]},
+{question:"Kini 'iteriba'?",answers:[{text:"A. Ija",correct:false},{text:"B. Respect / iteriba fun agba",correct:true},{text:"C. Ole",correct:false},{text:"D. Iro",correct:false}]},
+{question:"Kini 'ifẹ'?",answers:[{text:"A. Ikoro",correct:false},{text:"B. Love / ifẹ",correct:true},{text:"C. Ija",correct:false},{text:"D. Owo",correct:false}]},
+{question:"Kini 'ọgbọn'?",answers:[{text:"A. Owo",correct:false},{text:"B. Wisdom / ọgbọn",correct:true},{text:"C. Ile",correct:false},{text:"D. Oko",correct:false}]},
+{question:"Kini 'sùúrù'?",answers:[{text:"A. Ija",correct:false},{text:"B. Patience / suuru",correct:true},{text:"C. Owo",correct:false},{text:"D. Ile",correct:false}]},
+{question:"Ewo ni onka Yoruba fun 'ọgọrun'?",answers:[{text:"A. 10",correct:false},{text:"B. 20",correct:false},{text:"C. 100",correct:true},{text:"D. 1000",correct:false}]},
+{question:"Ewo ni onka fun 'ogun'?",answers:[{text:"A. 10",correct:false},{text:"B. 20",correct:true},{text:"C. 30",correct:false},{text:"D. 40",correct:false}]},
+{question:"Onka 'ọgọta' ni?",answers:[{text:"A. 40",correct:false},{text:"B. 50",correct:false},{text:"C. 60",correct:true},{text:"D. 70",correct:false}]},
+{question:"Onka 'ẹgbẹrun' ni?",answers:[{text:"A. 100",correct:false},{text:"B. 500",correct:false},{text:"C. 1000",correct:true},{text:"D. 2000",correct:false}]},
+{question:"Kini 'ọjọ'?",answers:[{text:"A. Oṣu",correct:false},{text:"B. Day / ọjọ",correct:true},{text:"C. Ọdun",correct:false},{text:"D. Orun",correct:false}]},
+{question:"Ọjọ melo ni o wa ninu ọsẹ Yoruba ibile?",answers:[{text:"A. 7",correct:false},{text:"B. 4 - Ojo Ogun, Ojo Jakuta, Ojo Sango, Ojo Obatala",correct:true},{text:"C. 5",correct:false},{text:"D. 6",correct:false}]},
+{question:"Oṣu melo ni o wa ninu ọdun?",answers:[{text:"A. 10",correct:false},{text:"B. 11",correct:false},{text:"C. 12",correct:true},{text:"D. 13",correct:false}]},
+{question:"Kini 'àṣọ'?",answers:[{text:"A. Owo",correct:false},{text:"B. Cloth / aṣọ",correct:true},{text:"C. Ile",correct:false},{text:"D. Oko",correct:false}]},
+{question:"Aṣọ ibile Yoruba ni?",answers:[{text:"A. Jeans",correct:false},{text:"B. Aso-Oke, Adire, Ankara",correct:true},{text:"C. Suit",correct:false},{text:"D. T-shirt",correct:false}]},
+{question:"Adire ni aṣọ ti a fi?",answers:[{text:"A. Omi ṣe",correct:false},{text:"B. Iṣẹ ọwọ - tie and dye",correct:true},{text:"C. Irin ṣe",correct:false},{text:"D. Igi ṣe",correct:false}]},
+{question:"Kini 'ounjẹ'?",answers:[{text:"A. Omi",correct:false},{text:"B. Food / ounjẹ",correct:true},{text:"C. Ile",correct:false},{text:"D. Oko",correct:false}]},
+{question:"Ounjẹ ibile Yoruba ni?",answers:[{text:"A. Pizza",correct:false},{text:"B. Amala, eba, iyan, ofada",correct:true},{text:"C. Burger",correct:false},{text:"D. Shawarma",correct:false}]},
+{question:"Kini 'ọmọlúàbí' ninu ẹkọ Yoruba tumọ si?",answers:[{text:"A. Ọmọ ti o lọ si ile-ẹkọ",correct:false},{text:"B. Ọmọ ti o ni iwa rere",correct:true},{text:"C. Ọmọ ti o ni owo",correct:false},{text:"D. Ọmọ ti o ni ile",correct:false}]},
+{question:"Ewo ni iṣẹ agbe?",answers:[{text:"A. Iṣẹ ọba",correct:false},{text:"B. Farming / iṣẹ agbe",correct:true},{text:"C. Iṣẹ olukọ",correct:false},{text:"D. Iṣẹ dokita",correct:false}]},
+{question:"Kini 'itan'?",answers:[{text:"A. Orin",correct:false},{text:"B. Story / history - itan",correct:true},{text:"C. Ere",correct:false},{text:"D. Owe",correct:false}]},
+{question:"Itan ti a ko sinu iwe ni a n pe ni?",answers:[{text:"A. Alo",correct:false},{text:"B. Itan akọọlẹ",correct:true},{text:"C. Itan aroso",correct:false},{text:"D. Owe",correct:false}]},
+{question:"Itan ti a n sọ lẹnu ni?",answers:[{text:"A. Itan akọọlẹ",correct:false},{text:"B. Itan aroso / oral",correct:true},{text:"C. Iwe",correct:false},{text:"D. Ere",correct:false}]},
+{question:"Kini 'ewì' ninu litireso Yoruba?",answers:[{text:"A. Ere",correct:false},{text:"B. Poem / chant - ewi",correct:true},{text:"C. Alo",correct:false},{text:"D. Owe",correct:false}]},
+{question:"Oludari ere Yoruba ti o gbajumọ ni?",answers:[{text:"A. Wole Soyinka",correct:false},{text:"B. Hubert Ogunde - father of Yoruba theatre",correct:true},{text:"C. Chinua Achebe",correct:false},{text:"D. Flora Nwapa",correct:false}]},
+{question:"Wole Soyinka kọ iwe wo ni Yoruba / English?",answers:[{text:"A. Things Fall Apart",correct:false},{text:"B. Death and King's Horseman",correct:true},{text:"C. Purple Hibiscus",correct:false},{text:"D. Half of Yellow Sun",correct:false}]},
+{question:"Kini 'àrokò'?",answers:[{text:"A. Orin",correct:false},{text:"B. Symbol / àrokò - message by symbols",correct:true},{text:"C. Ere",correct:false},{text:"D. Owe",correct:false}]},
+{question:"Arokò ni a n fi ranṣẹ nipa?",answers:[{text:"A. Iwe nikan",correct:false},{text:"B. Ohun elo bi iyọ, ata, owu",correct:true},{text:"C. Foonu",correct:false},{text:"D. Imeeli",correct:false}]},
+{question:"Kini 'oriki'?",answers:[{text:"A. Orin",correct:false},{text:"B. Praise poetry / oriki orile",correct:true},{text:"C. Ere",correct:false},{text:"D. Alo",correct:false}]},
+{question:"Oriki orile jẹ oriki ti?",answers:[{text:"A. Eni kan",correct:false},{text:"B. Idile / lineage",correct:true},{text:"C. Ilu",correct:false},{text:"D. Ọba nikan",correct:false}]},
+{question:"Kini 'igbeyawo'?",answers:[{text:"A. Oku",correct:false},{text:"B. Marriage / igbeyawo",correct:true},{text:"C. Isomoloruko",correct:false},{text:"D. Itọju",correct:false}]},
+{question:"Ninu igbeyawo Yoruba, oko yoo mu wa?",answers:[{text:"A. Omi nikan",correct:false},{text:"B. Ẹru iyawo - idana, aṣọ, owo ori",correct:true},{text:"C. Ile nikan",correct:false},{text:"D. Oko nikan",correct:false}]},
+{question:"Kini 'isomoloruko'?",answers:[{text:"A. Igbeyawo",correct:false},{text:"B. Naming ceremony - isomoloruko ọmọ",correct:true},{text:"C. Oku",correct:false},{text:"D. Ajọdun",correct:false}]},
+{question:"Isomoloruko ọmọ Yoruba maa n waye ni ọjọ keje lẹyin?",answers:[{text:"A. Ọjọ kẹta",correct:false},{text:"B. Ọjọ keje / 7th day or 8th day",correct:true},{text:"C. Ọjọ kẹta-le-logun",correct:false},{text:"D. Ọjọ kinni",correct:false}]},
+{question:"Ninu isomoloruko, a maa n fi kini kan ọmọ lẹnu?",answers:[{text:"A. Omi nikan",correct:false},{text:"B. Oyin, omi, iyo, obi - lati to ọmọ",correct:true},{text:"C. Oti",correct:false},{text:"D. Ose",correct:false}]},
+{question:"Kini 'ọmọdé'?",answers:[{text:"A. Agba",correct:false},{text:"B. Child / ọmọde",correct:true},{text:"C. Ọdọmọkunrin",correct:false},{text:"D. Agbalagba",correct:false}]},
+{question:"Kini 'agbalagba'?",answers:[{text:"A. Ọmọde",correct:false},{text:"B. Elder / agbalagba",correct:true},{text:"C. Ọdọ",correct:false},{text:"D. Oko",correct:false}]},
+{question:"Ewo ni 'ọdọmọkunrin'?",answers:[{text:"A. Ọmọbirin",correct:false},{text:"B. Young man / ọdọmọkunrin",correct:true},{text:"C. Agba",correct:false},{text:"D. Ọmọde",correct:false}]},
+{question:"Ewo ni 'ọdọmọbinrin'?",answers:[{text:"A. Ọdọmọkunrin",correct:false},{text:"B. Young woman / ọdọmọbinrin",correct:true},{text:"C. Agba",correct:false},{text:"D. Ọmọde",correct:false}]},
+{question:"Kini 'ọkọ'?",answers:[{text:"A. Iyawo",correct:false},{text:"B. Husband / ọkọ",correct:true},{text:"C. Ọmọ",correct:false},{text:"D. Egbon",correct:false}]},
+{question:"Kini 'iyawo'?",answers:[{text:"A. Ọkọ",correct:false},{text:"B. Wife / iyawo",correct:true},{text:"C. Ọmọ",correct:false},{text:"D. Aburo",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Yoruba_SS3',st.value);localStorage.setItem('Class_Yoruba_SS3',cl.value);localStorage.setItem('Score_Yoruba_SS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

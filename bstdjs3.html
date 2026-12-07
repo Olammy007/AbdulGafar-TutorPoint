@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS3 Business Studies CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>JSS3 Business Studies CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS3A" value="JSS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"Bookkeeping is?",answers:[{text:"A. Recording business transactions systematically in books",correct:true},{text:"B. Writing stories",correct:false},{text:"C. Reading books",correct:false},{text:"D. Selling books",correct:false}]},
+{question:"Double entry principle says?",answers:[{text:"A. Every transaction affects one account",correct:false},{text:"B. Every transaction has two sides - Debit and Credit",correct:true},{text:"C. Every transaction is cash",correct:false},{text:"D. Every transaction is credit",correct:false}]},
+{question:"Debit means?",answers:[{text:"A. Receiver / what comes in",correct:false},{text:"B. Giver / what goes out",correct:false},{text:"C. Left side of account - receiver",correct:true},{text:"D. Right side",correct:false}]},
+{question:"Credit means?",answers:[{text:"A. Left side",correct:false},{text:"B. Receiver",correct:false},{text:"C. Right side - giver",correct:false},{text:"D. Right side of account - giver",correct:true}]},
+{question:"A ledger is?",answers:[{text:"A. Book of original entry",correct:false},{text:"B. Principal book where accounts are kept",correct:true},{text:"C. Receipt",correct:false},{text:"D. Invoice",correct:false}]},
+{question:"A journal is?",answers:[{text:"A. Book of original entry where transactions are first recorded",correct:true},{text:"B. Ledger",correct:false},{text:"C. Cash book",correct:false},{text:"D. Receipt",correct:false}]},
+{question:"Cash book records?",answers:[{text:"A. All transactions",correct:false},{text:"B. Cash and bank transactions only",correct:true},{text:"C. Credit transactions only",correct:false},{text:"D. Goods only",correct:false}]},
+{question:"Petty cash book records?",answers:[{text:"A. Large payments",correct:false},{text:"B. Small daily expenses - transport, postage",correct:true},{text:"C. Sales",correct:false},{text:"D. Purchases",correct:false}]},
+{question:"Sales journal records?",answers:[{text:"A. Cash sales",correct:false},{text:"B. Credit sales of goods",correct:true},{text:"C. Cash purchases",correct:false},{text:"D. Returns",correct:false}]},
+{question:"Purchases journal records?",answers:[{text:"A. Cash purchases",correct:false},{text:"B. Credit purchases of goods",correct:true},{text:"C. Cash sales",correct:false},{text:"D. Expenses",correct:false}]},
+{question:"Returns inward means?",answers:[{text:"A. Goods returned to supplier",correct:false},{text:"B. Goods returned by customer to business - sales returns",correct:true},{text:"C. Goods bought",correct:false},{text:"D. Goods sold",correct:false}]},
+{question:"Returns outward means?",answers:[{text:"A. Goods returned by customer",correct:false},{text:"B. Goods returned to supplier - purchases returns",correct:true},{text:"C. Goods sold",correct:false},{text:"D. Goods damaged",correct:false}]},
+{question:"Trial balance is?",answers:[{text:"A. List of all debit and credit balances to check arithmetical accuracy",correct:true},{text:"B. Profit statement",correct:false},{text:"C. Balance sheet",correct:false},{text:"D. Receipt",correct:false}]},
+{question:"If trial balance does not balance, it means?",answers:[{text:"A. No error",correct:false},{text:"B. There is an error in recording",correct:true},{text:"C. Profit",correct:false},{text:"D. Loss",correct:false}]},
+{question:"Trading account shows?",answers:[{text:"A. Net profit",correct:false},{text:"B. Gross profit / gross loss - sales minus cost of goods sold",correct:true},{text:"C. Assets",correct:false},{text:"D. Liabilities",correct:false}]},
+{question:"Profit and Loss account shows?",answers:[{text:"A. Gross profit",correct:false},{text:"B. Net profit / net loss after expenses",correct:true},{text:"C. Assets",correct:false},{text:"D. Capital",correct:false}]},
+{question:"Balance sheet shows?",answers:[{text:"A. Profit",correct:false},{text:"B. Financial position - Assets, Liabilities, Capital at a date",correct:true},{text:"C. Sales",correct:false},{text:"D. Expenses",correct:false}]},
+{question:"Gross profit = ?",answers:[{text:"A. Sales - Cost of goods sold",correct:true},{text:"B. Sales + Expenses",correct:false},{text:"C. Net profit + Expenses",correct:false},{text:"D. Sales + Purchases",correct:false}]},
+{question:"Net profit = ?",answers:[{text:"A. Gross profit - Expenses",correct:true},{text:"B. Gross profit + Expenses",correct:false},{text:"C. Sales - Purchases",correct:false},{text:"D. Sales + Expenses",correct:false}]},
+{question:"Cost of goods sold = ?",answers:[{text:"A. Opening stock + Purchases - Closing stock",correct:true},{text:"B. Opening stock - Purchases",correct:false},{text:"C. Sales - Profit",correct:false},{text:"D. Purchases + Sales",correct:false}]},
+{question:"A bank statement is?",answers:[{text:"A. Statement from bank showing customer's transactions",correct:true},{text:"B. Statement from customer",correct:false},{text:"C. Receipt",correct:false},{text:"D. Invoice",correct:false}]},
+{question:"Bank reconciliation statement is prepared to?",answers:[{text:"A. Show profit",correct:false},{text:"B. Reconcile cash book balance with bank statement balance",correct:true},{text:"C. Show sales",correct:false},{text:"D. Show purchases",correct:false}]},
+{question:"Unpresented cheque is?",answers:[{text:"A. Cheque paid into bank but not credited",correct:false},{text:"B. Cheque issued but not yet presented for payment",correct:true},{text:"C. Cheque cancelled",correct:false},{text:"D. Cheque received",correct:false}]},
+{question:"Uncredited cheque is?",answers:[{text:"A. Cheque issued but not presented",correct:false},{text:"B. Cheque paid in but not yet credited by bank",correct:true},{text:"C. Cheque cancelled",correct:false},{text:"D. Cheque issued",correct:false}]},
+{question:"Bank charges are?",answers:[{text:"A. Money bank pays customer",correct:false},{text:"B. Fees bank charges for services - COT, SMS",correct:true},{text:"C. Interest",correct:false},{text:"D. Loan",correct:false}]},
+{question:"Standing order is?",answers:[{text:"A. One-time payment",correct:false},{text:"B. Instruction to bank to pay fixed amount regularly",correct:true},{text:"C. Cheque",correct:false},{text:"D. Loan",correct:false}]},
+{question:"Direct debit is?",answers:[{text:"A. Bank pays on instruction of third party regularly",correct:true},{text:"B. Cash payment",correct:false},{text:"C. Cheque",correct:false},{text:"D. Loan",correct:false}]},
+{question:"A cheque is dishonoured when?",answers:[{text:"A. Bank pays it",correct:false},{text:"B. Bank refuses to pay - insufficient funds, wrong signature",correct:true},{text:"C. Bank credits it",correct:false},{text:"D. Customer receives it",correct:false}]},
+{question:"Types of bank accounts include?",answers:[{text:"A. Savings, Current, Fixed Deposit",correct:true},{text:"B. Savings only",correct:false},{text:"C. Current only",correct:false},{text:"D. Petty cash",correct:false}]},
+{question:"Fixed deposit account is?",answers:[{text:"A. Money kept for short time",correct:false},{text:"B. Money kept for fixed period to earn higher interest",correct:true},{text:"C. Money for daily use",correct:false},{text:"D. Money for children",correct:false}]},
+{question:"Interest on savings is?",answers:[{text:"A. Money bank charges",correct:false},{text:"B. Money bank pays customer for keeping money",correct:true},{text:"C. Loan",correct:false},{text:"D. Tax",correct:false}]},
+{question:"A loan is?",answers:[{text:"A. Money given to be repaid with interest",correct:true},{text:"B. Gift",correct:false},{text:"C. Savings",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Collateral is?",answers:[{text:"A. Gift",correct:false},{text:"B. Property pledged as security for loan",correct:true},{text:"C. Interest",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Insurance is?",answers:[{text:"A. Banking",correct:false},{text:"B. Contract where insurer protects insured against loss for premium",correct:true},{text:"C. Selling",correct:false},{text:"D. Farming",correct:false}]},
+{question:"Premium is?",answers:[{text:"A. Money insurer pays",correct:false},{text:"B. Amount insured pays to insurer for cover",correct:true},{text:"C. Profit",correct:false},{text:"D. Loan",correct:false}]},
+{question:"Insured is?",answers:[{text:"A. Company giving cover",correct:false},{text:"B. Person / business protected by insurance",correct:true},{text:"C. Agent",correct:false},{text:"D. Bank",correct:false}]},
+{question:"Insurer is?",answers:[{text:"A. Person protected",correct:false},{text:"B. Insurance company giving cover",correct:true},{text:"C. Agent",correct:false},{text:"D. Customer",correct:false}]},
+{question:"Types of insurance include?",answers:[{text:"A. Fire, Marine, Life, Motor, Accident",correct:true},{text:"B. Fire only",correct:false},{text:"C. Life only",correct:false},{text:"D. Motor only",correct:false}]},
+{question:"Fire insurance covers?",answers:[{text:"A. Theft",correct:false},{text:"B. Loss by fire",correct:true},{text:"C. Accident",correct:false},{text:"D. Death",correct:false}]},
+{question:"Life assurance covers?",answers:[{text:"A. Fire",correct:false},{text:"B. Death / life of insured",correct:true},{text:"C. Theft",correct:false},{text:"D. Accident",correct:false}]},
+{question:"Marine insurance covers?",answers:[{text:"A. Fire",correct:false},{text:"B. Goods in transit by sea / ship",correct:true},{text:"C. Motor",correct:false},{text:"D. Life",correct:false}]},
+{question:"Motor insurance covers?",answers:[{text:"A. Goods",correct:false},{text:"B. Vehicles against accident, theft",correct:true},{text:"C. Life",correct:false},{text:"D. Fire",correct:false}]},
+{question:"A contract is?",answers:[{text:"A. Agreement enforceable by law",correct:true},{text:"B. Gossip",correct:false},{text:"C. Promise only",correct:false},{text:"D. Letter",correct:false}]},
+{question:"Elements of contract include?",answers:[{text:"A. Offer, acceptance, consideration, capacity",correct:true},{text:"B. Offer only",correct:false},{text:"C. Money only",correct:false},{text:"D. Letter only",correct:false}]},
+{question:"Offer means?",answers:[{text:"A. Acceptance",correct:false},{text:"B. Proposal to enter agreement",correct:true},{text:"C. Payment",correct:false},{text:"D. Delivery",correct:false}]},
+{question:"Acceptance means?",answers:[{text:"A. Proposal",correct:false},{text:"B. Agreeing to offer",correct:true},{text:"C. Payment",correct:false},{text:"D. Delivery",correct:false}]},
+{question:"Consideration means?",answers:[{text:"A. Gift",correct:false},{text:"B. Something of value exchanged - money, goods",correct:true},{text:"C. Promise",correct:false},{text:"D. Letter",correct:false}]},
+{question:"Trade discount is?",answers:[{text:"A. Discount for prompt payment",correct:false},{text:"B. Discount given by seller to buyer for bulk / trade",correct:true},{text:"C. Discount for cash",correct:false},{text:"D. Discount for damaged goods",correct:false}]},
+{question:"Cash discount is?",answers:[{text:"A. Discount for bulk",correct:false},{text:"B. Discount for prompt / cash payment",correct:true},{text:"C. Discount for trade",correct:false},{text:"D. Discount for damaged",correct:false}]},
+{question:"Commission is?",answers:[{text:"A. Salary",correct:false},{text:"B. Payment to agent based on sales / percentage",correct:true},{text:"C. Wages",correct:false},{text:"D. Profit",correct:false}]},
+{question:"An agent is?",answers:[{text:"A. Owner",correct:false},{text:"B. Person who acts on behalf of another - principal",correct:true},{text:"C. Customer",correct:false},{text:"D. Seller",correct:false}]},
+{question:"Principal in agency is?",answers:[{text:"A. Agent",correct:false},{text:"B. Person who employs agent",correct:true},{text:"C. Customer",correct:false},{text:"D. Seller",correct:false}]},
+{question:"Types of agents include?",answers:[{text:"A. Factor, broker, del credere, auctioneer",correct:true},{text:"B. Factor only",correct:false},{text:"C. Broker only",correct:false},{text:"D. Seller only",correct:false}]},
+{question:"A broker is?",answers:[{text:"A. Sells goods in own name",correct:false},{text:"B. Brings buyer and seller together for commission",correct:true},{text:"C. Buys goods",correct:false},{text:"D. Sells goods",correct:false}]},
+{question:"A factor is?",answers:[{text:"A. Broker",correct:false},{text:"B. Agent who sells goods in own name, keeps possession",correct:true},{text:"C. Auctioneer",correct:false},{text:"D. Customer",correct:false}]},
+{question:"An auctioneer is?",answers:[{text:"A. Sells goods by auction to highest bidder",correct:true},{text:"B. Sells in shop",correct:false},{text:"C. Buys goods",correct:false},{text:"D. Transports goods",correct:false}]},
+{question:"Marketing means?",answers:[{text:"A. Selling only",correct:false},{text:"B. Activities to bring goods from producer to consumer - research, advertising, selling",correct:true},{text:"C. Buying only",correct:false},{text:"D. Storing only",correct:false}]},
+{question:"Marketing mix is?",answers:[{text:"A. Product, Price, Place, Promotion - 4Ps",correct:true},{text:"B. Product only",correct:false},{text:"C. Price only",correct:false},{text:"D. Promotion only",correct:false}]},
+{question:"Product in marketing mix means?",answers:[{text:"A. Price",correct:false},{text:"B. Goods/services offered to satisfy need",correct:true},{text:"C. Place",correct:false},{text:"D. Promotion",correct:false}]},
+{question:"Price in marketing mix means?",answers:[{text:"A. Goods",correct:false},{text:"B. Amount charged for product",correct:true},{text:"C. Place",correct:false},{text:"D. Promotion",correct:false}]},
+{question:"Place in marketing mix means?",answers:[{text:"A. Price",correct:false},{text:"B. Where / how product is distributed / sold",correct:true},{text:"C. Product",correct:false},{text:"D. Promotion",correct:false}]},
+{question:"Promotion in marketing mix means?",answers:[{text:"A. Price",correct:false},{text:"B. Activities to inform and persuade buyers - advert, sales promo",correct:true},{text:"C. Product",correct:false},{text:"D. Place",correct:false}]},
+{question:"Channels of distribution are?",answers:[{text:"A. Producer -> Wholesaler -> Retailer -> Consumer",correct:true},{text:"B. Producer -> Consumer only",correct:false},{text:"C. Wholesaler only",correct:false},{text:"D. Retailer only",correct:false}]},
+{question:"Advertising media include?",answers:[{text:"A. Radio, TV, newspaper, billboard, social media",correct:true},{text:"B. Radio only",correct:false},{text:"C. TV only",correct:false},{text:"D. Newspaper only",correct:false}]},
+{question:"Personal selling is?",answers:[{text:"A. Selling through advert",correct:false},{text:"B. Face-to-face selling by salesperson",correct:true},{text:"C. Selling online",correct:false},{text:"D. Selling in market",correct:false}]},
+{question:"Sales promotion includes?",answers:[{text:"A. Discounts, free samples, buy one get one",correct:true},{text:"B. Advert only",correct:false},{text:"C. Selling only",correct:false},{text:"D. Buying only",correct:false}]},
+{question:"Consumer is king means?",answers:[{text:"A. Seller is important",correct:false},{text:"B. Consumer's needs determine what is produced",correct:true},{text:"C. Producer is king",correct:false},{text:"D. Government is king",correct:false}]},
+{question:"Needs are?",answers:[{text:"A. Wants",correct:false},{text:"B. Things necessary for survival - food, shelter, clothing",correct:true},{text:"C. Luxuries",correct:false},{text:"D. Desires",correct:false}]},
+{question:"Wants are?",answers:[{text:"A. Necessities",correct:false},{text:"B. Desires for things not necessary - car, phone",correct:true},{text:"C. Needs",correct:false},{text:"D. Food",correct:false}]},
+{question:"Demand means?",answers:[{text:"A. Want only",correct:false},{text:"B. Want backed by ability to pay",correct:true},{text:"C. Supply",correct:false},{text:"D. Price",correct:false}]},
+{question:"Supply means?",answers:[{text:"A. Want",correct:false},{text:"B. Quantity of goods sellers are willing to sell at a price",correct:true},{text:"C. Demand",correct:false},{text:"D. Price",correct:false}]},
+{question:"Law of demand says?",answers:[{text:"A. As price rises, demand rises",correct:false},{text:"B. As price rises, demand falls, other things equal",correct:true},{text:"C. As price falls, demand falls",correct:false},{text:"D. Price does not affect demand",correct:false}]},
+{question:"Law of supply says?",answers:[{text:"A. As price rises, supply falls",correct:false},{text:"B. As price rises, supply rises",correct:true},{text:"C. As price falls, supply rises",correct:false},{text:"D. Price does not affect supply",correct:false}]},
+{question:"Equilibrium price is?",answers:[{text:"A. Price where demand > supply",correct:false},{text:"B. Price where demand = supply",correct:true},{text:"C. Highest price",correct:false},{text:"D. Lowest price",correct:false}]},
+{question:"A sole trader is?",answers:[{text:"A. Business owned by one person",correct:true},{text:"B. Business owned by two",correct:false},{text:"C. Business owned by government",correct:false},{text:"D. Business owned by many",correct:false}]},
+{question:"Advantage of sole trader is?",answers:[{text:"A. Unlimited liability",correct:false},{text:"B. Easy to start, owner takes all profit, quick decisions",correct:true},{text:"C. Difficult to start",correct:false},{text:"D. Shared profit",correct:false}]},
+{question:"Disadvantage of sole trader is?",answers:[{text:"A. Easy to start",correct:false},{text:"B. Unlimited liability, limited capital, business dies with owner",correct:true},{text:"C. Shared profit",correct:false},{text:"D. Quick decisions",correct:false}]},
+{question:"Partnership deed is?",answers:[{text:"A. Letter",correct:false},{text:"B. Written agreement of partners - capital, profit sharing",correct:true},{text:"C. Receipt",correct:false},{text:"D. Invoice",correct:false}]},
+{question:"Limited liability means?",answers:[{text:"A. Owner liable for all debts",correct:false},{text:"B. Owner liable only to amount invested",correct:true},{text:"C. Owner liable for nothing",correct:false},{text:"D. Owner liable for others",correct:false}]},
+{question:"Unlimited liability means?",answers:[{text:"A. Liable only to investment",correct:false},{text:"B. Owner's personal property can be used to pay business debts",correct:true},{text:"C. No liability",correct:false},{text:"D. Limited to capital",correct:false}]},
+{question:"A limited liability company is?",answers:[{text:"A. Owned by one",correct:false},{text:"B. Separate legal entity, owned by shareholders, limited liability",correct:true},{text:"C. Owned by government",correct:false},{text:"D. Owned by two",correct:false}]},
+{question:"Shareholder is?",answers:[{text:"A. Worker",correct:false},{text:"B. Person who owns shares in company",correct:true},{text:"C. Manager",correct:false},{text:"D. Customer",correct:false}]},
+{question:"Dividend is?",answers:[{text:"A. Salary",correct:false},{text:"B. Share of profit paid to shareholders",correct:true},{text:"C. Wages",correct:false},{text:"D. Interest",correct:false}]},
+{question:"A public limited company can?",answers:[{text:"A. Sell shares to public",correct:true},{text:"B. Sell shares to family only",correct:false},{text:"C. Not sell shares",correct:false},{text:"D. Sell to government only",correct:false}]},
+{question:"A private limited company?",answers:[{text:"A. Sells shares to public",correct:false},{text:"B. Cannot sell shares to public, owned by few",correct:true},{text:"C. Owned by government",correct:false},{text:"D. Owned by one",correct:false}]},
+{question:"Cooperative society is formed by?",answers:[{text:"A. One person",correct:false},{text:"B. People with common interest to help each other",correct:true},{text:"C. Government",correct:false},{text:"D. Company",correct:false}]},
+{question:"Public corporation is owned by?",answers:[{text:"A. Private person",correct:false},{text:"B. Government - e.g. NNPC, PHCN",correct:true},{text:"C. Shareholders",correct:false},{text:"D. Partners",correct:false}]},
+{question:"An office is?",answers:[{text:"A. Market",correct:false},{text:"B. Place where administrative work is done",correct:true},{text:"C. Farm",correct:false},{text:"D. Shop",correct:false}]},
+{question:"Functions of office include?",answers:[{text:"A. Receiving, recording, storing information",correct:true},{text:"B. Farming",correct:false},{text:"C. Selling",correct:false},{text:"D. Making goods",correct:false}]},
+{question:"Centralised filing means?",answers:[{text:"A. Files kept in departments",correct:false},{text:"B. All files kept in one central place",correct:true},{text:"C. Files at home",correct:false},{text:"D. Files in market",correct:false}]},
+{question:"Decentralised filing means?",answers:[{text:"A. Files in one place",correct:false},{text:"B. Files kept in each department",correct:true},{text:"C. Files at home",correct:false},{text:"D. No files",correct:false}]},
+{question:"A good filing system should be?",answers:[{text:"A. Difficult",correct:false},{text:"B. Simple, safe, easy to retrieve, economical",correct:true},{text:"C. Expensive",correct:false},{text:"D. Complex",correct:false}]},
+{question:"Typewriter / Computer keyboard home keys are?",answers:[{text:"A. A S D F - J K L ;",correct:true},{text:"B. Q W E R",correct:false},{text:"C. Z X C V",correct:false},{text:"D. 1 2 3 4",correct:false}]},
+{question:"Shorthand is used by?",answers:[{text:"A. Typist",correct:false},{text:"B. Secretary to write fast in symbols",correct:true},{text:"C. Clerk",correct:false},{text:"D. Manager",correct:false}]},
+{question:"A secretary is?",answers:[{text:"A. Person who types, files, handles correspondence for boss",correct:true},{text:"B. Person who cleans",correct:false},{text:"C. Person who drives",correct:false},{text:"D. Person who guards",correct:false}]},
+{question:"Qualities of a good secretary include?",answers:[{text:"A. Laziness",correct:false},{text:"B. Punctual, honest, neat, good communication, confidential",correct:true},{text:"C. Rude",correct:false},{text:"D. Dishonest",correct:false}]},
+{question:"A meeting is?",answers:[{text:"A. People coming together to discuss / decide",correct:true},{text:"B. Party",correct:false},{text:"C. Market",correct:false},{text:"D. Class",correct:false}]},
+{question:"Minutes of meeting are?",answers:[{text:"A. Time of meeting",correct:false},{text:"B. Written record of what was discussed / decided",correct:true},{text:"C. Agenda",correct:false},{text:"D. Notice",correct:false}]},
+{question:"Agenda is?",answers:[{text:"A. Record",correct:false},{text:"B. List of items to discuss in meeting",correct:true},{text:"C. Minutes",correct:false},{text:"D. Notice",correct:false}]},
+{question:"Chairman of meeting is?",answers:[{text:"A. Person who writes minutes",correct:false},{text:"B. Person who presides / controls meeting",correct:true},{text:"C. Person who attends",correct:false},{text:"D. Person who serves food",correct:false}]},
+{question:"Tax is?",answers:[{text:"A. Gift",correct:false},{text:"B. Compulsory payment to government to provide services",correct:true},{text:"C. Loan",correct:false},{text:"D. Profit",correct:false}]},
+{question:"Examples of tax include?",answers:[{text:"A. Income tax, VAT, Company tax",correct:true},{text:"B. Rent",correct:false},{text:"C. Salary",correct:false},{text:"D. Profit",correct:false}]},
+{question:"VAT means?",answers:[{text:"A. Value Added Tax - tax on goods/services",correct:true},{text:"B. Value And Tax",correct:false},{text:"C. Very Added Tax",correct:false},{text:"D. Value Added Trade",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Business_JSS3',st.value);localStorage.setItem('Class_Business_JSS3',cl.value);localStorage.setItem('Score_Business_JSS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

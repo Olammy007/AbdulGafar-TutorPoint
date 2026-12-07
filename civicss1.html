@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS1 Citizenship & Heritage CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS1 Citizenship & Heritage Studies CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS1A" value="SS1"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+// WEEK 1 - 1-20 - A=5, B=5, C=5, D=5
+{question:"Citizenship defines?",answers:[{text:"A. Reciprocal relationship between individual and state, with rights and responsibilities",correct:true},{text:"B. Only voting",correct:false},{text:"C. Only paying tax",correct:false},{text:"D. Only holding passport",correct:false}]},
+{question:"Nigerian citizenship is primarily defined in which Chapter of 1999 Constitution?",answers:[{text:"A. Chapter II",correct:false},{text:"B. Chapter IV",correct:false},{text:"C. Chapter III (Sections 25-32)",correct:true},{text:"D. Chapter I",correct:false}]},
+{question:"Political / Participatory definition of citizenship sees citizen as?",answers:[{text:"A. Passive subject",correct:false},{text:"B. Active participant in political life - voting, contesting, holding leaders accountable",correct:true},{text:"C. Only tax payer",correct:false},{text:"D. Only soldier",correct:false}]},
+{question:"Social / Identity definition of citizenship refers to?",answers:[{text:"A. Legal status only",correct:false},{text:"B. Sense of belonging, identity and consciousness - feeling Nigerian",correct:true},{text:"C. Passport only",correct:false},{text:"D. Voting only",correct:false}]},
+{question:"Hyphenated identity example is?",answers:[{text:"A. Nigerian only",correct:false},{text:"B. African only",correct:false},{text:"C. Yoruba-Nigerian / Igbo-Nigerian",correct:true},{text:"D. European only",correct:false}]},
+{question:"Heritage is?",answers:[{text:"A. Only buildings",correct:false},{text:"B. Only festivals",correct:false},{text:"C. Full range of inherited traditions, monuments, objects and culture passed to future generations",correct:true},{text:"D. Only language",correct:false}]},
+{question:"Tangible heritage is heritage that?",answers:[{text:"A. Cannot be touched",correct:false},{text:"B. Can be physically touched - e.g. Benin Bronzes, Kano City Walls",correct:true},{text:"C. Is only music",correct:false},{text:"D. Is only dance",correct:false}]},
+{question:"Movable tangible heritage example is?",answers:[{text:"A. Kano City Walls",correct:false},{text:"B. Sukur Landscape",correct:false},{text:"C. Nok terracotta sculptures / Benin Bronzes",correct:true},{text:"D. Olumo Rock",correct:false}]},
+{question:"Immovable tangible heritage example is?",answers:[{text:"A. Benin Bronzes",correct:false},{text:"B. Ife Heads",correct:false},{text:"C. Slave trade relics in Badagry / Kano City Walls",correct:true},{text:"D. Proverbs",correct:false}]},
+{question:"Intangible heritage is?",answers:[{text:"A. Physical objects",correct:false},{text:"B. Non-physical aspects - oral traditions, languages, performing arts, rituals",correct:true},{text:"C. Buildings only",correct:false},{text:"D. Rocks only",correct:false}]},
+{question:"Which is intangible heritage?",answers:[{text:"A. Nok terracotta",correct:false},{text:"B. Kano Walls",correct:false},{text:"C. Proverbs, folktales, Eyo masquerade, Afrobeat",correct:true},{text:"D. Zuma Rock",correct:false}]},
+{question:"Natural heritage example is?",answers:[{text:"A. Benin Bronzes",correct:false},{text:"B. Proverbs",correct:false},{text:"C. Olumo Rock, Yankari Game Reserve, Zuma Rock",correct:true},{text:"D. Aso Oke",correct:false}]},
+{question:"Citizenship is acquired by?",answers:[{text:"A. Being born into a culture",correct:false},{text:"B. Legal means - birth, registration, naturalization",correct:true},{text:"C. Speaking language",correct:false},{text:"D. Attending festival",correct:false}]},
+{question:"Heritage is generally?",answers:[{text:"A. Can be changed easily",correct:false},{text:"B. Fixed - history of your people, inherited",correct:true},{text:"C. Granted by President",correct:false},{text:"D. Lost by dual citizenship",correct:false}]},
+{question:"Citizenship provides legal framework, heritage provides?",answers:[{text:"A. Legal house",correct:false},{text:"B. Cultural content / home - Afrobeat, Jollof Rice, Benin Bronzes",correct:true},{text:"C. Passport",correct:false},{text:"D. Tax",correct:false}]},
+{question:"Analogy: Citizenship is house, heritage is?",answers:[{text:"A. Roof only",correct:false},{text:"B. Furniture, art, stories that make it a home",correct:true},{text:"C. Door only",correct:false},{text:"D. Window only",correct:false}]},
+{question:"Importance of studying heritage in multi-ethnic Nigeria is to?",answers:[{text:"A. Cause division",correct:false},{text:"B. Promote national unity - appreciate cultures as strength",correct:true},{text:"C. Promote tribalism",correct:false},{text:"D. Ignore cultures",correct:false}]},
+{question:"Which discipline is NOT part of scope of Citizenship & Heritage?",answers:[{text:"A. Law",correct:false},{text:"B. Political Science",correct:false},{text:"C. Sociology",correct:false},{text:"D. Chemistry",correct:true}]},
+{question:"Economic value of heritage is through?",answers:[{text:"A. Tax only",correct:false},{text:"B. Tourism, arts, music, festivals",correct:true},{text:"C. War",correct:false},{text:"D. Corruption",correct:false}]},
+{question:"Example of citizenship right is?",answers:[{text:"A. Right to vote",correct:true},{text:"B. Nok culture",correct:false},{text:"C. Yoruba language",correct:false},{text:"D. Eyo festival",correct:false}]},
+// WEEK 2 - 21-40
+{question:"Nigeria's citizenship system is primarily based on?",answers:[{text:"A. Jus Soli",correct:false},{text:"B. Jus Sanguinis - right of blood, based on parents' nationality",correct:true},{text:"C. Jus Location",correct:false},{text:"D. Jus School",correct:false}]},
+{question:"Jus Soli means?",answers:[{text:"A. Right of blood",correct:false},{text:"B. Right of soil - citizenship by place of birth e.g. USA, Canada",correct:true},{text:"C. Right of marriage",correct:false},{text:"D. Right of work",correct:false}]},
+{question:"Why did Nigeria choose Jus Sanguinis?",answers:[{text:"A. To allow all immigrants",correct:false},{text:"B. To define belonging by indigeneity and ancestry, not just presence",correct:true},{text:"C. To copy USA",correct:false},{text:"D. To ignore ancestry",correct:false}]},
+{question:"Section 25(1)(b): Person born in Nigeria after independence is citizen if?",answers:[{text:"A. Born in hospital",correct:false},{text:"B. Either parent or grandparent is Nigerian citizen",correct:true},{text:"C. Born in Lagos only",correct:false},{text:"D. Speaks English",correct:false}]},
+{question:"Tunde born in London, mother Nigerian. Tunde is?",answers:[{text:"A. Not Nigerian",correct:false},{text:"B. British only",correct:false},{text:"C. Nigerian citizen by birth - Section 25(1)(c)",correct:true},{text:"D. Stateless",correct:false}]},
+{question:"Citizenship by Registration is for?",answers:[{text:"A. Everyone automatically",correct:false},{text:"B. Persons with strong connection who do not qualify by birth - must apply",correct:true},{text:"C. Only foreigners with no connection",correct:false},{text:"D. Only children",correct:false}]},
+{question:"Who qualifies for Registration under Section 26(2)(a)?",answers:[{text:"A. Foreign man married to Nigerian",correct:false},{text:"B. Foreign woman married to Nigerian citizen",correct:true},{text:"C. Any tourist",correct:false},{text:"D. Any student",correct:false}]},
+{question:"Conditions for Registration include?",answers:[{text:"A. Bad character",correct:false},{text:"B. Good character, intention to be domiciled, Oath of Allegiance",correct:true},{text:"C. No oath",correct:false},{text:"D. Leave Nigeria",correct:false}]},
+{question:"Citizenship by Naturalization is for?",answers:[{text:"A. Person born in Nigeria",correct:false},{text:"B. Non-citizen / foreigner with no Nigerian ancestry who voluntarily becomes citizen",correct:true},{text:"C. Child of Nigerian",correct:false},{text:"D. Wife of Nigerian",correct:false}]},
+{question:"Residency requirement for Naturalization is?",answers:[{text:"A. 5 years",correct:false},{text:"B. 15 years continuously (or 12 months before applying + total 15 in last 20 years)",correct:true},{text:"C. 1 year",correct:false},{text:"D. 2 years",correct:false}]},
+{question:"Assimilation clause Sec 27(2)(d) requires applicant to be?",answers:[{text:"A. Rich only",correct:false},{text:"B. Acceptable to local community and assimilated into local way of life - in Governor's opinion",correct:true},{text:"C. English speaker only",correct:false},{text:"D. Christian only",correct:false}]},
+{question:"Dual citizenship: Citizen by birth?",answers:[{text:"A. Loses Nigerian citizenship if acquires another",correct:false},{text:"B. Shall NOT lose Nigerian citizenship by acquiring another - Sec 28(1)",correct:true},{text:"C. Must renounce",correct:false},{text:"D. Becomes stateless",correct:false}]},
+{question:"Citizen by Registration / Naturalization who acquires another citizenship?",answers:[{text:"A. Keeps both",correct:false},{text:"B. Shall lose Nigerian citizenship",correct:true},{text:"C. Becomes President",correct:false},{text:"D. No effect",correct:false}]},
+{question:"Deprivation of citizenship applies to?",answers:[{text:"A. Citizen by birth",correct:false},{text:"B. Citizen by naturalization / registration - if disloyal, assists enemy, jailed 3+ years within 7 years",correct:true},{text:"C. All citizens",correct:false},{text:"D. Children only",correct:false}]},
+{question:"Renunciation means?",answers:[{text:"A. Forced removal",correct:false},{text:"B. Voluntarily giving up Nigerian citizenship if citizen of another country - Sec 30",correct:true},{text:"C. Acquiring citizenship",correct:false},{text:"D. Dual citizenship",correct:false}]},
+{question:"Stateless person is?",answers:[{text:"A. Person with two passports",correct:false},{text:"B. Person not considered national by any state - no passport, cannot vote/work legally",correct:true},{text:"C. Person with Nigerian passport",correct:false},{text:"D. Tourist",correct:false}]},
+{question:"Ade born in London, father Nigerian, mother British. Is Ade Nigerian?",answers:[{text:"A. No, because mother British",correct:false},{text:"B. Yes - either parent Nigerian, Sec 25(1)(c)",correct:true},{text:"C. No, because born outside",correct:false},{text:"D. Only if lives in Nigeria",correct:false}]},
+{question:"American man lived 16 years in Lagos, speaks Yoruba, married Nigerian. Path is?",answers:[{text:"A. By birth",correct:false},{text:"B. By registration",correct:false},{text:"C. By naturalization - Sec 27",correct:true},{text:"D. Honorary only",correct:false}]},
+{question:"Honorary citizenship is?",answers:[{text:"A. Automatic voting right",correct:false},{text:"B. Special status for exceptional service, not same rights as other citizenship",correct:true},{text:"C. For all foreigners",correct:false},{text:"D. For children",correct:false}]},
+{question:"Which is NOT condition for Naturalization?",answers:[{text:"A. Full age 18",correct:false},{text:"B. Good character",correct:false},{text:"C. Useful contribution",correct:false},{text:"D. Born in Nigeria",correct:true}]},
+// WEEK 3 - 41-60
+{question:"Rights are?",answers:[{text:"A. Privileges granted by governor",correct:false},{text:"B. Fundamental, inalienable entitlements protected by Constitution",correct:true},{text:"C. Favours",correct:false},{text:"D. Gifts",correct:false}]},
+{question:"UDHR was proclaimed in?",answers:[{text:"A. 1945",correct:false},{text:"B. 1948 after WWII",correct:true},{text:"C. 1960",correct:false},{text:"D. 1999",correct:false}]},
+{question:"First-Generation rights are?",answers:[{text:"A. Socio-economic, positive",correct:false},{text:"B. Civil-Political, negative - freedom from state power, justiciable - Chapter IV",correct:true},{text:"C. Group rights",correct:false},{text:"D. Non-justiciable",correct:false}]},
+{question:"Second-Generation rights are?",answers:[{text:"A. Civil-political",correct:false},{text:"B. Socio-Economic, positive - state must provide, aspirational, non-justiciable - Chapter II",correct:true},{text:"C. Justiciable",correct:false},{text:"D. Group only",correct:false}]},
+{question:"Third-Generation rights are?",answers:[{text:"A. Individual only",correct:false},{text:"B. Collective / Group / Solidarity - e.g. clean environment, self-determination",correct:true},{text:"C. Civil only",correct:false},{text:"D. Economic only",correct:false}]},
+{question:"Section 33 guarantees?",answers:[{text:"A. Dignity",correct:false},{text:"B. Right to Life",correct:true},{text:"C. Liberty",correct:false},{text:"D. Movement",correct:false}]},
+{question:"Section 34 guarantees?",answers:[{text:"A. Life",correct:false},{text:"B. Dignity of Human Person - prohibits torture, slavery, inhuman treatment",correct:true},{text:"C. Fair hearing",correct:false},{text:"D. Expression",correct:false}]},
+{question:"Section 35 guarantees?",answers:[{text:"A. Fair hearing",correct:false},{text:"B. Personal Liberty - right to be told reason for arrest, right to lawyer",correct:true},{text:"C. Privacy",correct:false},{text:"D. Religion",correct:false}]},
+{question:"Section 36 - Fair Hearing includes?",answers:[{text:"A. Guilty until proven innocent",correct:false},{text:"B. Innocent until proven guilty, fair public hearing by impartial court",correct:true},{text:"C. No lawyer",correct:false},{text:"D. Secret trial always",correct:false}]},
+{question:"Section 37 guarantees?",answers:[{text:"A. Expression",correct:false},{text:"B. Private and Family Life - privacy of home, correspondence, phone",correct:true},{text:"C. Movement",correct:false},{text:"D. Association",correct:false}]},
+{question:"Section 38 guarantees?",answers:[{text:"A. Expression",correct:false},{text:"B. Freedom of Thought, Conscience and Religion - change religion, manifest in worship",correct:true},{text:"C. Movement",correct:false},{text:"D. Property",correct:false}]},
+{question:"Section 39 - Freedom of Expression does NOT protect?",answers:[{text:"A. Holding opinions",correct:false},{text:"B. Slander, libel, sedition, hate speech",correct:true},{text:"C. Receiving ideas",correct:false},{text:"D. Press freedom",correct:false}]},
+{question:"Section 40 guarantees?",answers:[{text:"A. Movement",correct:false},{text:"B. Peaceful Assembly and Association - form parties, unions",correct:true},{text:"C. Property",correct:false},{text:"D. Life",correct:false}]},
+{question:"Section 41 guarantees?",answers:[{text:"A. Association",correct:false},{text:"B. Freedom of Movement - move freely, reside anywhere in Nigeria",correct:true},{text:"C. Discrimination",correct:false},{text:"D. Property",correct:false}]},
+{question:"Section 42 prohibits discrimination based on?",answers:[{text:"A. Wealth only",correct:false},{text:"B. Ethnic group, place of origin, sex, religion, political opinion",correct:true},{text:"C. Age only",correct:false},{text:"D. Education only",correct:false}]},
+{question:"Section 43 guarantees?",answers:[{text:"A. Movement",correct:false},{text:"B. Acquire and Own Immovable Property anywhere in Nigeria",correct:true},{text:"C. Expression",correct:false},{text:"D. Religion",correct:false}]},
+{question:"Chapter IV rights are?",answers:[{text:"A. Non-justiciable",correct:false},{text:"B. Justiciable - court can enforce immediately",correct:true},{text:"C. Goals only",correct:false},{text:"D. Aspirational only",correct:false}]},
+{question:"Chapter II objectives are?",answers:[{text:"A. Justiciable",correct:false},{text:"B. Non-justiciable - citizen cannot sue govt for failing to provide free education/job",correct:true},{text:"C. Enforceable",correct:false},{text:"D. Chapter IV",correct:false}]},
+{question:"Difference between Right and Privilege: Driver's licence is?",answers:[{text:"A. Right",correct:false},{text:"B. Privilege - conditional, can be revoked",correct:true},{text:"C. Fundamental right",correct:false},{text:"D. Human right",correct:false}]},
+{question:"Enforcement of rights can be through?",answers:[{text:"A. Courts, NHRC, NGOs / Civil Society",correct:true},{text:"B. Only police",correct:false},{text:"C. Only President",correct:false},{text:"D. Only schools",correct:false}]},
+// WEEK 4 - 61-75
+{question:"Duties of citizens are listed in?",answers:[{text:"A. Chapter III",correct:false},{text:"B. Chapter IV",correct:false},{text:"C. Chapter II, Section 24",correct:true},{text:"D. Chapter I",correct:false}]},
+{question:"Social Contract theory says individuals give up some freedoms to govt in exchange for?",answers:[{text:"A. Money",correct:false},{text:"B. Protection of rights - life, liberty, property",correct:true},{text:"C. Passport",correct:false},{text:"D. Job",correct:false}]},
+{question:"Philosophers of Social Contract include?",answers:[{text:"A. Hobbes, Locke, Rousseau",correct:true},{text:"B. Soyinka, Achebe",correct:false},{text:"C. Azikiwe, Balewa",correct:false},{text:"D. Fela, Burna",correct:false}]},
+{question:"Duty 24(a) is to?",answers:[{text:"A. Pay tax",correct:false},{text:"B. Abide by Constitution, respect Flag, Anthem, Pledge, legitimate authorities",correct:true},{text:"C. Enhance image",correct:false},{text:"D. Serve NYSC",correct:false}]},
+{question:"Duty 24(b) is to?",answers:[{text:"A. Respect others",correct:false},{text:"B. Help enhance power, prestige, good name of Nigeria, defend country",correct:true},{text:"C. Contribute to community",correct:false},{text:"D. Obey law",correct:false}]},
+{question:"Duty to respect others means?",answers:[{text:"A. Disrespect",correct:false},{text:"B. Respect dignity, rights and legitimate interests of other citizens",correct:true},{text:"C. Hate speech",correct:false},{text:"D. Slander",correct:false}]},
+{question:"Taxes fund?",answers:[{text:"A. Only President",correct:false},{text:"B. Roads, schools, hospitals, salaries, security",correct:true},{text:"C. Only festivals",correct:false},{text:"D. Only sports",correct:false}]},
+{question:"Tax evasion is?",answers:[{text:"A. Good duty",correct:false},{text:"B. Crime and failure of civic duty",correct:true},{text:"C. Right",correct:false},{text:"D. Privilege",correct:false}]},
+{question:"NYSC means?",answers:[{text:"A. National Youth Service Corps - national service",correct:true},{text:"B. National Youth School Corps",correct:false},{text:"C. Nigerian Youth Service Council",correct:false},{text:"D. National Young Students Corps",correct:false}]},
+{question:"Primary purpose of NYSC is?",answers:[{text:"A. To make money",correct:false},{text:"B. National service, unity, integration",correct:true},{text:"C. To punish youths",correct:false},{text:"D. To travel only",correct:false}]},
+{question:"Voting is duty because?",answers:[{text:"A. It is optional",correct:false},{text:"B. It chooses leaders and holds them accountable in democracy",correct:true},{text:"C. It gives money",correct:false},{text:"D. It is privilege",correct:false}]},
+{question:"Rights-Duties Matrix: Right to Vote links to duty to?",answers:[{text:"A. Pay tax",correct:false},{text:"B. Vote responsibly - not sell vote",correct:true},{text:"C. Respect others",correct:false},{text:"D. Enhance image",correct:false}]},
+{question:"Right to Freedom of Expression links to duty to?",answers:[{text:"A. Pay tax",correct:false},{text:"B. Respect others - not use slander or hate speech",correct:true},{text:"C. Vote",correct:false},{text:"D. Serve NYSC",correct:false}]},
+{question:"Civil disobedience is?",answers:[{text:"A. Simple lawbreaking",correct:false},{text:"B. Peaceful public refusal to obey unjust law - e.g. Martin Luther King Jr.",correct:true},{text:"C. Treason",correct:false},{text:"D. Tax evasion",correct:false}]},
+{question:"Loyalty and patriotism is opposite of?",answers:[{text:"A. Obedience",correct:false},{text:"B. Treason - betraying country",correct:true},{text:"C. Voting",correct:false},{text:"D. Tax",correct:false}]},
+// WEEK 5 - 76-88
+{question:"National symbols are?",answers:[{text:"A. Sacred emblems uniting people, communicating history, values, aspirations, protected by law",correct:true},{text:"B. Ordinary pictures",correct:false},{text:"C. Festival only",correct:false},{text:"D. Money only",correct:false}]},
+{question:"Designer of Nigerian Flag (1959) is?",answers:[{text:"A. Nnamdi Azikiwe",correct:false},{text:"B. Michael Taiwo Akinkunmi",correct:true},{text:"C. Felicia Adedoyin",correct:false},{text:"D. Lillian Williams",correct:false}]},
+{question:"Green on Flag represents?",answers:[{text:"A. Peace",correct:false},{text:"B. Rich agriculture and natural wealth",correct:true},{text:"C. Blood",correct:false},{text:"D. Strength",correct:false}]},
+{question:"White on Flag represents?",answers:[{text:"A. Agriculture",correct:false},{text:"B. Peace and unity",correct:true},{text:"C. Strength",correct:false},{text:"D. Dignity",correct:false}]},
+{question:"Black Shield in Coat of Arms represents?",answers:[{text:"A. Rivers",correct:false},{text:"B. Nigeria's fertile soil",correct:true},{text:"C. Dignity",correct:false},{text:"D. Beauty",correct:false}]},
+{question:"Wavy 'Y' Pall in Coat of Arms represents?",answers:[{text:"A. Fertile soil",correct:false},{text:"B. Confluence of Niger and Benue at Lokoja",correct:true},{text:"C. Dignity",correct:false},{text:"D. Strength",correct:false}]},
+{question:"Two White Horses represent?",answers:[{text:"A. Strength",correct:false},{text:"B. Dignity",correct:true},{text:"C. Beauty",correct:false},{text:"D. Peace",correct:false}]},
+{question:"Red Eagle represents?",answers:[{text:"A. Dignity",correct:false},{text:"B. Strength",correct:true},{text:"C. Beauty",correct:false},{text:"D. Soil",correct:false}]},
+{question:"Nigeria's motto is?",answers:[{text:"A. Peace and Unity",correct:false},{text:"B. Unity and Faith, Peace and Progress",correct:true},{text:"C. Arise O Compatriots",correct:false},{text:"D. We the People",correct:false}]},
+{question:"Current Anthem 'Arise, O Compatriots' adopted in?",answers:[{text:"A. 1960",correct:false},{text:"B. 1978 - replaced 'Nigeria, We Hail Thee'",correct:true},{text:"C. 1999",correct:false},{text:"D. 1976",correct:false}]},
+{question:"Old anthem replaced because?",answers:[{text:"A. Too long",correct:false},{text:"B. Written by British expatriate Lillian Jean Williams",correct:true},{text:"C. No music",correct:false},{text:"D. Too short",correct:false}]},
+{question:"National Pledge written by?",answers:[{text:"A. Akinkunmi",correct:false},{text:"B. Prof. Felicia Adedoyin in 1976",correct:true},{text:"C. Lillian Williams",correct:false},{text:"D. Azikiwe",correct:false}]},
+{question:"Controversy of 1999 Constitution preamble 'We the people' is?",answers:[{text:"A. It was written by civilians",correct:false},{text:"B. It was military decree Decree 24 of 1999, not by popular assembly",correct:true},{text:"C. It has no preamble",correct:false},{text:"D. It is not supreme",correct:false}]},
+// WEEK 8-10 - 89-100
+{question:"Nigeria has how many UNESCO World Heritage Sites?",answers:[{text:"A. One",correct:false},{text:"B. Two - Sukur Cultural Landscape and Osun-Osogbo Sacred Grove",correct:true},{text:"C. Five",correct:false},{text:"D. Ten",correct:false}]},
+{question:"Sukur Cultural Landscape is in?",answers:[{text:"A. Osun",correct:false},{text:"B. Adamawa",correct:true},{text:"C. Kaduna",correct:false},{text:"D. Bauchi",correct:false}]},
+{question:"Osun-Osogbo Sacred Grove dedicated to?",answers:[{text:"A. Ogun",correct:false},{text:"B. River goddess Osun",correct:true},{text:"C. Sango",correct:false},{text:"D. Oya",correct:false}]},
+{question:"Argungu Fishing Festival is in?",answers:[{text:"A. Lagos",correct:false},{text:"B. Kebbi",correct:true},{text:"C. Kano",correct:false},{text:"D. Onitsha",correct:false}]},
+{question:"Durbar is?",answers:[{text:"A. Boat festival",correct:false},{text:"B. Magnificent parade of horsemen - Kano, Zaria",correct:true},{text:"C. Fishing festival",correct:false},{text:"D. Yam festival",correct:false}]},
+{question:"NCMM stands for?",answers:[{text:"A. National Council for Museums and Monuments",correct:false},{text:"B. National Commission for Museums and Monuments - manages national museums/monuments",correct:true},{text:"C. Nigerian Commission for Music",correct:false},{text:"D. National Centre for Museums",correct:false}]},
+{question:"Repatriation means?",answers:[{text:"A. Selling artifacts",correct:false},{text:"B. Officially requesting return of stolen artifacts e.g. Benin Bronzes",correct:true},{text:"C. Destroying artifacts",correct:false},{text:"D. Exporting artifacts",correct:false}]},
+{question:"Families preserve heritage mainly through?",answers:[{text:"A. Museums only",correct:false},{text:"B. Speaking indigenous language at home, telling folktales, teaching skills",correct:true},{text:"C. Laws only",correct:false},{text:"D. Festivals only",correct:false}]},
+{question:"Digital preservation example is?",answers:[{text:"A. Burning documents",correct:false},{text:"B. Scanning photos, recording endangered languages, 3D scanning artifacts",correct:true},{text:"C. Destroying sites",correct:false},{text:"D. Selling bronzes",correct:false}]},
+{question:"Threat: Globalization leads to?",answers:[{text:"A. Cultural pride",correct:false},{text:"B. Cultural cringe / homogenization - viewing local language as uncool, language death",correct:true},{text:"C. More festivals",correct:false},{text:"D. More museums",correct:false}]},
+{question:"Benign neglect means?",answers:[{text:"A. Active destruction",correct:false},{text:"B. Lack of care - leaking roofs, termites, no maintenance, not active destruction",correct:true},{text:"C. War damage",correct:false},{text:"D. Looting",correct:false}]},
+{question:"Benin Expedition 1897 was?",answers:[{text:"A. Modern trafficking",correct:false},{text:"B. British punitive expedition, captured Benin City, exiled Oba, looted sculptures - act of war",correct:true},{text:"C. Peaceful trade",correct:false},{text:"D. Festival",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Citizenship_SS1',st.value);localStorage.setItem('Class_Citizenship_SS1',cl.value);localStorage.setItem('Score_Citizenship_SS1',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

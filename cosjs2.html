@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS2 Beauty & Cosmetology CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>JSS2 Beauty & Cosmetology CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS2A" value="JSS2"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+// 1-25: Meaning, Hygiene, Skin, Hair
+{question:"Cosmetology is?",answers:[{text:"A. The study and practice of beauty treatments for hair, skin, nails and makeup",correct:true},{text:"B. The study of rocks",correct:false},{text:"C. The study of food only",correct:false},{text:"D. The study of cars",correct:false}]},
+{question:"Beauty means?",answers:[{text:"A. Ugliness",correct:false},{text:"B. The quality of being pleasing to look at, clean and well cared for",correct:true},{text:"C. Wearing expensive clothes only",correct:false},{text:"D. Bleaching skin",correct:false}]},
+{question:"Personal hygiene means?",answers:[{text:"A. Keeping body clean to stay healthy and look neat",correct:false},{text:"B. Wearing makeup",correct:false},{text:"C. Keeping body, clothes and surroundings clean to prevent disease",correct:true},{text:"D. Bathing once a month",correct:false}]},
+{question:"Which is a personal hygiene practice?",answers:[{text:"A. Bathing daily and brushing teeth twice daily",correct:false},{text:"B. Sharing combs",correct:false},{text:"C. Wearing dirty clothes",correct:false},{text:"D. Bathing, washing hair, cutting nails, wearing clean clothes",correct:true}]},
+{question:"The largest organ of the human body is?",answers:[{text:"A. Heart",correct:false},{text:"B. Skin",correct:true},{text:"C. Liver",correct:false},{text:"D. Brain",correct:false}]},
+{question:"Function of the skin is to?",answers:[{text:"A. Digest food",correct:false},{text:"B. Protect body from germs, sun and injury and control temperature",correct:true},{text:"C. Pump blood",correct:false},{text:"D. Breathe only",correct:false}]},
+{question:"How many main layers does the skin have?",answers:[{text:"A. 2",correct:false},{text:"B. 3 - Epidermis, Dermis, Hypodermis",correct:true},{text:"C. 5",correct:false},{text:"D. 1",correct:false}]},
+{question:"The outermost layer of skin is?",answers:[{text:"A. Dermis",correct:false},{text:"B. Hypodermis",correct:false},{text:"C. Epidermis",correct:true},{text:"D. Muscle",correct:false}]},
+{question:"Melanin is responsible for?",answers:[{text:"A. Hair growth",correct:false},{text:"B. Skin colour",correct:false},{text:"C. Nail growth",correct:false},{text:"D. Colour of skin, hair and eyes",correct:true}]},
+{question:"Oily skin is characterised by?",answers:[{text:"A. Dry and flaky",correct:false},{text:"B. Excess oil, shine, large pores, prone to pimples",correct:true},{text:"C. No oil at all",correct:false},{text:"D. Red and itchy only",correct:false}]},
+{question:"Dry skin needs?",answers:[{text:"A. Harsh soap",correct:false},{text:"B. Moisturiser / lotion to keep it soft",correct:true},{text:"C. No cream",correct:false},{text:"D. Hot water only",correct:false}]},
+{question:"Normal skin is?",answers:[{text:"A. Too oily",correct:false},{text:"B. Too dry",correct:false},{text:"C. Balanced - not too oily, not too dry, smooth",correct:true},{text:"D. Always pimpled",correct:false}]},
+{question:"Combination skin means?",answers:[{text:"A. Oily in T-zone and dry/normal in other areas",correct:true},{text:"B. Dry everywhere",correct:false},{text:"C. Oily everywhere",correct:false},{text:"D. No pores",correct:false}]},
+{question:"T-zone refers to?",answers:[{text:"A. Chin only",correct:false},{text:"B. Forehead, nose and chin",correct:true},{text:"C. Cheeks only",correct:false},{text:"D. Neck only",correct:false}]},
+{question:"Acne / pimples are caused by?",answers:[{text:"A. Clean skin",correct:false},{text:"B. Blocked pores, excess oil, bacteria and hormones",correct:true},{text:"C. Drinking water",correct:false},{text:"D. Eating vegetables",correct:false}]},
+{question:"To care for acne-prone skin you should?",answers:[{text:"A. Squeeze pimples",correct:false},{text:"B. Wash gently, avoid squeezing, use mild products",correct:true},{text:"C. Use harsh bleach",correct:false},{text:"D. Apply dirty hands",correct:false}]},
+{question:"Sunscreen protects skin from?",answers:[{text:"A. Cold",correct:false},{text:"B. Harmful UV rays from sun",correct:true},{text:"C. Germs only",correct:false},{text:"D. Rain",correct:false}]},
+{question:"Exfoliation means?",answers:[{text:"A. Removing dead skin cells to reveal fresh skin",correct:true},{text:"B. Bleaching",correct:false},{text:"C. Painting nails",correct:false},{text:"D. Washing hair",correct:false}]},
+{question:"Cleansing means?",answers:[{text:"A. Applying makeup",correct:false},{text:"B. Washing face/body to remove dirt, oil and makeup",correct:true},{text:"C. Cutting hair",correct:false},{text:"D. Filing nails",correct:false}]},
+{question:"Moisturising means?",answers:[{text:"A. Drying skin",correct:false},{text:"B. Applying cream/lotion to keep skin soft and prevent dryness",correct:true},{text:"C. Scrubbing",correct:false},{text:"D. Bleaching",correct:false}]},
+{question:"Hair is made of a protein called?",answers:[{text:"A. Melanin",correct:false},{text:"B. Keratin",correct:true},{text:"C. Collagen",correct:false},{text:"D. Calcium",correct:false}]},
+{question:"The living part of hair under scalp is?",answers:[{text:"A. Shaft",correct:false},{text:"B. Follicle / Root",correct:true},{text:"C. Tip",correct:false},{text:"D. Cuticle",correct:false}]},
+{question:"The visible part of hair above scalp is?",answers:[{text:"A. Root",correct:false},{text:"B. Follicle",correct:false},{text:"C. Shaft",correct:true},{text:"D. Bulb",correct:false}]},
+{question:"Dandruff is?",answers:[{text:"A. White flakes on scalp caused by dry skin / fungus",correct:true},{text:"B. Hair colour",correct:false},{text:"C. Hair style",correct:false},{text:"D. Hair food",correct:false}]},
+{question:"To treat dandruff you should?",answers:[{text:"A. Use anti-dandruff shampoo and keep scalp clean",correct:true},{text:"B. Never wash hair",correct:false},{text:"C. Share combs",correct:false},{text:"D. Apply dirty oil",correct:false}]},
+// 26-50: Hair Care, Tools, Salon
+{question:"Shampoo is used to?",answers:[{text:"A. Colour hair",correct:false},{text:"B. Wash / clean hair and scalp",correct:true},{text:"C. Straighten hair",correct:false},{text:"D. Cut hair",correct:false}]},
+{question:"Conditioner is used to?",answers:[{text:"A. Make hair rough",correct:false},{text:"B. Soften, smooth and make hair easy to comb",correct:true},{text:"C. Wash face",correct:false},{text:"D. Paint nails",correct:false}]},
+{question:"Hair oil / cream helps to?",answers:[{text:"A. Moisturise scalp and prevent dryness / breakage",correct:true},{text:"B. Make hair dirty",correct:false},{text:"C. Cause dandruff",correct:false},{text:"D. Stop growth",correct:false}]},
+{question:"Which tool is used to comb hair?",answers:[{text:"A. Scissors",correct:false},{text:"B. Comb / Brush",correct:true},{text:"C. Nail file",correct:false},{text:"D. Sponge",correct:false}]},
+{question:"A wide-tooth comb is best for?",answers:[{text:"A. Cutting hair",correct:false},{text:"B. Detangling wet / curly hair without breakage",correct:true},{text:"C. Filing nails",correct:false},{text:"D. Applying makeup",correct:false}]},
+{question:"Hair dryer is used to?",answers:[{text:"A. Dry and style hair with warm air",correct:true},{text:"B. Wash hair",correct:false},{text:"C. Cut hair",correct:false},{text:"D. Colour nails",correct:false}]},
+{question:"Hair straightener / flat iron is used to?",answers:[{text:"A. Curl hair",correct:false},{text:"B. Straighten curly / wavy hair",correct:true},{text:"C. Wash hair",correct:false},{text:"D. Dry nails",correct:false}]},
+{question:"Braiding is?",answers:[{text:"A. Cutting hair",correct:false},{text:"B. Weaving hair into plaits",correct:true},{text:"C. Washing hair",correct:false},{text:"D. Colouring hair",correct:false}]},
+{question:"Which is a Nigerian hair style?",answers:[{text:"A. Cornrow / Shuku / Didi / Ghana weaving",correct:true},{text:"B. Ponytail only",correct:false},{text:"C. Bob only",correct:false},{text:"D. Mohawk only",correct:false}]},
+{question:"Hair relaxer is used to?",answers:[{text:"A. Wash hair",correct:false},{text:"B. Chemically straighten curly hair",correct:true},{text:"C. Grow hair fast",correct:false},{text:"D. Colour hair black",correct:false}]},
+{question:"A patch test before relaxer / dye is to?",answers:[{text:"A. Check colour",correct:false},{text:"B. Check if skin will react / allergy",correct:true},{text:"C. Check price",correct:false},{text:"D. Check length",correct:false}]},
+{question:"You should NOT share combs because?",answers:[{text:"A. It is expensive",correct:false},{text:"B. It can spread lice, dandruff and scalp infections",correct:true},{text:"C. It breaks",correct:false},{text:"D. It is old",correct:false}]},
+{question:"Lice are?",answers:[{text:"A. Small insects that live on scalp and cause itching",correct:true},{text:"B. Hair food",correct:false},{text:"C. Shampoo",correct:false},{text:"D. Hair style",correct:false}]},
+{question:"A salon is?",answers:[{text:"A. A place where beauty treatments are done",correct:true},{text:"B. A market",correct:false},{text:"C. A school",correct:false},{text:"D. A hospital",correct:false}]},
+{question:"A beautician is?",answers:[{text:"A. A doctor",correct:false},{text:"B. A person trained to give beauty treatments",correct:true},{text:"C. A teacher",correct:false},{text:"D. A farmer",correct:false}]},
+{question:"A hairdresser is?",answers:[{text:"A. Person who cuts, styles and cares for hair",correct:true},{text:"B. Person who paints nails only",correct:false},{text:"C. Person who sells food",correct:false},{text:"D. Person who sews",correct:false}]},
+{question:"Sterilisation of tools means?",answers:[{text:"A. Washing with water only",correct:false},{text:"B. Killing germs on tools to prevent infection",correct:true},{text:"C. Painting tools",correct:false},{text:"D. Hiding tools",correct:false}]},
+{question:"Tools should be sterilised with?",answers:[{text:"A. Dirty water",correct:false},{text:"B. Disinfectant / spirit / steriliser",correct:true},{text:"C. Oil",correct:false},{text:"D. Perfume",correct:false}]},
+{question:"A towel in salon should be?",answers:[{text:"A. Shared dirty",correct:false},{text:"B. Clean and changed for each client",correct:true},{text:"C. Never washed",correct:false},{text:"D. Wet always",correct:false}]},
+{question:"Good salon hygiene includes?",answers:[{text:"A. Dirty floor",correct:false},{text:"B. Clean tools, clean towels, clean floor, tidy workstation",correct:true},{text:"C. Sharing tools without cleaning",correct:false},{text:"D. No water",correct:false}]},
+{question:"Customer service in salon means?",answers:[{text:"A. Shouting at client",correct:false},{text:"B. Being polite, listening, welcoming client",correct:true},{text:"C. Ignoring client",correct:false},{text:"D. Charging extra secretly",correct:false}]},
+{question:"Consultation before treatment is to?",answers:[{text:"A. Know client's needs, hair/skin type, allergies",correct:true},{text:"B. Waste time",correct:false},{text:"C. Sell product",correct:false},{text:"D. Gossip",correct:false}]},
+{question:"Record card in salon is used to?",answers:[{text:"A. Record client's details, treatment and products used",correct:true},{text:"B. Record gossip",correct:false},{text:"C. Record money only",correct:false},{text:"D. Record staff food",correct:false}]},
+{question:"Hair breakage can be caused by?",answers:[{text:"A. Gentle handling",correct:false},{text:"B. Rough combing, too much heat, chemicals, dryness",correct:true},{text:"C. Drinking water",correct:false},{text:"D. Eating vegetables",correct:false}]},
+{question:"Split ends means?",answers:[{text:"A. Hair tips splitting into two",correct:true},{text:"B. Hair growing fast",correct:false},{text:"C. Hair colour",correct:false},{text:"D. Hair style",correct:false}]},
+// 51-75: Nails, Makeup, Facial
+{question:"Manicure is treatment for?",answers:[{text:"A. Feet",correct:false},{text:"B. Hands and fingernails",correct:true},{text:"C. Hair",correct:false},{text:"D. Face",correct:false}]},
+{question:"Pedicure is treatment for?",answers:[{text:"A. Hands",correct:false},{text:"B. Feet and toenails",correct:true},{text:"C. Hair",correct:false},{text:"D. Face",correct:false}]},
+{question:"Nail is made of?",answers:[{text:"A. Bone",correct:false},{text:"B. Keratin",correct:true},{text:"C. Blood",correct:false},{text:"D. Muscle",correct:false}]},
+{question:"Cuticle is?",answers:[{text:"A. Skin around base of nail that protects it",correct:true},{text:"B. Nail polish",correct:false},{text:"C. Nail tip",correct:false},{text:"D. Nail file",correct:false}]},
+{question:"Nail file is used to?",answers:[{text:"A. Cut hair",correct:false},{text:"B. Shape and smooth nail edges",correct:true},{text:"C. Paint nails",correct:false},{text:"D. Wash hands",correct:false}]},
+{question:"Nail clipper is used to?",answers:[{text:"A. File nails",correct:false},{text:"B. Cut / trim nails",correct:true},{text:"C. Paint nails",correct:false},{text:"D. Clean face",correct:false}]},
+{question:"Nail polish is used to?",answers:[{text:"A. Colour and beautify nails",correct:true},{text:"B. Clean nails",correct:false},{text:"C. Cut nails",correct:false},{text:"D. File nails",correct:false}]},
+{question:"Base coat is applied?",answers:[{text:"A. After polish",correct:false},{text:"B. Before polish to protect nail and help polish last",correct:true},{text:"C. After top coat",correct:false},{text:"D. On hair",correct:false}]},
+{question:"Top coat is applied?",answers:[{text:"A. Before polish",correct:false},{text:"B. After polish to add shine and protect polish",correct:true},{text:"C. On skin",correct:false},{text:"D. On hair",correct:false}]},
+{question:"To keep nails healthy you should?",answers:[{text:"A. Bite nails",correct:false},{text:"B. Keep nails clean, trimmed, moisturise cuticles, avoid biting",correct:true},{text:"C. Use dirty tools",correct:false},{text:"D. Never wash hands",correct:false}]},
+{question:"Biting nails can cause?",answers:[{text:"A. Strong nails",correct:false},{text:"B. Infection, damaged nails and germs entering body",correct:true},{text:"C. Beautiful nails",correct:false},{text:"D. Long nails",correct:false}]},
+{question:"Facial is treatment for?",answers:[{text:"A. Hair",correct:false},{text:"B. Face - cleansing, scrubbing, massage, mask",correct:true},{text:"C. Feet",correct:false},{text:"D. Hands",correct:false}]},
+{question:"Face mask is used to?",answers:[{text:"A. Hide face",correct:false},{text:"B. Clean, nourish and improve skin",correct:true},{text:"C. Colour hair",correct:false},{text:"D. Paint nails",correct:false}]},
+{question:"Face scrub helps to?",answers:[{text:"A. Remove dead cells and dirt",correct:true},{text:"B. Grow hair",correct:false},{text:"C. Paint nails",correct:false},{text:"D. Cut hair",correct:false}]},
+{question:"Makeup is?",answers:[{text:"A. Products applied to face to beautify / enhance features",correct:true},{text:"B. Food",correct:false},{text:"C. Medicine",correct:false},{text:"D. Hair oil",correct:false}]},
+{question:"Foundation is used to?",answers:[{text:"A. Colour lips",correct:false},{text:"B. Even out skin tone and cover blemishes",correct:true},{text:"C. Colour eyes",correct:false},{text:"D. Paint nails",correct:false}]},
+{question:"Concealer is used to?",answers:[{text:"A. Colour lips",correct:false},{text:"B. Cover dark circles, spots and blemishes",correct:true},{text:"C. Colour hair",correct:false},{text:"D. File nails",correct:false}]},
+{question:"Lipstick is applied to?",answers:[{text:"A. Eyes",correct:false},{text:"B. Lips to colour and beautify them",correct:true},{text:"C. Nails",correct:false},{text:"D. Hair",correct:false}]},
+{question:"Mascara is applied to?",answers:[{text:"A. Lips",correct:false},{text:"B. Eyelashes to darken and lengthen them",correct:true},{text:"C. Nails",correct:false},{text:"D. Cheeks",correct:false}]},
+{question:"Eyeshadow is applied to?",answers:[{text:"A. Lips",correct:false},{text:"B. Eyelids to add colour",correct:true},{text:"C. Nails",correct:false},{text:"D. Hair",correct:false}]},
+{question:"Blush / Blusher is applied to?",answers:[{text:"A. Lips",correct:false},{text:"B. Cheeks to add colour / glow",correct:true},{text:"C. Nails",correct:false},{text:"D. Hair",correct:false}]},
+{question:"Makeup brush is used to?",answers:[{text:"A. Apply makeup smoothly and evenly",correct:true},{text:"B. Comb hair",correct:false},{text:"C. File nails",correct:false},{text:"D. Wash face",correct:false}]},
+{question:"Makeup should be removed before sleeping because?",answers:[{text:"A. It is expensive",correct:false},{text:"B. It blocks pores and causes pimples / skin damage",correct:true},{text:"C. It smells",correct:false},{text:"D. It fades",correct:false}]},
+{question:"Makeup remover is used to?",answers:[{text:"A. Apply makeup",correct:false},{text:"B. Gently remove makeup from face",correct:true},{text:"C. Colour hair",correct:false},{text:"D. Paint nails",correct:false}]},
+{question:"Eyebrow is?",answers:[{text:"A. Hair above eye that shapes face",correct:true},{text:"B. Hair on head",correct:false},{text:"C. Nail",correct:false},{text:"D. Lip",correct:false}]},
+// 76-100: Safety, Nutrition, Business, Culture
+{question:"Safety in salon means?",answers:[{text:"A. Using tools carelessly",correct:false},{text:"B. Preventing accidents, infections and injuries",correct:true},{text:"C. Sharing tools",correct:false},{text:"D. No cleaning",correct:false}]},
+{question:"First aid box contains?",answers:[{text:"A. Makeup",correct:false},{text:"B. Plaster, cotton wool, spirit, bandage for minor injuries",correct:true},{text:"C. Hair dye",correct:false},{text:"D. Nail polish",correct:false}]},
+{question:"If chemical enters eye, you should?",answers:[{text:"A. Rub eye",correct:false},{text:"B. Rinse with plenty clean water immediately",correct:true},{text:"C. Apply makeup",correct:false},{text:"D. Ignore",correct:false}]},
+{question:"Allergy is?",answers:[{text:"A. Reaction of body to substance - itching, rash, swelling",correct:true},{text:"B. Hair style",correct:false},{text:"C. Makeup",correct:false},{text:"D. Skin colour",correct:false}]},
+{question:"A client with scalp sore should?",answers:[{text:"A. Be given relaxer immediately",correct:false},{text:"B. Not be given chemical treatment - wait till healed",correct:true},{text:"C. Be ignored",correct:false},{text:"D. Be given bleach",correct:false}]},
+{question:"Good nutrition helps beauty because?",answers:[{text:"A. It makes skin dull",correct:false},{text:"B. Fruits, vegetables, water help skin, hair, nails grow healthy",correct:true},{text:"C. It causes pimples",correct:false},{text:"D. It stops growth",correct:false}]},
+{question:"Drinking enough water helps?",answers:[{text:"A. Dry skin",correct:false},{text:"B. Keep skin hydrated, fresh and glowing",correct:true},{text:"C. Cause acne",correct:false},{text:"D. Break hair",correct:false}]},
+{question:"Vitamin C is good for?",answers:[{text:"A. Skin glow and healing",correct:true},{text:"B. Breaking nails",correct:false},{text:"C. Dandruff",correct:false},{text:"D. Hair loss",correct:false}]},
+{question:"Vitamin A helps?",answers:[{text:"A. Eyes and skin health",correct:true},{text:"B. Nail polish",correct:false},{text:"C. Hair dye",correct:false},{text:"D. Makeup",correct:false}]},
+{question:"Protein helps hair because?",answers:[{text:"A. Hair is made of protein - helps growth and strength",correct:true},{text:"B. It colours hair",correct:false},{text:"C. It cuts hair",correct:false},{text:"D. It dries hair",correct:false}]},
+{question:"Sleep helps beauty because?",answers:[{text:"A. It makes eyes puffy",correct:false},{text:"B. Body repairs skin and hair during sleep",correct:true},{text:"C. It causes pimples",correct:false},{text:"D. It dries skin",correct:false}]},
+{question:"Exercise helps beauty because?",answers:[{text:"A. It makes skin dull",correct:false},{text:"B. It improves blood circulation - skin glows",correct:true},{text:"C. It breaks hair",correct:false},{text:"D. It causes acne",correct:false}]},
+{question:"Traditional beauty in Nigeria includes?",answers:[{text:"A. Use of shea butter, black soap, henna, camwood",correct:true},{text:"B. Bleaching only",correct:false},{text:"C. Imported bleach only",correct:false},{text:"D. No traditional care",correct:false}]},
+{question:"Shea butter is used to?",answers:[{text:"A. Moisturise skin and hair, soften skin",correct:true},{text:"B. Wash clothes",correct:false},{text:"C. Cook only",correct:false},{text:"D. Paint nails",correct:false}]},
+{question:"African black soap is used to?",answers:[{text:"A. Wash and cleanse skin naturally",correct:true},{text:"B. Colour hair",correct:false},{text:"C. Paint nails",correct:false},{text:"D. File nails",correct:false}]},
+{question:"Henna is used to?",answers:[{text:"A. Colour hair and decorate hands / feet with patterns",correct:true},{text:"B. Wash face",correct:false},{text:"C. File nails",correct:false},{text:"D. Cut hair",correct:false}]},
+{question:"Camwood / Osun is used for?",answers:[{text:"A. Traditional skin care / beautification",correct:true},{text:"B. Cooking",correct:false},{text:"C. Washing clothes",correct:false},{text:"D. Painting walls",correct:false}]},
+{question:"Bleaching skin is dangerous because?",answers:[{text:"A. It makes skin beautiful",correct:false},{text:"B. It can damage skin, cause rashes, cancer, uneven tone",correct:true},{text:"C. It is cheap",correct:false},{text:"D. It is natural",correct:false}]},
+{question:"Entrepreneurship in beauty means?",answers:[{text:"A. Working for someone only",correct:false},{text:"B. Starting your own beauty business - salon, makeup, hair",correct:true},{text:"C. Buying makeup only",correct:false},{text:"D. Wearing makeup",correct:false}]},
+{question:"A beautician can earn money by?",answers:[{text:"A. Sleeping",correct:false},{text:"B. Offering hair, makeup, nails, facial services",correct:true},{text:"C. Gossiping",correct:false},{text:"D. Sharing tools",correct:false}]},
+{question:"Good grooming for a beautician means?",answers:[{text:"A. Dirty uniform",correct:false},{text:"B. Clean uniform, neat hair, clean nails, polite",correct:true},{text:"C. No bathing",correct:false},{text:"D. Loud makeup",correct:false}]},
+{question:"Punctuality in salon means?",answers:[{text:"A. Coming late",correct:false},{text:"B. Coming on time for appointments",correct:true},{text:"C. Closing early",correct:false},{text:"D. Sleeping",correct:false}]},
+{question:"Honesty in beauty business means?",answers:[{text:"A. Lying about products",correct:false},{text:"B. Telling truth about products, prices and results",correct:true},{text:"C. Cheating clients",correct:false},{text:"D. Using fake products",correct:false}]},
+{question:"Which is a career in Cosmetology?",answers:[{text:"A. Farmer",correct:false},{text:"B. Hairdresser, Makeup artist, Nail technician, Esthetician",correct:true},{text:"C. Driver",correct:false},{text:"D. Teacher only",correct:false}]},
+{question:"Esthetician is a person who?",answers:[{text:"A. Cuts hair",correct:false},{text:"B. Specialises in skin care - facials, skin treatments",correct:true},{text:"C. Sells food",correct:false},{text:"D. Paints houses",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Beauty_JSS2',st.value);localStorage.setItem('Class_Beauty_JSS2',cl.value);localStorage.setItem('Score_Beauty_JSS2',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

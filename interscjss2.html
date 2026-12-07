@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS2 Intermediate Science CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>JSS 2 Intermediate Science - First Term CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS 2A" value="JSS 2"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">40:00</span></span><span>(<span id="number">0</span> of 60)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+// ENVIRONMENT
+{question:"What is the environment?",answers:[{text:"A. Only the air around us",correct:false},{text:"B. Everything that surrounds an organism and affects its life",correct:true},{text:"C. Only buildings in a town",correct:false},{text:"D. Only water in a river",correct:false}]},
+{question:"The two major components of the environment are?",answers:[{text:"A. Land and water",correct:false},{text:"B. Biotic and abiotic",correct:true},{text:"C. Plants and soil",correct:false},{text:"D. Air and sunlight",correct:false}]},
+{question:"Which of these is a biotic component?",answers:[{text:"A. Rock",correct:false},{text:"B. Temperature",correct:false},{text:"C. Bacteria",correct:true},{text:"D. Wind",correct:false}]},
+{question:"Which of these is an abiotic component?",answers:[{text:"A. Fungi",correct:false},{text:"B. Algae",correct:false},{text:"C. Human beings",correct:false},{text:"D. Humidity",correct:true}]},
+{question:"Producers are organisms that?",answers:[{text:"A. Depend on others for food",correct:false},{text:"B. Break down dead organisms",correct:false},{text:"C. Produce their own food through photosynthesis",correct:true},{text:"D. Eat only animals",correct:false}]},
+{question:"An example of a producer is?",answers:[{text:"A. Lion",correct:false},{text:"B. Goat",correct:false},{text:"C. Green plant",correct:true},{text:"D. Bacteria",correct:false}]},
+{question:"Consumers are organisms that?",answers:[{text:"A. Make their own food",correct:false},{text:"B. Cannot make their own food and depend on others",correct:true},{text:"C. Break down dead matter only",correct:false},{text:"D. Live in soil only",correct:false}]},
+{question:"Decomposers break down?",answers:[{text:"A. Living plants only",correct:false},{text:"B. Dead plants and animals into simpler substances",correct:true},{text:"C. Rocks into soil only",correct:false},{text:"D. Water into oxygen",correct:false}]},
+{question:"Which of these is a decomposer?",answers:[{text:"A. Cow",correct:false},{text:"B. Bird",correct:false},{text:"C. Fungi",correct:true},{text:"D. Grasshopper",correct:false}]},
+{question:"In the food chain Grass → Grasshopper → Frog → Snake → Hawk, the producer is?",answers:[{text:"A. Frog",correct:false},{text:"B. Hawk",correct:false},{text:"C. Grass",correct:true},{text:"D. Snake",correct:false}]},
+{question:"In the same food chain, the primary consumer is?",answers:[{text:"A. Grass",correct:false},{text:"B. Grasshopper",correct:true},{text:"C. Snake",correct:false},{text:"D. Hawk",correct:false}]},
+{question:"What does the arrow → in a food chain show?",answers:[{text:"A. Direction of energy transfer / is eaten by",correct:true},{text:"B. Direction of water flow",correct:false},{text:"C. Growth of plants",correct:false},{text:"D. Movement of soil",correct:false}]},
+{question:"A trophic level is?",answers:[{text:"A. The weight of an organism",correct:false},{text:"B. The position an organism occupies in a food chain",correct:true},{text:"C. The height of a plant",correct:false},{text:"D. The number of legs of an animal",correct:false}]},
+{question:"A food web is?",answers:[{text:"A. A single feeding pathway",correct:false},{text:"B. A network of interconnected food chains",correct:true},{text:"C. A spider's web",correct:false},{text:"D. A type of fishing net",correct:false}]},
+{question:"Which is TRUE about a food web?",answers:[{text:"A. It involves fewer organisms",correct:false},{text:"B. It shows several interconnected feeding pathways",correct:true},{text:"C. It is simpler than a food chain",correct:false},{text:"D. An organism has only one food source",correct:false}]},
+// SOIL
+{question:"What is soil?",answers:[{text:"A. The loose upper layer of the Earth's surface in which plants grow",correct:true},{text:"B. A type of rock only",correct:false},{text:"C. Water in the ground",correct:false},{text:"D. Air above the ground",correct:false}]},
+{question:"Soil formation is?",answers:[{text:"A. The process by which soil develops from weathering of rocks and decomposition of organic matter",correct:true},{text:"B. The digging of holes",correct:false},{text:"C. The planting of trees only",correct:false},{text:"D. The burning of bush",correct:false}]},
+{question:"Which process breaks rocks into smaller particles?",answers:[{text:"A. Photosynthesis",correct:false},{text:"B. Weathering",correct:true},{text:"C. Respiration",correct:false},{text:"D. Germination",correct:false}]},
+{question:"Which factor affects soil formation?",answers:[{text:"A. Parent material",correct:true},{text:"B. Colour of leaves",correct:false},{text:"C. Number of animals",correct:false},{text:"D. Type of house",correct:false}]},
+{question:"Sandy soil is characterized by?",answers:[{text:"A. Very fine particles and sticky when wet",correct:false},{text:"B. Large particles, rough texture and drains water quickly",correct:true},{text:"C. Good mixture of sand, silt and clay",correct:false},{text:"D. Holds water strongly",correct:false}]},
+{question:"Clay soil is characterized by?",answers:[{text:"A. Drains water quickly",correct:false},{text:"B. Very fine particles and sticky when wet",correct:true},{text:"C. Rough texture",correct:false},{text:"D. Low water-holding capacity",correct:false}]},
+{question:"Which soil is best for most crops?",answers:[{text:"A. Sandy soil",correct:false},{text:"B. Clay soil",correct:false},{text:"C. Loamy soil",correct:true},{text:"D. Rocky soil",correct:false}]},
+{question:"Soil erosion is?",answers:[{text:"A. Planting of trees",correct:false},{text:"B. Removal of the upper fertile layer of soil by water and wind",correct:true},{text:"C. Addition of manure",correct:false},{text:"D. Building of houses",correct:false}]},
+{question:"One cause of soil erosion is?",answers:[{text:"A. Terracing",correct:false},{text:"B. Deforestation",correct:true},{text:"C. Mulching",correct:false},{text:"D. Crop rotation",correct:false}]},
+{question:"An effect of soil erosion is?",answers:[{text:"A. Increased fertility",correct:false},{text:"B. Loss of fertile topsoil",correct:true},{text:"C. Better drainage",correct:false},{text:"D. More crops",correct:false}]},
+{question:"Which is a method of soil conservation?",answers:[{text:"A. Bush burning",correct:false},{text:"B. Overgrazing",correct:false},{text:"C. Terracing",correct:true},{text:"D. Deforestation",correct:false}]},
+{question:"Contour farming means?",answers:[{text:"A. Farming up and down the slope",correct:false},{text:"B. Farming across the slope",correct:true},{text:"C. Burning the farm",correct:false},{text:"D. Leaving land bare",correct:false}]},
+{question:"Mulching is?",answers:[{text:"A. Covering soil with plant materials",correct:true},{text:"B. Cutting down trees",correct:false},{text:"C. Burning refuse",correct:false},{text:"D. Digging gullies",correct:false}]},
+{question:"One importance of soil is?",answers:[{text:"A. It is used to cook food",correct:false},{text:"B. It is the medium for growing crops",correct:true},{text:"C. It produces sunlight",correct:false},{text:"D. It creates rain",correct:false}]},
+// POLLUTION
+{question:"Pollution is?",answers:[{text:"A. Introduction of harmful substances into the environment",correct:true},{text:"B. Planting of trees",correct:false},{text:"C. Cleaning the environment",correct:false},{text:"D. Recycling of waste",correct:false}]},
+{question:"A pollutant is?",answers:[{text:"A. A substance that causes pollution",correct:true},{text:"B. A clean substance",correct:false},{text:"C. A type of plant",correct:false},{text:"D. A type of animal",correct:false}]},
+{question:"Air pollution is caused by?",answers:[{text:"A. Planting trees",correct:false},{text:"B. Vehicle exhaust",correct:true},{text:"C. Recycling",correct:false},{text:"D. Clean water",correct:false}]},
+{question:"An effect of air pollution is?",answers:[{text:"A. Breathing difficulties",correct:true},{text:"B. Better air quality",correct:false},{text:"C. Healthy plants",correct:false},{text:"D. Clean environment",correct:false}]},
+{question:"Water pollution occurs when?",answers:[{text:"A. Harmful substances enter water bodies",correct:true},{text:"B. Water is boiled",correct:false},{text:"C. Water is filtered",correct:false},{text:"D. Rain falls",correct:false}]},
+{question:"Which is a cause of water pollution?",answers:[{text:"A. Treating sewage",correct:false},{text:"B. Oil spill",correct:true},{text:"C. Planting trees",correct:false},{text:"D. Recycling",correct:false}]},
+{question:"Boiling water at 100°C helps to?",answers:[{text:"A. Add dirt to water",correct:false},{text:"B. Kill germs in water",correct:true},{text:"C. Make water dirty",correct:false},{text:"D. Add chemicals",correct:false}]},
+{question:"Filtration of water is used to?",answers:[{text:"A. Remove solid particles like mud and sand",correct:true},{text:"B. Kill germs by heat",correct:false},{text:"C. Add chlorine",correct:false},{text:"D. Make water salty",correct:false}]},
+{question:"Land pollution is caused by?",answers:[{text:"A. Proper waste disposal",correct:false},{text:"B. Improper disposal of refuse and plastics",correct:true},{text:"C. Tree planting",correct:false},{text:"D. Recycling",correct:false}]},
+{question:"Noise pollution is?",answers:[{text:"A. Pleasant sound",correct:false},{text:"B. Production of unwanted or excessive sound",correct:true},{text:"C. Sound of birds",correct:false},{text:"D. Sound of rain",correct:false}]},
+{question:"A source of noise pollution is?",answers:[{text:"A. Loud music",correct:true},{text:"B. Whispering",correct:false},{text:"C. Quiet library",correct:false},{text:"D. Sleeping",correct:false}]},
+{question:"The full meaning of NESREA is?",answers:[{text:"A. National Environmental Standards and Regulations Enforcement Agency",correct:true},{text:"B. National Education Standards Agency",correct:false},{text:"C. Nigeria Environmental Science Agency",correct:false},{text:"D. National Energy and Safety Agency",correct:false}]},
+// WASTE
+{question:"Waste is?",answers:[{text:"A. Any unwanted or discarded material",correct:true},{text:"B. Any useful material",correct:false},{text:"C. Clean water",correct:false},{text:"D. Fresh food",correct:false}]},
+{question:"An example of solid waste is?",answers:[{text:"A. Sewage",correct:false},{text:"B. Smoke",correct:false},{text:"C. Plastic bottle",correct:true},{text:"D. Vehicle exhaust",correct:false}]},
+{question:"Biodegradable waste is waste that?",answers:[{text:"A. Cannot be broken down",correct:false},{text:"B. Can be broken down by bacteria and fungi",correct:true},{text:"C. Lasts for hundreds of years",correct:false},{text:"D. Is dangerous always",correct:false}]},
+{question:"An example of non-biodegradable waste is?",answers:[{text:"A. Food scraps",correct:false},{text:"B. Leaves",correct:false},{text:"C. Plastic bag",correct:true},{text:"D. Paper",correct:false}]},
+{question:"Waste management is?",answers:[{text:"A. Throwing waste anywhere",correct:false},{text:"B. Proper collection, storage, transportation and disposal of waste",correct:true},{text:"C. Burning waste in open air",correct:false},{text:"D. Dumping waste in rivers",correct:false}]},
+{question:"REDUCE in the 3Rs means?",answers:[{text:"A. Use more stuff",correct:false},{text:"B. Use less stuff",correct:true},{text:"C. Throw away more",correct:false},{text:"D. Burn waste",correct:false}]},
+{question:"REUSE means?",answers:[{text:"A. Throw away old items",correct:false},{text:"B. Use an item again for same or new purpose",correct:true},{text:"C. Melt waste to make new products",correct:false},{text:"D. Bury waste",correct:false}]},
+{question:"RECYCLE means?",answers:[{text:"A. Convert waste materials into new useful products",correct:true},{text:"B. Use less stuff",correct:false},{text:"C. Dump waste in gutter",correct:false},{text:"D. Burn waste openly",correct:false}]},
+{question:"Poor waste management can cause?",answers:[{text:"A. Flooding due to blocked drains",correct:true},{text:"B. Clean environment",correct:false},{text:"C. Healthy living",correct:false},{text:"D. More trees",correct:false}]},
+// CONSERVATION & CLIMATE
+{question:"Natural resources are?",answers:[{text:"A. Materials obtained from nature used by humans",correct:true},{text:"B. Materials made in factories only",correct:false},{text:"C. Only money",correct:false},{text:"D. Only buildings",correct:false}]},
+{question:"Which is a renewable resource?",answers:[{text:"A. Crude oil",correct:false},{text:"B. Coal",correct:false},{text:"C. Sunlight",correct:true},{text:"D. Gold",correct:false}]},
+{question:"Which is a non-renewable resource?",answers:[{text:"A. Water",correct:false},{text:"B. Wind",correct:false},{text:"C. Coal",correct:true},{text:"D. Forests",correct:false}]},
+{question:"Conservation is?",answers:[{text:"A. Careful protection and wise use of natural resources",correct:true},{text:"B. Wasting natural resources",correct:false},{text:"C. Cutting down all trees",correct:false},{text:"D. Hunting all animals",correct:false}]},
+{question:"Weather is?",answers:[{text:"A. Average weather pattern over a long period",correct:false},{text:"B. Short-term condition of atmosphere in a place at a time",correct:true},{text:"C. Climate of a country",correct:false},{text:"D. Season of a year",correct:false}]},
+{question:"Climate is?",answers:[{text:"A. Rain today",correct:false},{text:"B. Average weather pattern of a region over a long period",correct:true},{text:"C. Wind today",correct:false},{text:"D. Temperature now",correct:false}]},
+{question:"Global warming is?",answers:[{text:"A. Cooling of the Earth",correct:false},{text:"B. Long-term heating up of Earth's average surface temperature",correct:true},{text:"C. Falling of rain",correct:false},{text:"D. Melting of rocks",correct:false}]},
+{question:"Greenhouse gases trap?",answers:[{text:"A. Water",correct:false},{text:"B. Heat in the atmosphere",correct:true},{text:"C. Sunlight only",correct:false},{text:"D. Oxygen",correct:false}]},
+{question:"An effect of climate change is?",answers:[{text:"A. Rising sea levels",correct:true},{text:"B. More trees",correct:false},{text:"C. Cleaner air",correct:false},{text:"D. Less rainfall only",correct:false}]},
+{question:"Afforestation means?",answers:[{text:"A. Cutting down trees",correct:false},{text:"B. Planting trees",correct:true},{text:"C. Burning bush",correct:false},{text:"D. Building houses",correct:false}]},
+{question:"Desertification is?",answers:[{text:"A. Good land turning into desert",correct:true},{text:"B. Land turning into forest",correct:false},{text:"C. Rain falling heavily",correct:false},{text:"D. Building of dams",correct:false}]},
+{question:"One way to reduce climate change is?",answers:[{text:"A. Deforestation",correct:false},{text:"B. Using renewable energy like solar",correct:true},{text:"C. Burning fossil fuels",correct:false},{text:"D. Bush burning",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(40*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Science_JSS2',st.value);localStorage.setItem('Class_Science_JSS2',cl.value);localStorage.setItem('Score_Science_JSS2',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

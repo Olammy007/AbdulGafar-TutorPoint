@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS2 Data Processing CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS2 Data Processing / Digital Technology<br>First Term CBT - 100 Questions</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS2A" value="SS2"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"A database is",answers:[{text:"A. A collection of unrelated data",correct:false},{text:"B. A collection of organized data that can be easily accessed",correct:true},{text:"C. A single file",correct:false},{text:"D. A computer program",correct:false}]},
+{question:"Which SQL command is used to retrieve data?",answers:[{text:"A. GET",correct:false},{text:"B. SELECT",correct:true},{text:"C. FETCH",correct:false},{text:"D. EXTRACT",correct:false}]},
+{question:"The oldest method of data processing is",answers:[{text:"A. Electronic",correct:false},{text:"B. Mechanical",correct:false},{text:"C. Manual",correct:true},{text:"D. Batch",correct:false}]},
+{question:"In 1NF, all values must be",answers:[{text:"A. Repeating",correct:false},{text:"B. Atomic / Indivisible",correct:true},{text:"C. Dependent",correct:false},{text:"D. Duplicate",correct:false}]},
+{question:"A primary key is used to",answers:[{text:"A. Encrypt data",correct:false},{text:"B. Uniquely identify each record",correct:true},{text:"C. Sort alphabetically",correct:false},{text:"D. Link randomly",correct:false}]},
+{question:"Batch processing processes data",answers:[{text:"A. Immediately",correct:false},{text:"B. After collecting over a period",correct:true},{text:"C. One by one instantly",correct:false},{text:"D. Only online",correct:false}]},
+{question:"Which of these is an example of DBMS?",answers:[{text:"A. MS Word",correct:false},{text:"B. Oracle",correct:true},{text:"C. Windows",correct:false},{text:"D. CorelDraw",correct:false}]},
+{question:"A tuple in relational model is a",answers:[{text:"A. Column",correct:false},{text:"B. Table",correct:false},{text:"C. Row",correct:true},{text:"D. Key",correct:false}]},
+{question:"Mechanical processing uses",answers:[{text:"A. Computers",correct:false},{text:"B. Typewriter, calculator",correct:true},{text:"C. Hands only",correct:false},{text:"D. Internet only",correct:false}]},
+{question:"2NF removes",answers:[{text:"A. Transitive dependency",correct:false},{text:"B. Partial dependency",correct:true},{text:"C. Repeating groups",correct:false},{text:"D. Primary key",correct:false}]},
+{question:"Which data model uses tree-like structure?",answers:[{text:"A. Relational",correct:false},{text:"B. Hierarchical",correct:true},{text:"C. Network",correct:false},{text:"D. Flat file",correct:false}]},
+{question:"CREATE TABLE is a",answers:[{text:"A. DML command",correct:false},{text:"B. DDL command",correct:true},{text:"C. DCL command",correct:false},{text:"D. DQL command",correct:false}]},
+{question:"A field is",answers:[{text:"A. Collection of records",correct:false},{text:"B. Single item of data e.g Name",correct:true},{text:"C. Collection of tables",correct:false},{text:"D. Database",correct:false}]},
+{question:"Real-time processing is best for",answers:[{text:"A. Payroll monthly",correct:false},{text:"B. ATM / Flight booking",correct:true},{text:"C. Exam results yearly",correct:false},{text:"D. Electricity bill monthly",correct:false}]},
+{question:"In ER diagram, entities are represented by",answers:[{text:"A. Circles",correct:false},{text:"B. Diamonds",correct:false},{text:"C. Rectangles",correct:true},{text:"D. Triangles",correct:false}]},
+{question:"Which of these is NOT a DBMS?",answers:[{text:"A. MySQL",correct:false},{text:"B. MS Access",correct:false},{text:"C. Oracle",correct:false},{text:"D. MS Excel",correct:true}]},
+{question:"Time sharing allows",answers:[{text:"A. One user only",correct:false},{text:"B. Many users to share one CPU",correct:true},{text:"C. No sharing",correct:false},{text:"D. Batch only",correct:false}]},
+{question:"Normalisation aims to",answers:[{text:"A. Increase redundancy",correct:false},{text:"B. Reduce redundancy and improve integrity",correct:true},{text:"C. Make tables bigger",correct:false},{text:"D. Delete keys",correct:false}]},
+{question:"The degree of a relation is number of",answers:[{text:"A. Rows",correct:false},{text:"B. Columns / Attributes",correct:true},{text:"C. Tables",correct:false},{text:"D. Keys",correct:false}]},
+{question:"Manual method is",answers:[{text:"A. Fast and accurate",correct:false},{text:"B. Cheap but slow and prone to error",correct:true},{text:"C. Expensive",correct:false},{text:"D. Needs electricity",correct:false}]},
+{question:"In ER diagram, relationship is represented by",answers:[{text:"A. Rectangle",correct:false},{text:"B. Diamond",correct:true},{text:"C. Ellipse",correct:false},{text:"D. Circle",correct:false}]},
+{question:"Which SQL command deletes a table?",answers:[{text:"A. DELETE TABLE",correct:false},{text:"B. DROP TABLE",correct:true},{text:"C. REMOVE TABLE",correct:false},{text:"D. ERASE TABLE",correct:false}]},
+{question:"A record is",answers:[{text:"A. Single character",correct:false},{text:"B. Group of related fields",correct:true},{text:"C. Single field",correct:false},{text:"D. Single table",correct:false}]},
+{question:"Multiprocessing uses",answers:[{text:"A. One CPU",correct:false},{text:"B. More than one CPU",correct:true},{text:"C. No CPU",correct:false},{text:"D. One user",correct:false}]},
+{question:"3NF removes",answers:[{text:"A. Partial dependency",correct:false},{text:"B. Transitive dependency",correct:true},{text:"C. Repeating groups",correct:false},{text:"D. Candidate key",correct:false}]},
+{question:"Which model allows child to have many parents?",answers:[{text:"A. Hierarchical",correct:false},{text:"B. Network",correct:true},{text:"C. Relational",correct:false},{text:"D. Flat file",correct:false}]},
+{question:"UPDATE in SQL is used to",answers:[{text:"A. Create table",correct:false},{text:"B. Change data in existing rows",correct:true},{text:"C. Delete table",correct:false},{text:"D. Retrieve data",correct:false}]},
+{question:"Electronic processing is carried out using",answers:[{text:"A. Pen",correct:false},{text:"B. Typewriter",correct:false},{text:"C. Computer",correct:true},{text:"D. Abacus",correct:false}]},
+{question:"A foreign key",answers:[{text:"A. Uniquely identifies record in same table",correct:false},{text:"B. Links to primary key in another table",correct:true},{text:"C. Is always duplicate",correct:false},{text:"D. Is not needed",correct:false}]},
+{question:"Online processing is also called",answers:[{text:"A. Deferred",correct:false},{text:"B. Immediate / Direct",correct:true},{text:"C. Delayed",correct:false},{text:"D. Sequential",correct:false}]},
+{question:"Data modelling is",answers:[{text:"A. Programming",correct:false},{text:"B. Conceptual representation of data structures",correct:true},{text:"C. Encrypting data",correct:false},{text:"D. Designing interface",correct:false}]},
+{question:"Which key is a possible choice for primary key?",answers:[{text:"A. Foreign key",correct:false},{text:"B. Candidate key",correct:true},{text:"C. Super key",correct:false},{text:"D. Composite key",correct:false}]},
+{question:"A database file is",answers:[{text:"A. Single field",correct:false},{text:"B. Collection of related records",correct:true},{text:"C. Single record",correct:false},{text:"D. Single character",correct:false}]},
+{question:"Which technique processes jobs without manual intervention?",answers:[{text:"A. Online",correct:false},{text:"B. Batch",correct:true},{text:"C. Real-time",correct:false},{text:"D. Time sharing",correct:false}]},
+{question:"SQL stands for",answers:[{text:"A. Structured Question Language",correct:false},{text:"B. Structured Query Language",correct:true},{text:"C. Simple Query Language",correct:false},{text:"D. Sequential Query Language",correct:false}]},
+{question:"The first stage of data modelling is",answers:[{text:"A. Physical",correct:false},{text:"B. Logical",correct:false},{text:"C. Conceptual",correct:true},{text:"D. Relational",correct:false}]},
+{question:"Which of these is a component of database?",answers:[{text:"A. Table",correct:true},{text:"B. Keyboard",correct:false},{text:"C. Monitor",correct:false},{text:"D. Printer",correct:false}]},
+{question:"A form in database is used to",answers:[{text:"A. Display report only",correct:false},{text:"B. Add / Update / Delete record",correct:true},{text:"C. Store data only",correct:false},{text:"D. Delete database",correct:false}]},
+{question:"Partial dependency occurs when",answers:[{text:"A. Attribute depends on whole key",correct:false},{text:"B. Non-key attribute depends on part of composite key",correct:true},{text:"C. Attribute depends on another non-key",correct:false},{text:"D. No dependency",correct:false}]},
+{question:"Which processing method is most prone to human error?",answers:[{text:"A. Electronic",correct:false},{text:"B. Manual",correct:true},{text:"C. Mechanical",correct:false},{text:"D. Batch",correct:false}]},
+{question:"Cardinality means",answers:[{text:"A. Number of tables",correct:false},{text:"B. Relationship in terms of numbers e.g 1:1, 1:M, M:N",correct:true},{text:"C. Number of fields",correct:false},{text:"D. Number of rows",correct:false}]},
+{question:"INSERT in SQL is used to",answers:[{text:"A. Delete rows",correct:false},{text:"B. Add new rows",correct:true},{text:"C. Update rows",correct:false},{text:"D. Create table",correct:false}]},
+{question:"Which data type is used for money?",answers:[{text:"A. Text",correct:false},{text:"B. Currency",correct:true},{text:"C. Memo",correct:false},{text:"D. Date/Time",correct:false}]},
+{question:"Hierarchical model is efficient with",answers:[{text:"A. M:N",correct:false},{text:"B. 1:M relationship",correct:true},{text:"C. 1:1 only",correct:false},{text:"D. No relationship",correct:false}]},
+{question:"A query is used to",answers:[{text:"A. View data from tables in specified order",correct:true},{text:"B. Print only",correct:false},{text:"C. Delete database",correct:false},{text:"D. Create form",correct:false}]},
+{question:"Which of these is an advantage of electronic method?",answers:[{text:"A. Low speed",correct:false},{text:"B. High accuracy and speed",correct:true},{text:"C. High error",correct:false},{text:"D. Needs no electricity",correct:false}]},
+{question:"In relational model, attribute refers to",answers:[{text:"A. Table",correct:false},{text:"B. Row",correct:false},{text:"C. Column",correct:true},{text:"D. Constraint",correct:false}]},
+{question:"BCNF is",answers:[{text:"A. Stricter version of 3NF",correct:true},{text:"B. Same as 1NF",correct:false},{text:"C. Same as 2NF",correct:false},{text:"D. Weaker than 3NF",correct:false}]},
+{question:"A report in database is",answers:[{text:"A. Editable view",correct:false},{text:"B. Read-only view of data",correct:true},{text:"C. Form",correct:false},{text:"D. Table",correct:false}]},
+{question:"Which factor determines method of data processing?",answers:[{text:"A. Colour",correct:false},{text:"B. Size of data, cost, accuracy, time",correct:true},{text:"C. Name of school",correct:false},{text:"D. Teacher",correct:false}]},
+{question:"An entity is",answers:[{text:"A. A property",correct:false},{text:"B. A distinguishable object e.g Student, Teacher",correct:true},{text:"C. A relationship",correct:false},{text:"D. A key",correct:false}]},
+{question:"DELETE in SQL deletes",answers:[{text:"A. Table",correct:false},{text:"B. Specific rows",correct:true},{text:"C. Database",correct:false},{text:"D. Column",correct:false}]},
+{question:"Which normal form has no repeating groups?",answers:[{text:"A. 1NF",correct:true},{text:"B. 2NF",correct:false},{text:"C. 3NF",correct:false},{text:"D. BCNF",correct:false}]},
+{question:"Data processing techniques include",answers:[{text:"A. Batch, Online, Real-time, Multiprocessing, Time sharing",correct:true},{text:"B. Manual only",correct:false},{text:"C. Mechanical only",correct:false},{text:"D. Electronic only",correct:false}]},
+{question:"A super key is",answers:[{text:"A. Minimal key",correct:false},{text:"B. Any set of attributes that uniquely identifies tuples",correct:true},{text:"C. Single attribute only",correct:false},{text:"D. Foreign key",correct:false}]},
+{question:"Which of these is a datatype in Access?",answers:[{text:"A. Text, Memo, Number, Date/Time, Currency",correct:true},{text:"B. Table, Form, Query",correct:false},{text:"C. Pen, Paper",correct:false},{text:"D. CPU, Monitor",correct:false}]},
+{question:"The relational model was invented by",answers:[{text:"A. Bill Gates",correct:false},{text:"B. Edgar F. Codd",correct:true},{text:"C. Charles Babbage",correct:false},{text:"D. Herman Hollerith",correct:false}]},
+{question:"Which processing method allows immediate data entry and retrieval?",answers:[{text:"A. Batch",correct:false},{text:"B. Online",correct:true},{text:"C. Manual",correct:false},{text:"D. Mechanical",correct:false}]},
+{question:"Transitive dependency is when",answers:[{text:"A. Attribute depends on primary key",correct:false},{text:"B. Non-key attribute depends on another non-key attribute",correct:true},{text:"C. Attribute depends on part of key",correct:false},{text:"D. No dependency",correct:false}]},
+{question:"The cardinality of a relation is number of",answers:[{text:"A. Columns",correct:false},{text:"B. Rows",correct:true},{text:"C. Relations",correct:false},{text:"D. Attributes",correct:false}]},
+{question:"Which of these is NOT a type of data model?",answers:[{text:"A. Relational",correct:false},{text:"B. Hierarchical",correct:false},{text:"C. Network",correct:false},{text:"D. Sequential",correct:true}]},
+{question:"A SELECT query is used to",answers:[{text:"A. Delete data",correct:false},{text:"B. Retrieve data from table(s)",correct:true},{text:"C. Create table",correct:false},{text:"D. Update data",correct:false}]},
+{question:"Which method uses typewriter and calculator?",answers:[{text:"A. Manual",correct:false},{text:"B. Mechanical",correct:true},{text:"C. Electronic",correct:false},{text:"D. Batch",correct:false}]},
+{question:"In BCNF, every determinant must be",answers:[{text:"A. Foreign key",correct:false},{text:"B. Candidate key",correct:true},{text:"C. Duplicate",correct:false},{text:"D. Null",correct:false}]},
+{question:"A table is",answers:[{text:"A. Single field",correct:false},{text:"B. Organized collection of related records",correct:true},{text:"C. Single record",correct:false},{text:"D. Database",correct:false}]},
+{question:"Which technique is used for monitoring life-support machines?",answers:[{text:"A. Batch",correct:false},{text:"B. Real-time",correct:true},{text:"C. Time sharing",correct:false},{text:"D. Multiprocessing",correct:false}]},
+{question:"What is a view in SQL?",answers:[{text:"A. Backup",correct:false},{text:"B. Virtual table based on query",correct:true},{text:"C. Stored procedure",correct:false},{text:"D. Duplicate table",correct:false}]},
+{question:"Logical data modelling specifies",answers:[{text:"A. Primary keys, attributes, relationships",correct:true},{text:"B. No attributes",correct:false},{text:"C. Physical storage",correct:false},{text:"D. No keys",correct:false}]},
+{question:"Which of these is a disadvantage of manual method?",answers:[{text:"A. Cheap",correct:false},{text:"B. Time consuming and cumbersome",correct:true},{text:"C. Easy to get instruments",correct:false},{text:"D. No machine needed",correct:false}]},
+{question:"An attribute is",answers:[{text:"A. An entity",correct:false},{text:"B. Property / Characteristic of entity",correct:true},{text:"C. A table",correct:false},{text:"D. A relationship",correct:false}]},
+{question:"Which SQL command gives privilege to user?",answers:[{text:"A. REVOKE",correct:false},{text:"B. GRANT",correct:true},{text:"C. SELECT",correct:false},{text:"D. DELETE",correct:false}]},
+{question:"Flat file model consists of",answers:[{text:"A. Single two-dimensional array / table",correct:true},{text:"B. Tree structure",correct:false},{text:"C. Network",correct:false},{text:"D. Many tables",correct:false}]},
+{question:"Which processing is used for payroll weekly?",answers:[{text:"A. Online",correct:false},{text:"B. Batch",correct:true},{text:"C. Real-time",correct:false},{text:"D. Multiprocessing",correct:false}]},
+{question:"A candidate key that is chosen is called",answers:[{text:"A. Foreign key",correct:false},{text:"B. Primary key",correct:true},{text:"C. Alternate key",correct:false},{text:"D. Super key",correct:false}]},
+{question:"DBMS provides tools to",answers:[{text:"A. Add, delete, access, modify, analyse data",correct:true},{text:"B. Repair hardware",correct:false},{text:"C. Print only",correct:false},{text:"D. Browse internet",correct:false}]},
+{question:"Which of these is an advantage of batch processing?",answers:[{text:"A. Immediate response",correct:false},{text:"B. Repeated jobs done fast without user interaction",correct:true},{text:"C. Easy debugging",correct:false},{text:"D. Cheap always",correct:false}]},
+{question:"Physical data model shows",answers:[{text:"A. Entities only",correct:false},{text:"B. Table structures, column names, data types, keys",correct:true},{text:"C. No attributes",correct:false},{text:"D. Conceptual view",correct:false}]},
+{question:"Which key prevents duplicate data?",answers:[{text:"A. Foreign key",correct:false},{text:"B. Unique key",correct:true},{text:"C. Composite key",correct:false},{text:"D. Alternate key",correct:false}]},
+{question:"Online processing features",answers:[{text:"A. Random and rapid input, direct access",correct:true},{text:"B. Delayed processing",correct:false},{text:"C. Batch only",correct:false},{text:"D. No interaction",correct:false}]},
+{question:"Which normal form ensures each attribute depends only on primary key?",answers:[{text:"A. 1NF",correct:false},{text:"B. 2NF",correct:false},{text:"C. 3NF",correct:true},{text:"D. 4NF",correct:false}]},
+{question:"MS Access can be used to",answers:[{text:"A. Organize student / staff records",correct:true},{text:"B. Play music only",correct:false},{text:"C. Browse only",correct:false},{text:"D. Type letter only",correct:false}]},
+{question:"Which of these is a disadvantage of multiprocessing?",answers:[{text:"A. Increased throughput",correct:false},{text:"B. Expensive, complex OS",correct:true},{text:"C. Economy of scale",correct:false},{text:"D. Increased reliability",correct:false}]},
+{question:"A relationship is",answers:[{text:"A. Association between entity types",correct:true},{text:"B. Single entity",correct:false},{text:"C. Single attribute",correct:false},{text:"D. Single table",correct:false}]},
+{question:"CREATE DATABASE School; is used to",answers:[{text:"A. Delete database",correct:false},{text:"B. Create new database named School",correct:true},{text:"C. Select database",correct:false},{text:"D. Update database",correct:false}]},
+{question:"Which datatype is used for long text?",answers:[{text:"A. Text",correct:false},{text:"B. Memo",correct:true},{text:"C. Number",correct:false},{text:"D. Currency",correct:false}]},
+{question:"Which model uses records and sets?",answers:[{text:"A. Hierarchical",correct:false},{text:"B. Network",correct:true},{text:"C. Relational",correct:false},{text:"D. Flat file",correct:false}]},
+{question:"Which processing method is least suitable for instant transactions?",answers:[{text:"A. Real-time",correct:false},{text:"B. Batch",correct:true},{text:"C. Online",correct:false},{text:"D. Multiprocessing",correct:false}]},
+{question:"A null value means",answers:[{text:"A. Zero",correct:false},{text:"B. Field left blank / No value",correct:true},{text:"C. Space",correct:false},{text:"D. Duplicate",correct:false}]},
+{question:"Which of these is an advantage of normalisation?",answers:[{text:"A. Increases redundancy",correct:false},{text:"B. Reduces redundancy, maintains integrity",correct:true},{text:"C. Increases anomalies",correct:false},{text:"D. Removes keys",correct:false}]},
+{question:"Which SQL type is DDL?",answers:[{text:"A. SELECT, INSERT",correct:false},{text:"B. CREATE, ALTER, DROP",correct:true},{text:"C. GRANT, REVOKE",correct:false},{text:"D. SELECT only",correct:false}]},
+{question:"Which of these is a type of query?",answers:[{text:"A. Select, Action, Cross-tab",correct:true},{text:"B. Form, Report",correct:false},{text:"C. Table, Macro",correct:false},{text:"D. Module, Field",correct:false}]},
+{question:"A many-to-many relationship is written as",answers:[{text:"A. 1:1",correct:false},{text:"B. 1:M",correct:false},{text:"C. M:N",correct:true},{text:"D. 1:N",correct:false}]},
+{question:"Which method is used when data cannot be processed without human assistance?",answers:[{text:"A. Electronic",correct:false},{text:"B. Mechanical",correct:true},{text:"C. Manual",correct:false},{text:"D. Real-time",correct:false}]},
+{question:"In relational model, rows are called",answers:[{text:"A. Attributes",correct:false},{text:"B. Tuples",correct:true},{text:"C. Domains",correct:false},{text:"D. Schema",correct:false}]},
+{question:"Which of these is a disadvantage of normalisation?",answers:[{text:"A. Reduces redundancy",correct:false},{text:"B. Complicated joining of many tables",correct:true},{text:"C. Improves integrity",correct:false},{text:"D. Flexible design",correct:false}]},
+{question:"Which command is used to change structure of table?",answers:[{text:"A. CREATE",correct:false},{text:"B. ALTER TABLE",correct:true},{text:"C. DROP",correct:false},{text:"D. SELECT",correct:false}]},
+{question:"Star schema consists of",answers:[{text:"A. Fact tables and dimension tables",correct:true},{text:"B. Only one table",correct:false},{text:"C. Tree structure",correct:false},{text:"D. Network only",correct:false}]},
+{question:"Which processing method uses time slices?",answers:[{text:"A. Batch",correct:false},{text:"B. Time sharing",correct:true},{text:"C. Online",correct:false},{text:"D. Multiprocessing",correct:false}]},
+{question:"Which of these is a component of data model?",answers:[{text:"A. Data sources, Data types, Data items, Links",correct:true},{text:"B. Keyboard, Mouse",correct:false},{text:"C. CPU, Monitor",correct:false},{text:"D. Pen, Paper",correct:false}]},
+{question:"The main purpose of DBMS is to",answers:[{text:"A. Store, modify and extract information from database",correct:true},{text:"B. Repair computer",correct:false},{text:"C. Create virus",correct:false},{text:"D. Play games",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_DP_SS2',st.value);localStorage.setItem('Class_DP_SS2',cl.value);localStorage.setItem('Score_DP_SS2',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

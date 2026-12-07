@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS3 CCA CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.jpg" width="60" height="60">Treasure Corner College<br>JSS 3 CCA - First Term CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS 3A" value="JSS 3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">20:00</span></span><span>(<span id="number">0</span> of 30)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"What is Art History?",answers:[{text:"A. The study of music only",correct:false},{text:"B. The study of drama only",correct:false},{text:"C. The study of the history, development and meaning of art through time",correct:true},{text:"D. The study of science",correct:false}]},
+{question:"Which of these is a branch of Art History?",answers:[{text:"A. Mathematics History",correct:false},{text:"B. Nigerian Art History",correct:true},{text:"C. Biology History",correct:false},{text:"D. Chemistry History",correct:false}]},
+{question:"Which of these is also a branch of Art History?",answers:[{text:"A. Physics History",correct:false},{text:"B. English History",correct:false},{text:"C. African Art History",correct:true},{text:"D. Geography History",correct:false}]},
+{question:"Which of these is also a branch of Art History?",answers:[{text:"A. Computer History",correct:false},{text:"B. Sports History",correct:false},{text:"C. Cooking History",correct:false},{text:"D. European / Western Art History",correct:true}]},
+{question:"One importance of studying Art History is?",answers:[{text:"A. It helps us to forget art",correct:false},{text:"B. It helps us to know the origin and development of art",correct:true},{text:"C. It helps us to destroy art",correct:false},{text:"D. It helps us to hate artists",correct:false}]},
+{question:"Another importance of studying Art History is?",answers:[{text:"A. It helps us to waste time",correct:false},{text:"B. It helps us to ignore artists",correct:false},{text:"C. It helps us to appreciate and preserve our culture",correct:true},{text:"D. It helps us to copy without understanding",correct:false}]},
+{question:"Studying Art History also helps to?",answers:[{text:"A. Discourage artists",correct:false},{text:"B. Stop creativity",correct:false},{text:"C. Remove art from schools",correct:false},{text:"D. Inspire new artists",correct:true}]},
+{question:"Who is a contemporary artist?",answers:[{text:"A. An artist who is living and working in the present time",correct:true},{text:"B. An artist who lived in ancient time only",correct:false},{text:"C. An artist who does not make art",correct:false},{text:"D. An artist who only copies old art",correct:false}]},
+{question:"Who is Aina Onabolu?",answers:[{text:"A. A Nigerian musician",correct:false},{text:"B. A Nigerian footballer",correct:false},{text:"C. A Nigerian painter regarded as the father of modern Nigerian art",correct:true},{text:"D. A Nigerian writer",correct:false}]},
+{question:"What is Aina Onabolu's contribution?",answers:[{text:"A. He introduced football to Nigeria",correct:false},{text:"B. He introduced Western art education and realistic painting to Nigeria",correct:true},{text:"C. He introduced drama to Nigeria",correct:false},{text:"D. He introduced farming to Nigeria",correct:false}]},
+{question:"Aina Onabolu is known for?",answers:[{text:"A. Sculpture only",correct:false},{text:"B. Textile design only",correct:false},{text:"C. Music",correct:false},{text:"D. Portrait painting",correct:true}]},
+{question:"Who is Ben Enwonwu?",answers:[{text:"A. A Nigerian musician",correct:false},{text:"B. A famous Nigerian painter and sculptor",correct:true},{text:"C. A Nigerian dancer",correct:false},{text:"D. A Nigerian footballer",correct:false}]},
+{question:"Ben Enwonwu is famous for which work?",answers:[{text:"A. Mona Lisa",correct:false},{text:"B. Last Supper",correct:false},{text:"C. The sculpture of Queen Idia / Anyanwu",correct:true},{text:"D. Starry Night",correct:false}]},
+{question:"Ben Enwonwu's contribution is?",answers:[{text:"A. He stopped art in Nigeria",correct:false},{text:"B. He banned painting",correct:false},{text:"C. He destroyed sculpture",correct:false},{text:"D. He promoted Nigerian art internationally and combined African and Western styles",correct:true}]},
+{question:"Who is Bruce Onobrakpeya?",answers:[{text:"A. A Nigerian printmaker, painter and sculptor",correct:true},{text:"B. A Nigerian singer",correct:false},{text:"C. A Nigerian actor",correct:false},{text:"D. A Nigerian writer",correct:false}]},
+{question:"Bruce Onobrakpeya is known for which technique?",answers:[{text:"A. Tie and Dye only",correct:false},{text:"B. Batik only",correct:false},{text:"C. Deep etching / Printmaking",correct:true},{text:"D. Carving only",correct:false}]},
+{question:"Who is Nike Davies-Okundaye?",answers:[{text:"A. A Nigerian musician",correct:false},{text:"B. A Nigerian textile artist famous for Adire and Batik",correct:true},{text:"C. A Nigerian footballer",correct:false},{text:"D. A Nigerian dancer",correct:false}]},
+{question:"Nike Davies-Okundaye's contribution is?",answers:[{text:"A. She stopped textile art",correct:false},{text:"B. She banned Adire",correct:false},{text:"C. She introduced oil painting only",correct:false},{text:"D. She revived and promoted Adire textile art and trained many women",correct:true}]},
+{question:"What is Display and Exhibition?",answers:[{text:"A. The act of hiding art works",correct:false},{text:"B. The act of selling food",correct:false},{text:"C. The act of showing art works to the public for viewing and appreciation",correct:true},{text:"D. The act of destroying art works",correct:false}]},
+{question:"One importance of Display and Exhibition is?",answers:[{text:"A. It hides art works",correct:false},{text:"B. It allows people to see and appreciate art works",correct:true},{text:"C. It destroys art works",correct:false},{text:"D. It discourages artists",correct:false}]},
+{question:"Another importance of Display and Exhibition is?",answers:[{text:"A. It makes artists poor",correct:false},{text:"B. It stops creativity",correct:false},{text:"C. It wastes art works",correct:false},{text:"D. It helps artists to sell their works and become known",correct:true}]},
+{question:"Exhibition can be held in which place?",answers:[{text:"A. Kitchen",correct:false},{text:"B. Art gallery",correct:true},{text:"C. Toilet",correct:false},{text:"D. Farm",correct:false}]},
+{question:"Exhibition can also be held in?",answers:[{text:"A. Bathroom",correct:false},{text:"B. Bedroom",correct:false},{text:"C. Museum",correct:true},{text:"D. Market stall only",correct:false}]},
+{question:"Exhibition can also be held in?",answers:[{text:"A. School hall",correct:true},{text:"B. Forest",correct:false},{text:"C. River",correct:false},{text:"D. Roadside gutter",correct:false}]},
+{question:"What is a Musical Instrument?",answers:[{text:"A. An object used to cook food",correct:false},{text:"B. An object used to farm",correct:false},{text:"C. An object used to build house",correct:false},{text:"D. An object used to produce musical sound",correct:true}]},
+{question:"Which of these is a family of musical instruments?",answers:[{text:"A. Wood family",correct:false},{text:"B. Iron family",correct:false},{text:"C. String family",correct:true},{text:"D. Plastic family",correct:false}]},
+{question:"Which instrument belongs to String family?",answers:[{text:"A. Drum",correct:false},{text:"B. Guitar",correct:true},{text:"C. Flute",correct:false},{text:"D. Trumpet",correct:false}]},
+{question:"Which instrument belongs to Wind family?",answers:[{text:"A. Drum",correct:false},{text:"B. Guitar",correct:false},{text:"C. Piano",correct:false},{text:"D. Flute",correct:true}]},
+{question:"What is Drama?",answers:[{text:"A. A story written but never acted",correct:false},{text:"B. A song only",correct:false},{text:"C. A story acted out on stage by actors for an audience",correct:true},{text:"D. A dance only",correct:false}]},
+{question:"Which of these is a form of Drama?",answers:[{text:"A. Painting",correct:false},{text:"B. Tragedy",correct:true},{text:"C. Sculpture",correct:false},{text:"D. Drawing",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(30*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_CCA_JSS3',st.value);localStorage.setItem('Class_CCA_JSS3',cl.value);localStorage.setItem('Score_CCA_JSS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

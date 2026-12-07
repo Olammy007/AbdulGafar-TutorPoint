@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS1 Digital Technology CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS1 Digital Technology CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS1A" value="SS1"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"What is Digital Technology?",answers:[{text:"A. Use of digital tools, systems and devices to create, process, store and share information",correct:true},{text:"B. Use of analogue radio only",correct:false},{text:"C. Use of paper only",correct:false},{text:"D. Use of typewriter only",correct:false}]},
+{question:"A computer is?",answers:[{text:"A. A typewriter",correct:false},{text:"B. An electronic device that accepts data, processes it and gives out information",correct:true},{text:"C. A television",correct:false},{text:"D. A radio",correct:false}]},
+{question:"Data is?",answers:[{text:"A. Processed facts",correct:false},{text:"B. Raw facts and figures not yet processed",correct:true},{text:"C. Information",correct:false},{text:"D. Program",correct:false}]},
+{question:"Information is?",answers:[{text:"A. Raw facts",correct:false},{text:"B. Data that has been processed to be meaningful and useful",correct:true},{text:"C. Hardware",correct:false},{text:"D. Software",correct:false}]},
+{question:"Which is an example of data?",answers:[{text:"A. Report card",correct:false},{text:"B. 72, 85, Ade, Lagos - unprocessed",correct:true},{text:"C. Result sheet",correct:false},{text:"D. Graph",correct:false}]},
+{question:"ICT stands for?",answers:[{text:"A. International Computer Technology",correct:false},{text:"B. Information and Communication Technology",correct:true},{text:"C. Internet Communication Tool",correct:false},{text:"D. Information Computer Training",correct:false}]},
+{question:"Which is NOT a characteristic of a computer?",answers:[{text:"A. Speed",correct:false},{text:"B. Accuracy",correct:false},{text:"C. Tiredness",correct:true},{text:"D. Storage",correct:false}]},
+{question:"Computer speed is measured in?",answers:[{text:"A. Metres",correct:false},{text:"B. Hertz / GHz - millions of operations per second",correct:true},{text:"C. Litres",correct:false},{text:"D. Kilos",correct:false}]},
+{question:"A computer does NOT?",answers:[{text:"A. Process data",correct:false},{text:"B. Store data",correct:false},{text:"C. Think on its own like human",correct:true},{text:"D. Give output",correct:false}]},
+{question:"Which is the brain of computer?",answers:[{text:"A. Monitor",correct:false},{text:"B. CPU - Central Processing Unit",correct:true},{text:"C. Keyboard",correct:false},{text:"D. Printer",correct:false}]},
+{question:"CPU stands for?",answers:[{text:"A. Central Program Unit",correct:false},{text:"B. Central Processing Unit",correct:true},{text:"C. Computer Processing Unit",correct:false},{text:"D. Central Power Unit",correct:false}]},
+{question:"CPU has two main parts:",answers:[{text:"A. Monitor and Keyboard",correct:false},{text:"B. ALU and Control Unit",correct:true},{text:"C. RAM and ROM",correct:false},{text:"D. Printer and Speaker",correct:false}]},
+{question:"ALU stands for?",answers:[{text:"A. Arithmetic and Logic Unit - does calculations and comparisons",correct:true},{text:"B. Arithmetic and Language Unit",correct:false},{text:"C. Automatic Logic Unit",correct:false},{text:"D. Advanced Learning Unit",correct:false}]},
+{question:"Control Unit does?",answers:[{text:"A. Calculates",correct:false},{text:"B. Controls and coordinates all activities of computer",correct:true},{text:"C. Stores permanently",correct:false},{text:"D. Displays",correct:false}]},
+{question:"Hardware is?",answers:[{text:"A. Programs",correct:false},{text:"B. Physical parts of computer you can touch - keyboard, monitor, mouse",correct:true},{text:"C. Data",correct:false},{text:"D. Virus",correct:false}]},
+{question:"Software is?",answers:[{text:"A. Physical parts",correct:false},{text:"B. Programs / instructions that tell hardware what to do",correct:true},{text:"C. Keyboard",correct:false},{text:"D. Monitor",correct:false}]},
+{question:"Which is hardware?",answers:[{text:"A. Microsoft Word",correct:false},{text:"B. Mouse",correct:true},{text:"C. Windows 11",correct:false},{text:"D. Antivirus",correct:false}]},
+{question:"Which is software?",answers:[{text:"A. Printer",correct:false},{text:"B. Microsoft Word / Windows",correct:true},{text:"C. Keyboard",correct:false},{text:"D. Speaker",correct:false}]},
+{question:"Input device is used to?",answers:[{text:"A. Display result",correct:false},{text:"B. Send data into computer",correct:true},{text:"C. Print result",correct:false},{text:"D. Store data",correct:false}]},
+{question:"Which is input device?",answers:[{text:"A. Monitor",correct:false},{text:"B. Keyboard",correct:true},{text:"C. Printer",correct:false},{text:"D. Speaker",correct:false}]},
+{question:"Which is output device?",answers:[{text:"A. Mouse",correct:false},{text:"B. Monitor / Printer - gives out result",correct:true},{text:"C. Scanner",correct:false},{text:"D. Keyboard",correct:false}]},
+{question:"Scanner is?",answers:[{text:"A. Output device",correct:false},{text:"B. Input device - converts paper document to digital",correct:true},{text:"C. Storage device",correct:false},{text:"D. Processing device",correct:false}]},
+{question:"Storage device is used to?",answers:[{text:"A. Display",correct:false},{text:"B. Keep data permanently or temporarily",correct:true},{text:"C. Print",correct:false},{text:"D. Input",correct:false}]},
+{question:"Which is storage device?",answers:[{text:"A. Monitor",correct:false},{text:"B. Flash drive / Hard disk",correct:true},{text:"C. Keyboard",correct:false},{text:"D. Speaker",correct:false}]},
+{question:"RAM stands for?",answers:[{text:"A. Read And Memory",correct:false},{text:"B. Random Access Memory - temporary memory, lost when power off",correct:true},{text:"C. Real Access Memory",correct:false},{text:"D. Rapid Access Memory",correct:false}]},
+{question:"ROM stands for?",answers:[{text:"A. Read Only Memory - permanent, not lost when power off, holds boot instructions",correct:true},{text:"B. Random Only Memory",correct:false},{text:"C. Read Open Memory",correct:false},{text:"D. Real Only Memory",correct:false}]},
+{question:"Which memory is volatile?",answers:[{text:"A. ROM",correct:false},{text:"B. RAM - loses content when power off",correct:true},{text:"C. Hard disk",correct:false},{text:"D. Flash drive",correct:false}]},
+{question:"Which memory is non-volatile?",answers:[{text:"A. RAM",correct:false},{text:"B. ROM / Hard disk - keeps content without power",correct:true},{text:"C. Cache only",correct:false},{text:"D. Register",correct:false}]},
+{question:"System software is?",answers:[{text:"A. MS Word",correct:false},{text:"B. Software that manages hardware - e.g. Operating System",correct:true},{text:"C. Game",correct:false},{text:"D. Browser",correct:false}]},
+{question:"Application software is?",answers:[{text:"A. Windows",correct:false},{text:"B. Software for specific task - e.g. MS Word, Excel, WhatsApp",correct:true},{text:"C. BIOS",correct:false},{text:"D. Driver",correct:false}]},
+{question:"Operating System is?",answers:[{text:"A. Application software",correct:false},{text:"B. System software that manages computer resources and allows user to interact",correct:true},{text:"C. Hardware",correct:false},{text:"D. Virus",correct:false}]},
+{question:"Examples of Operating System are?",answers:[{text:"A. MS Word, Excel",correct:false},{text:"B. Windows, macOS, Linux, Android",correct:true},{text:"C. Chrome, Firefox",correct:false},{text:"D. Photoshop, Canva",correct:false}]},
+{question:"Utility software is used to?",answers:[{text:"A. Play games",correct:false},{text:"B. Maintain computer - antivirus, disk cleanup, backup",correct:true},{text:"C. Type documents",correct:false},{text:"D. Browse",correct:false}]},
+{question:"Which is utility software?",answers:[{text:"A. MS Word",correct:false},{text:"B. Antivirus",correct:true},{text:"C. Excel",correct:false},{text:"D. PowerPoint",correct:false}]},
+{question:"Word processing software is used to?",answers:[{text:"A. Calculate",correct:false},{text:"B. Create, edit and format documents - letters, notes",correct:true},{text:"C. Present slides",correct:false},{text:"D. Browse internet",correct:false}]},
+{question:"Example of word processor is?",answers:[{text:"A. Excel",correct:false},{text:"B. Microsoft Word / Google Docs",correct:true},{text:"C. PowerPoint",correct:false},{text:"D. Paint",correct:false}]},
+{question:"Spreadsheet software is used to?",answers:[{text:"A. Type letters",correct:false},{text:"B. Do calculations in rows and columns - budgets, results",correct:true},{text:"C. Present slides",correct:false},{text:"D. Play music",correct:false}]},
+{question:"Example of spreadsheet is?",answers:[{text:"A. Word",correct:false},{text:"B. Microsoft Excel / Google Sheets",correct:true},{text:"C. PowerPoint",correct:false},{text:"D. Photoshop",correct:false}]},
+{question:"Presentation software is used to?",answers:[{text:"A. Calculate",correct:false},{text:"B. Create slides for presentation",correct:true},{text:"C. Type letters",correct:false},{text:"D. Browse",correct:false}]},
+{question:"Example of presentation software is?",answers:[{text:"A. Excel",correct:false},{text:"B. Microsoft PowerPoint / Google Slides",correct:true},{text:"C. Word",correct:false},{text:"D. Paint",correct:false}]},
+{question:"A computer network is?",answers:[{text:"A. One computer alone",correct:false},{text:"B. Two or more computers connected to share resources",correct:true},{text:"C. A printer",correct:false},{text:"D. A website",correct:false}]},
+{question:"LAN stands for?",answers:[{text:"A. Large Area Network",correct:false},{text:"B. Local Area Network - small area like school, home",correct:true},{text:"C. Long Area Network",correct:false},{text:"D. Local Access Network",correct:false}]},
+{question:"WAN stands for?",answers:[{text:"A. Wide Area Network - large area, Internet is largest WAN",correct:true},{text:"B. Wide Access Network",correct:false},{text:"C. Wireless Area Network",correct:false},{text:"D. World Access Network",correct:false}]},
+{question:"MAN stands for?",answers:[{text:"A. Metropolitan Area Network - city-sized",correct:true},{text:"B. Many Area Network",correct:false},{text:"C. Main Area Network",correct:false},{text:"D. Mobile Area Network",correct:false}]},
+{question:"Internet is?",answers:[{text:"A. LAN",correct:false},{text:"B. Global network of networks - largest WAN",correct:true},{text:"C. MAN only",correct:false},{text:"D. Intranet",correct:false}]},
+{question:"WWW stands for?",answers:[{text:"A. World Wide Web - system of web pages linked by internet",correct:true},{text:"B. World Wide Window",correct:false},{text:"C. Web World Wide",correct:false},{text:"D. World Web Work",correct:false}]},
+{question:"A web browser is?",answers:[{text:"A. Website",correct:false},{text:"B. Software to access internet - Chrome, Firefox, Edge",correct:true},{text:"C. Search engine",correct:false},{text:"D. Email",correct:false}]},
+{question:"A search engine is?",answers:[{text:"A. Browser",correct:false},{text:"B. Tool to search internet - Google, Bing",correct:true},{text:"C. Website",correct:false},{text:"D. Email",correct:false}]},
+{question:"Email stands for?",answers:[{text:"A. Electronic Mail - sending messages over internet",correct:true},{text:"B. Electric Mail",correct:false},{text:"C. Easy Mail",correct:false},{text:"D. Express Mail",correct:false}]},
+{question:"IP address is?",answers:[{text:"A. Website name",correct:false},{text:"B. Unique numerical label for device on network e.g. 192.168.1.1",correct:true},{text:"C. Password",correct:false},{text:"D. Email address",correct:false}]},
+{question:"HTML stands for?",answers:[{text:"A. HyperText Markup Language - structure of webpage",correct:true},{text:"B. HighText Machine Language",correct:false},{text:"C. HyperText Machine Language",correct:false},{text:"D. Home Text Markup Language",correct:false}]},
+{question:"CSS stands for?",answers:[{text:"A. Computer Style Sheets",correct:false},{text:"B. Cascading Style Sheets - style of webpage",correct:true},{text:"C. Creative Style System",correct:false},{text:"D. Computer System Software",correct:false}]},
+{question:"JavaScript is used to?",answers:[{text:"A. Structure webpage",correct:false},{text:"B. Make webpage interactive / behaviour",correct:true},{text:"C. Style webpage",correct:false},{text:"D. Store data",correct:false}]},
+{question:"A database is?",answers:[{text:"A. A computer",correct:false},{text:"B. Organized collection of data",correct:true},{text:"C. A website",correct:false},{text:"D. A printer",correct:false}]},
+{question:"DBMS stands for?",answers:[{text:"A. Data Base Management System - software to manage database e.g. MySQL",correct:true},{text:"B. Data Business Management System",correct:false},{text:"C. Digital Base Management Software",correct:false},{text:"D. Data Base Machine System",correct:false}]},
+{question:"In database, Table is?",answers:[{text:"A. Single entry",correct:false},{text:"B. Collection of related data e.g. Students table",correct:true},{text:"C. Single piece of data",correct:false},{text:"D. Query",correct:false}]},
+{question:"Record / Row is?",answers:[{text:"A. Column",correct:false},{text:"B. Single entry e.g. info for one student",correct:true},{text:"C. Table",correct:false},{text:"D. Database",correct:false}]},
+{question:"Field / Column is?",answers:[{text:"A. Row",correct:false},{text:"B. Single piece of data e.g. FirstName",correct:true},{text:"C. Table",correct:false},{text:"D. Query",correct:false}]},
+{question:"SQL stands for?",answers:[{text:"A. Structured Query Language - language to talk to database",correct:true},{text:"B. Simple Query Language",correct:false},{text:"C. System Query Language",correct:false},{text:"D. Structured Question Language",correct:false}]},
+{question:"Binary number system uses?",answers:[{text:"A. 0-9",correct:false},{text:"B. Only 0 and 1",correct:true},{text:"C. 0-7",correct:false},{text:"D. 0-15",correct:false}]},
+{question:"Decimal system uses?",answers:[{text:"A. 0 and 1",correct:false},{text:"B. 0-9 (10 digits)",correct:true},{text:"C. 0-7",correct:false},{text:"D. 0-15",correct:false}]},
+{question:"1 byte = ?",answers:[{text:"A. 4 bits",correct:false},{text:"B. 8 bits",correct:true},{text:"C. 16 bits",correct:false},{text:"D. 2 bits",correct:false}]},
+{question:"1 Kilobyte = ?",answers:[{text:"A. 1000 bytes approx / 1024 bytes",correct:true},{text:"B. 100 bytes",correct:false},{text:"C. 8 bytes",correct:false},{text:"D. 1 byte",correct:false}]},
+{question:"1 Megabyte = ?",answers:[{text:"A. 1024 bytes",correct:false},{text:"B. 1024 Kilobytes",correct:true},{text:"C. 8 bytes",correct:false},{text:"D. 1024 Gigabytes",correct:false}]},
+{question:"Which is largest storage unit?",answers:[{text:"A. Kilobyte",correct:false},{text:"B. Megabyte",correct:false},{text:"C. Gigabyte",correct:false},{text:"D. Terabyte",correct:true}]},
+{question:"Computer virus is?",answers:[{text:"A. Useful program",correct:false},{text:"B. Hardware fault",correct:false},{text:"C. Malicious program that harms computer / spreads",correct:true},{text:"D. Antivirus",correct:false}]},
+{question:"Antivirus software is used to?",answers:[{text:"A. Create virus",correct:false},{text:"B. Detect and remove virus",correct:true},{text:"C. Spread virus",correct:false},{text:"D. Type documents",correct:false}]},
+{question:"Password is used to?",answers:[{text:"A. Share account",correct:false},{text:"B. Protect account / data from unauthorized access",correct:true},{text:"C. Display data",correct:false},{text:"D. Print",correct:false}]},
+{question:"Good password should be?",answers:[{text:"A. Your name only",correct:false},{text:"B. Strong - mix of letters, numbers, symbols, not easily guessed",correct:true},{text:"C. 12345",correct:false},{text:"D. Date of birth",correct:false}]},
+{question:"Phishing is?",answers:[{text:"A. Fishing in river",correct:false},{text:"B. Fake email/website tricking you to give password",correct:true},{text:"C. Antivirus",correct:false},{text:"D. Browsing",correct:false}]},
+{question:"Cyberbullying is?",answers:[{text:"A. Helping online",correct:false},{text:"B. Using internet to bully / harass someone",correct:true},{text:"C. Learning online",correct:false},{text:"D. Shopping online",correct:false}]},
+{question:"E-learning means?",answers:[{text:"A. Learning with computer / internet",correct:true},{text:"B. Learning in farm",correct:false},{text:"C. Learning by paper only",correct:false},{text:"D. Learning by radio only",correct:false}]},
+{question:"E-commerce means?",answers:[{text:"A. Learning online",correct:false},{text:"B. Buying and selling online - e.g. Jumia, Konga",correct:true},{text:"C. Playing games",correct:false},{text:"D. Watching films",correct:false}]},
+{question:"Social media example is?",answers:[{text:"A. MS Word",correct:false},{text:"B. WhatsApp, Facebook, Instagram, TikTok",correct:true},{text:"C. Excel",correct:false},{text:"D. PowerPoint",correct:false}]},
+{question:"Cloud storage means?",answers:[{text:"A. Storing in sky",correct:false},{text:"B. Storing data on internet servers - Google Drive, iCloud",correct:true},{text:"C. Storing on flash only",correct:false},{text:"D. Storing on paper",correct:false}]},
+{question:"Which is cloud storage?",answers:[{text:"A. Hard disk",correct:false},{text:"B. Google Drive",correct:true},{text:"C. Flash drive",correct:false},{text:"D. CD",correct:false}]},
+{question:"Keyboard shortcut Ctrl + C is?",answers:[{text:"A. Paste",correct:false},{text:"B. Copy",correct:true},{text:"C. Cut",correct:false},{text:"D. Undo",correct:false}]},
+{question:"Ctrl + V is?",answers:[{text:"A. Copy",correct:false},{text:"B. Paste",correct:true},{text:"C. Cut",correct:false},{text:"D. Save",correct:false}]},
+{question:"Ctrl + X is?",answers:[{text:"A. Copy",correct:false},{text:"B. Cut",correct:true},{text:"C. Paste",correct:false},{text:"D. Undo",correct:false}]},
+{question:"Ctrl + S is?",answers:[{text:"A. Copy",correct:false},{text:"B. Save",correct:true},{text:"C. Print",correct:false},{text:"D. Undo",correct:false}]},
+{question:"Ctrl + P is?",answers:[{text:"A. Save",correct:false},{text:"B. Print",correct:true},{text:"C. Copy",correct:false},{text:"D. Paste",correct:false}]},
+{question:"Ctrl + Z is?",answers:[{text:"A. Redo",correct:false},{text:"B. Undo",correct:true},{text:"C. Save",correct:false},{text:"D. Print",correct:false}]},
+{question:"The first computer generation used?",answers:[{text:"A. Transistors",correct:false},{text:"B. Vacuum tubes",correct:true},{text:"C. Integrated circuits",correct:false},{text:"D. Microprocessors",correct:false}]},
+{question:"Second generation used?",answers:[{text:"A. Vacuum tubes",correct:false},{text:"B. Transistors",correct:true},{text:"C. Microprocessors",correct:false},{text:"D. AI",correct:false}]},
+{question:"Third generation used?",answers:[{text:"A. Vacuum tubes",correct:false},{text:"B. Integrated Circuits (IC)",correct:true},{text:"C. Transistors",correct:false},{text:"D. Vacuum",correct:false}]},
+{question:"Fourth generation used?",answers:[{text:"A. Vacuum tubes",correct:false},{text:"B. Microprocessors / VLSI",correct:true},{text:"C. Transistors",correct:false},{text:"D. IC only",correct:false}]},
+{question:"Fifth generation focuses on?",answers:[{text:"A. Vacuum tubes",correct:false},{text:"B. Artificial Intelligence (AI), robotics",correct:true},{text:"C. Transistors",correct:false},{text:"D. IC",correct:false}]},
+{question:"Charles Babbage is known as?",answers:[{text:"A. Father of Internet",correct:false},{text:"B. Father of Computer - designed Analytical Engine",correct:true},{text:"C. Father of Microsoft",correct:false},{text:"D. Father of Apple",correct:false}]},
+{question:"Ada Lovelace is known as?",answers:[{text:"A. First programmer",correct:true},{text:"B. First computer builder",correct:false},{text:"C. Inventor of mouse",correct:false},{text:"D. Inventor of internet",correct:false}]},
+{question:"Bill Gates founded?",answers:[{text:"A. Apple",correct:false},{text:"B. Microsoft",correct:true},{text:"C. Google",correct:false},{text:"D. Facebook",correct:false}]},
+{question:"Steve Jobs founded?",answers:[{text:"A. Microsoft",correct:false},{text:"B. Apple",correct:true},{text:"C. Google",correct:false},{text:"D. Amazon",correct:false}]},
+{question:"Which device is both input and output?",answers:[{text:"A. Keyboard",correct:false},{text:"B. Touchscreen - input and output",correct:true},{text:"C. Printer",correct:false},{text:"D. Speaker",correct:false}]},
+{question:"Joystick is mainly used for?",answers:[{text:"A. Typing",correct:false},{text:"B. Playing games / controlling",correct:true},{text:"C. Printing",correct:false},{text:"D. Scanning",correct:false}]},
+{question:"Light pen is?",answers:[{text:"A. Output",correct:false},{text:"B. Input device to draw directly on screen",correct:true},{text:"C. Storage",correct:false},{text:"D. Processing",correct:false}]},
+{question:"Projector is?",answers:[{text:"A. Input",correct:false},{text:"B. Output - displays on wall/screen",correct:true},{text:"C. Storage",correct:false},{text:"D. Processing",correct:false}]},
+{question:"Speaker is?",answers:[{text:"A. Input",correct:false},{text:"B. Output - produces sound",correct:true},{text:"C. Storage",correct:false},{text:"D. Processing",correct:false}]},
+{question:"Microphone is?",answers:[{text:"A. Output",correct:false},{text:"B. Input - captures sound",correct:true},{text:"C. Storage",correct:false},{text:"D. Processing",correct:false}]},
+{question:"Webcam is?",answers:[{text:"A. Output",correct:false},{text:"B. Input - captures video / images",correct:true},{text:"C. Storage",correct:false},{text:"D. Processing",correct:false}]},
+{question:"Which is NOT an input device?",answers:[{text:"A. Keyboard",correct:false},{text:"B. Mouse",correct:false},{text:"C. Printer",correct:true},{text:"D. Scanner",correct:false}]},
+{question:"Which is NOT output device?",answers:[{text:"A. Monitor",correct:false},{text:"B. Printer",correct:false},{text:"C. Keyboard",correct:true},{text:"D. Speaker",correct:false}]},
+{question:"Booting means?",answers:[{text:"A. Shutting down",correct:false},{text:"B. Starting / loading Operating System when computer is switched on",correct:true},{text:"C. Printing",correct:false},{text:"D. Saving",correct:false}]},
+{question:"Desktop is?",answers:[{text:"A. First screen after booting - shows icons, taskbar",correct:true},{text:"B. A computer type",correct:false},{text:"C. A folder",correct:false},{text:"D. A file",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_DigitalTech_SS1',st.value);localStorage.setItem('Class_DigitalTech_SS1',cl.value);localStorage.setItem('Score_DigitalTech_SS1',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

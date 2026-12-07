@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SS3 Digital Technologies CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS3 Digital Technologies CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SS3A" value="SS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"A variable is?",answers:[{text:"A. A named container in memory used to store data",correct:true},{text:"B. A type of computer",correct:false},{text:"C. A network cable",correct:false},{text:"D. A printer",correct:false}]},
+{question:"Which is a String data type?",answers:[{text:"A. 25",correct:false},{text:"B. 'Hello'",correct:true},{text:"C. True",correct:false},{text:"D. 19.5",correct:false}]},
+{question:"Which is an Integer?",answers:[{text:"A. 'Hello'",correct:false},{text:"B. 19.5",correct:false},{text:"C. 25",correct:true},{text:"D. True",correct:false}]},
+{question:"Which is a Boolean?",answers:[{text:"A. 25",correct:false},{text:"B. 'Hello'",correct:false},{text:"C. True / False",correct:true},{text:"D. 19.5",correct:false}]},
+{question:"A conditional statement allows code to?",answers:[{text:"A. Make decisions - if, elif, else",correct:true},{text:"B. Repeat forever",correct:false},{text:"C. Store data only",correct:false},{text:"D. Connect to internet",correct:false}]},
+{question:"A for loop?",answers:[{text:"A. Repeats as long as condition is true",correct:false},{text:"B. Repeats a specific number of times",correct:true},{text:"C. Makes decisions",correct:false},{text:"D. Defines a function",correct:false}]},
+{question:"A while loop?",answers:[{text:"A. Repeats a fixed number",correct:false},{text:"B. Makes decisions",correct:false},{text:"C. Repeats as long as condition is true",correct:true},{text:"D. Stops program",correct:false}]},
+{question:"A computer network is?",answers:[{text:"A. One computer alone",correct:false},{text:"B. Two or more computers connected to share resources",correct:true},{text:"C. A printer only",correct:false},{text:"D. A website",correct:false}]},
+{question:"LAN covers?",answers:[{text:"A. A whole country",correct:false},{text:"B. A city",correct:false},{text:"C. Small area - school, home, office",correct:true},{text:"D. The world",correct:false}]},
+{question:"WAN covers?",answers:[{text:"A. Large geographical area - Internet is largest WAN",correct:true},{text:"B. A room",correct:false},{text:"C. A school",correct:false},{text:"D. A city only",correct:false}]},
+{question:"MAN covers?",answers:[{text:"A. A home",correct:false},{text:"B. A city-sized network",correct:true},{text:"C. The world",correct:false},{text:"D. A school",correct:false}]},
+{question:"Network topology is?",answers:[{text:"A. Speed of network",correct:false},{text:"B. Physical or logical layout - Star, Bus, Ring, Mesh",correct:true},{text:"C. IP address",correct:false},{text:"D. Cable type",correct:false}]},
+{question:"IP address is?",answers:[{text:"A. A website name",correct:false},{text:"B. Unique numerical label for device identification",correct:true},{text:"C. A password",correct:false},{text:"D. A file",correct:false}]},
+{question:"HTML is?",answers:[{text:"A. Style of webpage",correct:false},{text:"B. Structure / skeleton of webpage",correct:true},{text:"C. Behaviour of webpage",correct:false},{text:"D. Database",correct:false}]},
+{question:"CSS is?",answers:[{text:"A. Structure",correct:false},{text:"B. Behaviour",correct:false},{text:"C. Style / presentation - skin of webpage",correct:true},{text:"D. Programming logic",correct:false}]},
+{question:"A database is?",answers:[{text:"A. Organized structured collection of data",correct:true},{text:"B. A computer",correct:false},{text:"C. A website",correct:false},{text:"D. A printer",correct:false}]},
+{question:"DBMS stands for?",answers:[{text:"A. Data Base Management System",correct:true},{text:"B. Data Base Machine System",correct:false},{text:"C. Digital Base Management Software",correct:false},{text:"D. Data Business Management System",correct:false}]},
+{question:"In a database, a Table is?",answers:[{text:"A. A single entry",correct:false},{text:"B. Collection of related data e.g. Students table",correct:true},{text:"C. A single piece of data",correct:false},{text:"D. A query",correct:false}]},
+{question:"A Record / Row is?",answers:[{text:"A. A column",correct:false},{text:"B. A table",correct:false},{text:"C. A single entry e.g. info for one student",correct:true},{text:"D. A database",correct:false}]},
+{question:"A Field / Column is?",answers:[{text:"A. A single piece of data e.g. FirstName",correct:true},{text:"B. A row",correct:false},{text:"C. A table",correct:false},{text:"D. A query",correct:false}]},
+{question:"SQL stands for?",answers:[{text:"A. Structured Query Language",correct:true},{text:"B. Simple Query Language",correct:false},{text:"C. Structured Question Language",correct:false},{text:"D. System Query Language",correct:false}]},
+{question:"A Function is?",answers:[{text:"A. A variable",correct:false},{text:"B. Reusable block of code that performs specific task",correct:true},{text:"C. A loop",correct:false},{text:"D. A database",correct:false}]},
+{question:"DRY Principle means?",answers:[{text:"A. Do Repeat Yourself",correct:false},{text:"B. Don't Repeat Yourself - write once, reuse many times",correct:true},{text:"C. Don't Run Yourself",correct:false},{text:"D. Data Repeat Yourself",correct:false}]},
+{question:"Abstraction in functions means?",answers:[{text:"A. You must know how function works inside",correct:false},{text:"B. You can use function without knowing how it works",correct:true},{text:"C. You cannot reuse",correct:false},{text:"D. You must rewrite",correct:false}]},
+{question:"A Parameter is?",answers:[{text:"A. Value passed when calling",correct:false},{text:"B. Variable in function definition that acts as input",correct:true},{text:"C. Return value",correct:false},{text:"D. Function name",correct:false}]},
+{question:"An Argument is?",answers:[{text:"A. Variable in definition",correct:false},{text:"B. Value passed when calling function",correct:true},{text:"C. Return keyword",correct:false},{text:"D. Function name",correct:false}]},
+{question:"Return value means function?",answers:[{text:"A. Sends value back to caller",correct:true},{text:"B. Prints only",correct:false},{text:"C. Stops forever",correct:false},{text:"D. Defines variable",correct:false}]},
+{question:"An Array / List is?",answers:[{text:"A. Single variable holding collection of items in ordered sequence",correct:true},{text:"B. Single value only",correct:false},{text:"C. A function",correct:false},{text:"D. A loop",correct:false}]},
+{question:"In most languages, array index starts at?",answers:[{text:"A. 1",correct:false},{text:"B. 0",correct:true},{text:"C. -1",correct:false},{text:"D. 2",correct:false}]},
+{question:"In ['a','b','c'], index of 'b' is?",answers:[{text:"A. 0",correct:false},{text:"B. 1",correct:true},{text:"C. 2",correct:false},{text:"D. 3",correct:false}]},
+{question:"In colors = ['Red','Green','Blue'], index of 'Green' is?",answers:[{text:"A. 0",correct:false},{text:"B. 2",correct:false},{text:"C. 1",correct:true},{text:"D. 3",correct:false}]},
+{question:"OOP stands for?",answers:[{text:"A. Object Oriented Programming",correct:true},{text:"B. Object Official Programming",correct:false},{text:"C. Open Oriented Programming",correct:false},{text:"D. Object Oriented Processing",correct:false}]},
+{question:"In OOP, a Class is?",answers:[{text:"A. Actual thing built",correct:false},{text:"B. Blueprint / template for creating objects",correct:true},{text:"C. A method",correct:false},{text:"D. An attribute",correct:false}]},
+{question:"In OOP, an Object is?",answers:[{text:"A. Blueprint",correct:false},{text:"B. Specific instance of a class - actual thing built",correct:true},{text:"C. A function",correct:false},{text:"D. A variable",correct:false}]},
+{question:"Attributes are?",answers:[{text:"A. Actions of object",correct:false},{text:"B. Properties / data object holds e.g. color, brand",correct:true},{text:"C. Functions only",correct:false},{text:"D. Classes",correct:false}]},
+{question:"Methods are?",answers:[{text:"A. Properties",correct:false},{text:"B. Data",correct:false},{text:"C. Actions / behaviours object can perform e.g. start_engine()",correct:true},{text:"D. Variables",correct:false}]},
+{question:"Encapsulation is?",answers:[{text:"A. Bundling data and methods into single unit and hiding internal details",correct:true},{text:"B. Inheriting from parent",correct:false},{text:"C. Many forms",correct:false},{text:"D. Hiding features only",correct:false}]},
+{question:"Inheritance is?",answers:[{text:"A. Bundling data",correct:false},{text:"B. Child class inherits attributes/methods from parent class",correct:true},{text:"C. Many forms",correct:false},{text:"D. Hiding complexity",correct:false}]},
+{question:"Polymorphism means?",answers:[{text:"A. One form",correct:false},{text:"B. Many forms - same method name does different things for different objects",correct:true},{text:"C. Inheritance",correct:false},{text:"D. Encapsulation",correct:false}]},
+{question:"Abstraction is?",answers:[{text:"A. Hiding complex details and showing only essential features e.g. TV remote",correct:true},{text:"B. Inheriting",correct:false},{text:"C. Bundling",correct:false},{text:"D. Many forms",correct:false}]},
+{question:"SDLC stands for?",answers:[{text:"A. Software Development Life Cycle",correct:true},{text:"B. Software Design Life Cycle",correct:false},{text:"C. System Development Life Circle",correct:false},{text:"D. Software Development Learning Cycle",correct:false}]},
+{question:"First phase of SDLC is?",answers:[{text:"A. Design",correct:false},{text:"B. Planning & Requirement Analysis",correct:true},{text:"C. Coding",correct:false},{text:"D. Testing",correct:false}]},
+{question:"Output of Requirement Analysis is?",answers:[{text:"A. Design Document",correct:false},{text:"B. Software Requirement Specification (SRS)",correct:true},{text:"C. Code",correct:false},{text:"D. Live software",correct:false}]},
+{question:"Design phase answers?",answers:[{text:"A. What to build",correct:false},{text:"B. How to build it - architecture, database, UI/UX",correct:true},{text:"C. Does it work",correct:false},{text:"D. How to deploy",correct:false}]},
+{question:"Implementation phase is?",answers:[{text:"A. Testing",correct:false},{text:"B. Coding / building software",correct:true},{text:"C. Planning",correct:false},{text:"D. Maintenance",correct:false}]},
+{question:"Testing phase checks?",answers:[{text:"A. What to build",correct:false},{text:"B. Does it work? Find and fix bugs",correct:true},{text:"C. How to deploy",correct:false},{text:"D. How to maintain",correct:false}]},
+{question:"Deployment is?",answers:[{text:"A. Releasing software to users / live",correct:true},{text:"B. Testing",correct:false},{text:"C. Coding",correct:false},{text:"D. Planning",correct:false}]},
+{question:"Maintenance is?",answers:[{text:"A. Shortest phase",correct:false},{text:"B. Longest phase - fixing bugs, adding features, support",correct:true},{text:"C. First phase",correct:false},{text:"D. Design phase",correct:false}]},
+{question:"Waterfall model is?",answers:[{text:"A. Iterative",correct:false},{text:"B. Linear sequential - finish one phase before next, cannot go back",correct:true},{text:"C. Flexible",correct:false},{text:"D. Sprint-based",correct:false}]},
+{question:"Agile model is?",answers:[{text:"A. Linear",correct:false},{text:"B. Iterative incremental - build in small sprints 1-4 weeks",correct:true},{text:"C. Inflexible",correct:false},{text:"D. Slow feedback",correct:false}]},
+{question:"Agile is better when requirements are?",answers:[{text:"A. Fixed and known",correct:false},{text:"B. Unknown and expected to change",correct:true},{text:"C. Never change",correct:false},{text:"D. Simple",correct:false}]},
+{question:"IPv4 is?",answers:[{text:"A. 128-bit",correct:false},{text:"B. 32-bit, four numbers 0-255 e.g. 192.168.1.1",correct:true},{text:"C. Hexadecimal",correct:false},{text:"D. Unlimited",correct:false}]},
+{question:"IPv6 was created because IPv4?",answers:[{text:"A. Too fast",correct:false},{text:"B. Ran out of addresses - only ~4.3 billion",correct:true},{text:"C. Too secure",correct:false},{text:"D. Too long",correct:false}]},
+{question:"IPv6 is?",answers:[{text:"A. 32-bit",correct:false},{text:"B. 128-bit, written in hexadecimal",correct:true},{text:"C. 16-bit",correct:false},{text:"D. Decimal only",correct:false}]},
+{question:"Public IP is?",answers:[{text:"A. Internal address",correct:false},{text:"B. Your address on global internet from ISP",correct:true},{text:"C. Private address",correct:false},{text:"D. Router password",correct:false}]},
+{question:"Private IP is?",answers:[{text:"A. Global address",correct:false},{text:"B. Internal address e.g. 192.168.1.5, not reachable from internet",correct:true},{text:"C. Public address",correct:false},{text:"D. Website address",correct:false}]},
+{question:"Subnetting is?",answers:[{text:"A. Dividing large network into smaller subnets",correct:true},{text:"B. Joining networks",correct:false},{text:"C. Assigning IP",correct:false},{text:"D. Encrypting",correct:false}]},
+{question:"Subnet Mask separates IP into?",answers:[{text:"A. Network ID and Host ID",correct:true},{text:"B. Public and Private",correct:false},{text:"C. TCP and UDP",correct:false},{text:"D. IPv4 and IPv6",correct:false}]},
+{question:"For 192.168.1.10 mask 255.255.255.0, Network ID is?",answers:[{text:"A. 10",correct:false},{text:"B. 192.168.1",correct:true},{text:"C. 192.168",correct:false},{text:"D. 1.10",correct:false}]},
+{question:"TCP is?",answers:[{text:"A. Fast but unreliable",correct:false},{text:"B. Reliable - breaks file, checks arrival, resends if lost",correct:true},{text:"C. For video only",correct:false},{text:"D. For email sending",correct:false}]},
+{question:"UDP is?",answers:[{text:"A. Reliable",correct:false},{text:"B. Fast but unreliable - no checking, good for video streaming/gaming",correct:true},{text:"C. For downloading file",correct:false},{text:"D. For email",correct:false}]},
+{question:"HTTP is protocol for?",answers:[{text:"A. Sending email",correct:false},{text:"B. Viewing websites",correct:true},{text:"C. File transfer",correct:false},{text:"D. Assigning IP",correct:false}]},
+{question:"HTTPS - S stands for?",answers:[{text:"A. Simple",correct:false},{text:"B. Secure - encrypted",correct:true},{text:"C. Server",correct:false},{text:"D. System",correct:false}]},
+{question:"FTP is for?",answers:[{text:"A. Sending email",correct:false},{text:"B. Uploading/downloading large files",correct:true},{text:"C. Viewing websites",correct:false},{text:"D. Assigning IP",correct:false}]},
+{question:"SMTP is for?",answers:[{text:"A. Sending email",correct:true},{text:"B. Viewing websites",correct:false},{text:"C. File transfer",correct:false},{text:"D. Assigning IP",correct:false}]},
+{question:"DHCP automatically?",answers:[{text:"A. Encrypts data",correct:false},{text:"B. Assigns IP address when device joins network",correct:true},{text:"C. Sends email",correct:false},{text:"D. Blocks hackers",correct:false}]},
+{question:"Virtualization is?",answers:[{text:"A. Using software to create virtual version of physical resource",correct:true},{text:"B. Buying new computer",correct:false},{text:"C. Cloud only",correct:false},{text:"D. Networking",correct:false}]},
+{question:"Hypervisor is?",answers:[{text:"A. A virtual machine",correct:false},{text:"B. Software that creates and runs VMs e.g. VirtualBox, VMware",correct:true},{text:"C. A server",correct:false},{text:"D. A cloud service",correct:false}]},
+{question:"Virtual Machine is?",answers:[{text:"A. Physical computer",correct:false},{text:"B. Emulated computer running inside physical computer",correct:true},{text:"C. A router",correct:false},{text:"D. A printer",correct:false}]},
+{question:"Cloud Computing is?",answers:[{text:"A. Buying physical server",correct:false},{text:"B. On-demand delivery of IT resources over internet with pay-as-you-go",correct:true},{text:"C. Offline storage",correct:false},{text:"D. A computer",correct:false}]},
+{question:"IaaS is?",answers:[{text:"A. Renting finished software",correct:false},{text:"B. Renting raw infrastructure - VMs, storage, networking e.g. AWS EC2",correct:true},{text:"C. Renting platform to build apps",correct:false},{text:"D. Renting pizza",correct:false}]},
+{question:"PaaS is?",answers:[{text:"A. Renting infrastructure + tools to build/deploy apps e.g. Heroku",correct:true},{text:"B. Renting finished software",correct:false},{text:"C. Renting raw servers",correct:false},{text:"D. Renting storage only",correct:false}]},
+{question:"SaaS is?",answers:[{text:"A. Renting raw infrastructure",correct:false},{text:"B. Renting platform",correct:false},{text:"C. Renting finished ready-to-use software e.g. Gmail, Netflix",correct:true},{text:"D. Renting hardware",correct:false}]},
+{question:"Gmail is example of?",answers:[{text:"A. IaaS",correct:false},{text:"B. PaaS",correct:false},{text:"C. SaaS",correct:true},{text:"D. None",correct:false}]},
+{question:"IoT means?",answers:[{text:"A. Internet of Things - everyday objects with sensors connect to internet",correct:true},{text:"B. Internet of People",correct:false},{text:"C. Internet of Technology",correct:false},{text:"D. Internet of Telephones",correct:false}]},
+{question:"4 components of IoT are?",answers:[{text:"A. Things, Connectivity, Data Processing, User Interface",correct:true},{text:"B. CPU, RAM, ROM, Screen",correct:false},{text:"C. HTML, CSS, JS, SQL",correct:false},{text:"D. LAN, WAN, MAN, VPN",correct:false}]},
+{question:"Smart Home example is?",answers:[{text:"A. Smart traffic lights",correct:false},{text:"B. Smart lighting, smart speaker, smart lock",correct:true},{text:"C. Smart parking",correct:false},{text:"D. Smart waste bins",correct:false}]},
+{question:"Smart City example is?",answers:[{text:"A. Smart speaker",correct:false},{text:"B. Smart fridge",correct:false},{text:"C. Smart traffic, smart parking, smart waste management",correct:true},{text:"D. Smartwatch",correct:false}]},
+{question:"Biggest challenge of IoT is?",answers:[{text:"A. Cost only",correct:false},{text:"B. Security - every smart device is hackable",correct:true},{text:"C. Colour",correct:false},{text:"D. Size",correct:false}]},
+{question:"3-2-1 Rule of Backup is?",answers:[{text:"A. 3 copies, 2 media, 1 off-site",correct:true},{text:"B. 3 computers, 2 users, 1 password",correct:false},{text:"C. 3 days, 2 weeks, 1 month",correct:false},{text:"D. 3 files, 2 folders, 1 drive",correct:false}]},
+{question:"Why 1 off-site copy is important?",answers:[{text:"A. For speed",correct:false},{text:"B. If house burns, local copies lost - off-site survives",correct:true},{text:"C. For beauty",correct:false},{text:"D. For sharing",correct:false}]},
+{question:"Full Backup copies?",answers:[{text:"A. Only changed files",correct:false},{text:"B. Everything every time",correct:true},{text:"C. Nothing",correct:false},{text:"D. Only new files",correct:false}]},
+{question:"Incremental Backup copies?",answers:[{text:"A. Everything",correct:false},{text:"B. Only files changed since last backup",correct:true},{text:"C. All since last full",correct:false},{text:"D. Nothing",correct:false}]},
+{question:"Redundancy is?",answers:[{text:"A. Copy of data in safe location",correct:false},{text:"B. Duplicating hardware to prevent failure - system keeps running",correct:true},{text:"C. Deleting data",correct:false},{text:"D. Backup only",correct:false}]},
+{question:"RAID stands for?",answers:[{text:"A. Redundant Array of Independent Disks",correct:true},{text:"B. Rapid Array of Independent Disks",correct:false},{text:"C. Redundant Array of Internet Disks",correct:false},{text:"D. Random Array of Independent Disks",correct:false}]},
+{question:"RPO means?",answers:[{text:"A. Recovery Time Objective",correct:false},{text:"B. Recovery Point Objective - how much data can we afford to lose",correct:true},{text:"C. Recovery Process Objective",correct:false},{text:"D. Restore Point Objective",correct:false}]},
+{question:"RTO means?",answers:[{text:"A. Recovery Point Objective",correct:false},{text:"B. Recovery Time Objective - how fast must we be back online",correct:true},{text:"C. Restore Time Objective",correct:false},{text:"D. Recovery Technical Objective",correct:false}]},
+{question:"JavaScript is?",answers:[{text:"A. Structure of webpage",correct:false},{text:"B. Behaviour / brain of webpage - makes it interactive, runs in browser",correct:true},{text:"C. Style of webpage",correct:false},{text:"D. Database language",correct:false}]},
+{question:"DOM is?",answers:[{text:"A. Browser's internal map of HTML page - JS can change it without reload",correct:true},{text:"B. A database",correct:false},{text:"C. A server",correct:false},{text:"D. A style sheet",correct:false}]},
+{question:"Responsive Design means?",answers:[{text:"A. Website looks same on all devices",correct:false},{text:"B. Single website adapts to screen size - phone, tablet, desktop",correct:true},{text:"C. Website for desktop only",correct:false},{text:"D. Website for phone only",correct:false}]},
+{question:"Main technique for Responsive Design is?",answers:[{text:"A. HTML tags",correct:false},{text:"B. CSS Media Queries + Viewport meta tag",correct:true},{text:"C. JavaScript only",correct:false},{text:"D. SQL",correct:false}]},
+{question:"In SQL, DDL includes?",answers:[{text:"A. SELECT",correct:false},{text:"B. CREATE, ALTER, DROP - define structure",correct:true},{text:"C. INSERT, UPDATE, DELETE",correct:false},{text:"D. COUNT, ORDER BY",correct:false}]},
+{question:"In SQL, DML includes?",answers:[{text:"A. CREATE",correct:false},{text:"B. INSERT, UPDATE, DELETE - manage data",correct:true},{text:"C. SELECT",correct:false},{text:"D. DROP",correct:false}]},
+{question:"In SQL, DQL is?",answers:[{text:"A. SELECT - retrieve data",correct:true},{text:"B. INSERT",correct:false},{text:"C. CREATE",correct:false},{text:"D. DELETE",correct:false}]},
+{question:"SQL to get all students: ?",answers:[{text:"A. SELECT * FROM Students;",correct:true},{text:"B. GET * FROM Students;",correct:false},{text:"C. SELECT Students;",correct:false},{text:"D. SHOW Students;",correct:false}]},
+{question:"Critical keyword with UPDATE/DELETE is?",answers:[{text:"A. SELECT",correct:false},{text:"B. WHERE - to avoid changing whole table",correct:true},{text:"C. ORDER BY",correct:false},{text:"D. COUNT",correct:false}]},
+{question:"PRIMARY KEY means?",answers:[{text:"A. Can repeat",correct:false},{text:"B. Must be unique for every row - main identifier",correct:true},{text:"C. Can be null",correct:false},{text:"D. Is text only",correct:false}]},
+{question:"CIA Triad is?",answers:[{text:"A. Confidentiality, Integrity, Availability",correct:true},{text:"B. Confidentiality, Internet, Availability",correct:false},{text:"C. Central, Integrity, Access",correct:false},{text:"D. Confidentiality, Integrity, Access",correct:false}]},
+{question:"Firewall is?",answers:[{text:"A. Virus",correct:false},{text:"B. Gatekeeper - monitors/filters incoming/outgoing traffic by rules",correct:true},{text:"C. Antivirus only",correct:false},{text:"D. Password",correct:false}]},
+{question:"Malware is?",answers:[{text:"A. Good software",correct:false},{text:"B. Malicious Software - umbrella term for harmful software",correct:true},{text:"C. Hardware",correct:false},{text:"D. Firewall",correct:false}]},
+{question:"Ransomware does?",answers:[{text:"A. Steals passwords secretly",correct:false},{text:"B. Encrypts files and demands ransom to unlock",correct:true},{text:"C. Spreads by itself",correct:false},{text:"D. Attaches to clean file",correct:false}]},
+{question:"Phishing is?",answers:[{text:"A. Virus attack",correct:false},{text:"B. Social engineering - fake email impersonating trusted brand to steal passwords",correct:true},{text:"C. Flooding server",correct:false},{text:"D. Encrypting files",correct:false}]},
+{question:"DDoS attack targets?",answers:[{text:"A. Confidentiality",correct:false},{text:"B. Availability - floods server with fake requests to crash it",correct:true},{text:"C. Integrity",correct:false},{text:"D. Privacy",correct:false}]},
+{question:"VPN creates?",answers:[{text:"A. Public connection",correct:false},{text:"B. Secure encrypted tunnel over public network",correct:true},{text:"C. Faster internet only",correct:false},{text:"D. New IP only",correct:false}]},
+{question:"3 C's of VPN are?",answers:[{text:"A. Concealment, Confidentiality, Circumvention",correct:true},{text:"B. Concealment, Cost, Circumvention",correct:false},{text:"C. Confidentiality, Cost, Control",correct:false},{text:"D. Concealment, Confidentiality, Cost",correct:false}]},
+{question:"Iron Triangle in Project Management is?",answers:[{text:"A. Scope, Time, Cost",correct:true},{text:"B. Scope, Quality, People",correct:false},{text:"C. Time, Money, People",correct:false},{text:"D. Scope, Time, People",correct:false}]},
+{question:"If client wants project faster with same cost, what must happen?",answers:[{text:"A. Scope increases",correct:false},{text:"B. Scope must reduce / cut features",correct:true},{text:"C. Nothing changes",correct:false},{text:"D. Quality increases",correct:false}]},
+{question:"Kanban Board columns are?",answers:[{text:"A. To Do, Doing, Done",correct:true},{text:"B. Start, Middle, End",correct:false},{text:"C. Plan, Build, Test",correct:false},{text:"D. Monday, Tuesday, Wednesday",correct:false}]},
+{question:"Gantt Chart is?",answers:[{text:"A. Visual flow board",correct:false},{text:"B. Bar chart visualizing schedule over time + dependencies",correct:true},{text:"C. List of tasks",correct:false},{text:"D. Budget sheet",correct:false}]},
+{question:"Classical Bit can be?",answers:[{text:"A. 0, 1, or both",correct:false},{text:"B. 0 OR 1 only",correct:true},{text:"C. 0 AND 1",correct:false},{text:"D. Any number",correct:false}]},
+{question:"Qubit can be?",answers:[{text:"A. 0 OR 1 only",correct:false},{text:"B. 0, 1, or BOTH at same time - Superposition",correct:true},{text:"C. Only 0",correct:false},{text:"D. Only 1",correct:false}]},
+{question:"Superposition means qubit can be?",answers:[{text:"A. 0 and 1 simultaneously",correct:true},{text:"B. Only 0",correct:false},{text:"C. Only 1",correct:false},{text:"D. Neither",correct:false}]},
+{question:"Quantum computer threat to security is?",answers:[{text:"A. It is slow",correct:false},{text:"B. It could break encryption protecting banking/military",correct:true},{text:"C. It is expensive",correct:false},{text:"D. It uses too much power",correct:false}]},
+{question:"Nanometer is?",answers:[{text:"A. One-millionth of meter",correct:false},{text:"B. One-billionth of meter",correct:true},{text:"C. One-thousandth of meter",correct:false},{text:"D. One meter",correct:false}]},
+{question:"Nanotechnology application is?",answers:[{text:"A. Drug delivery to single cancer cell, carbon nanotubes, smaller chips",correct:true},{text:"B. Building houses",correct:false},{text:"C. Farming only",correct:false},{text:"D. Cooking",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_DigitalTech_SS3',st.value);localStorage.setItem('Class_DigitalTech_SS3',cl.value);localStorage.setItem('Score_DigitalTech_SS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

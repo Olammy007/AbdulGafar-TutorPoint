@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS3 Intermediate Science CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>JSS 3 Intermediate Science - First Term CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS 3A" value="JSS 3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"An ecosystem is?",answers:[{text:"A. Only living organisms",correct:false},{text:"B. Biological community interacting with non-living environment",correct:true},{text:"C. Only water in a pond",correct:false},{text:"D. Only trees in a forest",correct:false}]},
+{question:"Which of these is an example of an ecosystem?",answers:[{text:"A. Pond ecosystem",correct:true},{text:"B. A single tree",correct:false},{text:"C. A stone",correct:false},{text:"D. A car",correct:false}]},
+{question:"Producers in an ecosystem are?",answers:[{text:"A. Animals that eat plants",correct:false},{text:"B. Organisms that make their own food from sunlight",correct:true},{text:"C. Bacteria that break down dead matter",correct:false},{text:"D. Animals that eat other animals",correct:false}]},
+{question:"Primary consumers are?",answers:[{text:"A. Carnivores",correct:false},{text:"B. Herbivores that eat producers",correct:true},{text:"C. Decomposers",correct:false},{text:"D. Tertiary consumers",correct:false}]},
+{question:"An example of a primary consumer is?",answers:[{text:"A. Hawk",correct:false},{text:"B. Snake",correct:false},{text:"C. Grasshopper",correct:true},{text:"D. Frog",correct:false}]},
+{question:"Secondary consumers eat?",answers:[{text:"A. Producers only",correct:false},{text:"B. Primary consumers",correct:true},{text:"C. Decomposers",correct:false},{text:"D. Sunlight",correct:false}]},
+{question:"Decomposers are important because they?",answers:[{text:"A. Produce food",correct:false},{text:"B. Break down dead organisms and return nutrients to soil",correct:true},{text:"C. Eat live animals",correct:false},{text:"D. Provide oxygen",correct:false}]},
+{question:"An example of a decomposer is?",answers:[{text:"A. Cow",correct:false},{text:"B. Fungi",correct:true},{text:"C. Goat",correct:false},{text:"D. Rabbit",correct:false}]},
+{question:"Which is an abiotic component?",answers:[{text:"A. Bacteria",correct:false},{text:"B. Plants",correct:false},{text:"C. Temperature",correct:true},{text:"D. Animals",correct:false}]},
+{question:"Interdependence in an ecosystem means?",answers:[{text:"A. Organisms live alone",correct:false},{text:"B. All components depend on each other",correct:true},{text:"C. Plants do not need soil",correct:false},{text:"D. Animals do not need plants",correct:false}]},
+{question:"Balance of nature means?",answers:[{text:"A. Population of each organism is kept in check",correct:true},{text:"B. One organism dominates",correct:false},{text:"C. No decomposers",correct:false},{text:"D. No producers",correct:false}]},
+{question:"In Grass → Grasshopper → Frog → Snake → Hawk, the tertiary consumer is?",answers:[{text:"A. Grasshopper",correct:false},{text:"B. Frog",correct:false},{text:"C. Snake",correct:true},{text:"D. Hawk",correct:false}]},
+{question:"A food web consists of?",answers:[{text:"A. One food chain",correct:false},{text:"B. Several interconnected food chains",correct:true},{text:"C. Only producers",correct:false},{text:"D. Only decomposers",correct:false}]},
+{question:"Ultimate source of energy for most ecosystems is?",answers:[{text:"A. Moon",correct:false},{text:"B. Sun",correct:true},{text:"C. Soil",correct:false},{text:"D. Water",correct:false}]},
+{question:"Energy flow in ecosystem is?",answers:[{text:"A. Decomposers → Consumers → Producers",correct:false},{text:"B. Sun → Producers → Consumers → Decomposers",correct:true},{text:"C. Consumers → Producers → Sun",correct:false},{text:"D. Producers → Sun → Consumers",correct:false}]},
+{question:"Energy decreases as it passes trophic levels because organisms use energy for?",answers:[{text:"A. Movement, growth, respiration",correct:true},{text:"B. Sleeping only",correct:false},{text:"C. Making soil",correct:false},{text:"D. Producing sunlight",correct:false}]},
+{question:"One importance of ecosystems is?",answers:[{text:"A. Provide food and oxygen",correct:true},{text:"B. Cause pollution",correct:false},{text:"C. Destroy habitats",correct:false},{text:"D. Cause flooding",correct:false}]},
+{question:"Deforestation disrupts ecosystem by?",answers:[{text:"A. Increasing producers",correct:false},{text:"B. Removing producers and destroying habitats",correct:true},{text:"C. Adding nutrients",correct:false},{text:"D. Cleaning air",correct:false}]},
+{question:"Natural resources are?",answers:[{text:"A. Materials made in factories",correct:false},{text:"B. Materials existing naturally and valuable to humans",correct:true},{text:"C. Only money",correct:false},{text:"D. Only buildings",correct:false}]},
+{question:"Which is a natural resource in Nigeria?",answers:[{text:"A. Crude oil",correct:true},{text:"B. Plastic",correct:false},{text:"C. Car",correct:false},{text:"D. Computer",correct:false}]},
+{question:"Renewable resources are?",answers:[{text:"A. Formed over millions of years",correct:false},{text:"B. Can be replaced naturally over short period",correct:true},{text:"C. Cannot be replaced",correct:false},{text:"D. Fixed amount only",correct:false}]},
+{question:"Which is a renewable resource?",answers:[{text:"A. Coal",correct:false},{text:"B. Crude oil",correct:false},{text:"C. Sunlight",correct:true},{text:"D. Gold",correct:false}]},
+{question:"Non-renewable resources are?",answers:[{text:"A. Can be replaced quickly",correct:false},{text:"B. Exist in fixed amount, formed over millions of years",correct:true},{text:"C. Will never run out",correct:false},{text:"D. Only water",correct:false}]},
+{question:"Which is a non-renewable resource?",answers:[{text:"A. Wind",correct:false},{text:"B. Water",correct:false},{text:"C. Natural gas",correct:true},{text:"D. Forests",correct:false}]},
+{question:"One importance of natural resources is?",answers:[{text:"A. Provide raw materials for industries",correct:true},{text:"B. Cause pollution",correct:false},{text:"C. Destroy habitats",correct:false},{text:"D. Waste water",correct:false}]},
+{question:"Improper exploitation of resources can cause?",answers:[{text:"A. Deforestation",correct:true},{text:"B. Afforestation",correct:false},{text:"C. Clean air",correct:false},{text:"D. More biodiversity",correct:false}]},
+{question:"Conservation means?",answers:[{text:"A. Wasting resources",correct:false},{text:"B. Careful protection and wise use of resources",correct:true},{text:"C. Cutting all trees",correct:false},{text:"D. Polluting water",correct:false}]},
+{question:"REDUCE means?",answers:[{text:"A. Use more",correct:false},{text:"B. Use less",correct:true},{text:"C. Throw away",correct:false},{text:"D. Burn waste",correct:false}]},
+{question:"Afforestation is?",answers:[{text:"A. Cutting down trees",correct:false},{text:"B. Planting new trees to replace cut ones",correct:true},{text:"C. Burning bush",correct:false},{text:"D. Mining",correct:false}]},
+{question:"Environmental hazard is?",answers:[{text:"A. Condition that can cause injury, disease or harm",correct:true},{text:"B. Clean environment",correct:false},{text:"C. Safe water",correct:false},{text:"D. Good health",correct:false}]},
+{question:"Which is a natural hazard?",answers:[{text:"A. Oil spill",correct:false},{text:"B. Flooding",correct:true},{text:"C. Bush burning",correct:false},{text:"D. Industrial pollution",correct:false}]},
+{question:"Which is a human-induced hazard?",answers:[{text:"A. Earthquake",correct:false},{text:"B. Volcanic eruption",correct:false},{text:"C. Oil spill",correct:true},{text:"D. Lightning",correct:false}]},
+{question:"Flooding occurs when?",answers:[{text:"A. Water covers land normally dry",correct:true},{text:"B. No rain falls",correct:false},{text:"C. Soil is fertile",correct:false},{text:"D. Trees grow",correct:false}]},
+{question:"A cause of flooding is?",answers:[{text:"A. Tree planting",correct:false},{text:"B. Blocked drainage",correct:true},{text:"C. Good town planning",correct:false},{text:"D. Recycling",correct:false}]},
+{question:"An effect of flooding is?",answers:[{text:"A. Destruction of houses",correct:true},{text:"B. More crops",correct:false},{text:"C. Clean water",correct:false},{text:"D. Good roads",correct:false}]},
+{question:"Drought is?",answers:[{text:"A. Too much rain",correct:false},{text:"B. Prolonged period of unusually low rainfall",correct:true},{text:"C. Flooding",correct:false},{text:"D. Earthquake",correct:false}]},
+{question:"An effect of drought is?",answers:[{text:"A. Crop failure",correct:true},{text:"B. Flooding",correct:false},{text:"C. More water",correct:false},{text:"D. Good harvest",correct:false}]},
+{question:"Bush burning can?",answers:[{text:"A. Protect habitats",correct:false},{text:"B. Destroy habitats and increase erosion",correct:true},{text:"C. Improve soil",correct:false},{text:"D. Reduce pollution",correct:false}]},
+{question:"Oil spill effects include?",answers:[{text:"A. Death of aquatic organisms",correct:true},{text:"B. Clean water",correct:false},{text:"C. More fish",correct:false},{text:"D. Healthy vegetation",correct:false}]},
+{question:"Soil erosion is common as gully erosion in?",answers:[{text:"A. North",correct:false},{text:"B. South East",correct:true},{text:"C. Lagos only",correct:false},{text:"D. West only",correct:false}]},
+{question:"A prevention of erosion is?",answers:[{text:"A. Deforestation",correct:false},{text:"B. Terracing",correct:true},{text:"C. Overgrazing",correct:false},{text:"D. Bush burning",correct:false}]},
+{question:"Environmental health focuses on?",answers:[{text:"A. Relationship between people and environment to promote health",correct:true},{text:"B. Building houses only",correct:false},{text:"C. Making money",correct:false},{text:"D. Farming only",correct:false}]},
+{question:"A component of healthy environment is?",answers:[{text:"A. Dirty air",correct:false},{text:"B. Clean air",correct:true},{text:"C. Stagnant water",correct:false},{text:"D. Noise pollution",correct:false}]},
+{question:"Vector control means?",answers:[{text:"A. Controlling pests like mosquitoes, rats, flies",correct:true},{text:"B. Controlling cars",correct:false},{text:"C. Controlling water",correct:false},{text:"D. Controlling trees",correct:false}]},
+{question:"An environmental health problem is?",answers:[{text:"A. Clean water",correct:false},{text:"B. Poor sanitation",correct:true},{text:"C. Good housing",correct:false},{text:"D. Safe food",correct:false}]},
+{question:"One way to maintain environmental health is?",answers:[{text:"A. Dispose waste properly",correct:true},{text:"B. Throw waste in gutter",correct:false},{text:"C. Leave stagnant water",correct:false},{text:"D. Pollute air",correct:false}]},
+{question:"Environmental health helps to?",answers:[{text:"A. Prevent diseases",correct:true},{text:"B. Cause diseases",correct:false},{text:"C. Increase pollution",correct:false},{text:"D. Reduce quality of life",correct:false}]},
+{question:"Role of individual in environmental health is?",answers:[{text:"A. Throw trash in gutters",correct:false},{text:"B. Proper waste disposal and personal hygiene",correct:true},{text:"C. Pollute water",correct:false},{text:"D. Ignore sanitation",correct:false}]},
+{question:"Role of government includes?",answers:[{text:"A. Provide infrastructure and enforce sanitation laws",correct:true},{text:"B. Ignore waste",correct:false},{text:"C. Pollute environment",correct:false},{text:"D. Close schools",correct:false}]},
+{question:"Environmental Health Officers are also called?",answers:[{text:"A. Wole-Wole",correct:true},{text:"B. Police",correct:false},{text:"C. Teachers",correct:false},{text:"D. Doctors",correct:false}]},
+{question:"Waste is?",answers:[{text:"A. Useful material",correct:false},{text:"B. Any unwanted or discarded material",correct:true},{text:"C. Clean water",correct:false},{text:"D. Fresh food",correct:false}]},
+{question:"Solid waste example is?",answers:[{text:"A. Sewage",correct:false},{text:"B. Paper",correct:true},{text:"C. Smoke",correct:false},{text:"D. Factory fumes",correct:false}]},
+{question:"Liquid waste example is?",answers:[{text:"A. Plastic",correct:false},{text:"B. Sewage",correct:true},{text:"C. Glass",correct:false},{text:"D. Metal cans",correct:false}]},
+{question:"Biodegradable waste can be?",answers:[{text:"A. Broken down by microorganisms",correct:true},{text:"B. Never broken down",correct:false},{text:"C. Last hundreds of years",correct:false},{text:"D. Only plastic",correct:false}]},
+{question:"Non-biodegradable waste example is?",answers:[{text:"A. Food waste",correct:false},{text:"B. Leaves",correct:false},{text:"C. Plastics",correct:true},{text:"D. Grass",correct:false}]},
+{question:"Hazardous waste example is?",answers:[{text:"A. Paper",correct:false},{text:"B. Used batteries",correct:true},{text:"C. Leaves",correct:false},{text:"D. Food remains",correct:false}]},
+{question:"Sanitary landfill is?",answers:[{text:"A. Waste placed in properly designed disposal site",correct:true},{text:"B. Burning waste openly",correct:false},{text:"C. Dumping in river",correct:false},{text:"D. Throwing on roadside",correct:false}]},
+{question:"Composting is?",answers:[{text:"A. Burning waste",correct:false},{text:"B. Decomposing organic waste to produce compost",correct:true},{text:"C. Recycling plastic",correct:false},{text:"D. Burying plastic",correct:false}]},
+{question:"Incineration is?",answers:[{text:"A. Controlled high-temperature burning of waste",correct:true},{text:"B. Dumping in water",correct:false},{text:"C. Reusing items",correct:false},{text:"D. Composting",correct:false}]},
+{question:"Recycling is?",answers:[{text:"A. Throwing waste away",correct:false},{text:"B. Collecting and processing used materials into new products",correct:true},{text:"C. Burning waste",correct:false},{text:"D. Burying waste",correct:false}]},
+{question:"REUSE means?",answers:[{text:"A. Use item more than once",correct:true},{text:"B. Use less",correct:false},{text:"C. Convert waste to new products",correct:false},{text:"D. Throw away",correct:false}]},
+{question:"A benefit of recycling is?",answers:[{text:"A. Increases waste",correct:false},{text:"B. Conserves natural resources",correct:true},{text:"C. Increases pollution",correct:false},{text:"D. Creates dirty environment",correct:false}]},
+{question:"Poor waste management can cause?",answers:[{text:"A. Flooding from blocked drains",correct:true},{text:"B. Clean environment",correct:false},{text:"C. Healthy living",correct:false},{text:"D. More trees",correct:false}]},
+{question:"Development is?",answers:[{text:"A. Process of improving economic, social and physical conditions",correct:true},{text:"B. Destroying roads",correct:false},{text:"C. Cutting trees",correct:false},{text:"D. Polluting water",correct:false}]},
+{question:"Sustainable development means?",answers:[{text:"A. Meeting present needs without compromising future generations",correct:true},{text:"B. Using all resources now",correct:false},{text:"C. Ignoring future",correct:false},{text:"D. Destroying environment",correct:false}]},
+{question:"Three dimensions of sustainable development are?",answers:[{text:"A. Economic, Social, Environmental",correct:true},{text:"B. Political, Religious, Cultural",correct:false},{text:"C. Air, Water, Land",correct:false},{text:"D. Food, Water, Shelter",correct:false}]},
+{question:"Economic dimension focuses on?",answers:[{text:"A. Education and health",correct:false},{text:"B. Economic growth and employment",correct:true},{text:"C. Forest conservation",correct:false},{text:"D. Pollution control",correct:false}]},
+{question:"Social dimension focuses on?",answers:[{text:"A. Creating jobs",correct:false},{text:"B. Improving quality of life, education, healthcare",correct:true},{text:"C. Recycling",correct:false},{text:"D. Renewable energy",correct:false}]},
+{question:"Environmental dimension focuses on?",answers:[{text:"A. Creating jobs",correct:false},{text:"B. Protecting natural environment and conserving resources",correct:true},{text:"C. Building schools",correct:false},{text:"D. Providing electricity",correct:false}]},
+{question:"A principle of sustainable development is?",answers:[{text:"A. Waste resources",correct:false},{text:"B. Wise use of resources",correct:true},{text:"C. Increase pollution",correct:false},{text:"D. Destroy biodiversity",correct:false}]},
+{question:"Sustainable agriculture method is?",answers:[{text:"A. Bush burning",correct:false},{text:"B. Crop rotation",correct:true},{text:"C. Overgrazing",correct:false},{text:"D. Deforestation",correct:false}]},
+{question:"Sustainable forestry means?",answers:[{text:"A. Cut all trees",correct:false},{text:"B. Harvest responsibly and regenerate forests",correct:true},{text:"C. Burn forests",correct:false},{text:"D. Ignore forests",correct:false}]},
+{question:"An unsustainable activity is?",answers:[{text:"A. Recycling",correct:false},{text:"B. Excessive deforestation",correct:true},{text:"C. Water conservation",correct:false},{text:"D. Tree planting",correct:false}]},
+{question:"SDGs were established by UN in?",answers:[{text:"A. 2010",correct:false},{text:"B. 2015",correct:true},{text:"C. 2020",correct:false},{text:"D. 2005",correct:false}]},
+{question:"How many SDGs are there?",answers:[{text:"A. 10",correct:false},{text:"B. 15",correct:false},{text:"C. 17",correct:true},{text:"D. 20",correct:false}]},
+{question:"SDG 6 is?",answers:[{text:"A. Clean Water and Sanitation",correct:true},{text:"B. Climate Action",correct:false},{text:"C. Life on Land",correct:false},{text:"D. Affordable Energy",correct:false}]},
+{question:"SDG 7 is?",answers:[{text:"A. Life Below Water",correct:false},{text:"B. Affordable and Clean Energy",correct:true},{text:"C. Clean Water",correct:false},{text:"D. Climate Action",correct:false}]},
+{question:"SDG 13 is?",answers:[{text:"A. Life on Land",correct:false},{text:"B. Climate Action",correct:true},{text:"C. Clean Water",correct:false},{text:"D. Sustainable Cities",correct:false}]},
+{question:"SDG 14 is?",answers:[{text:"A. Life Below Water",correct:true},{text:"B. Life on Land",correct:false},{text:"C. Climate Action",correct:false},{text:"D. Clean Energy",correct:false}]},
+{question:"SDG 15 is?",answers:[{text:"A. Life Below Water",correct:false},{text:"B. Life on Land",correct:true},{text:"C. Climate Action",correct:false},{text:"D. Clean Water",correct:false}]},
+{question:"SDG 11 is?",answers:[{text:"A. Sustainable Cities and Communities",correct:true},{text:"B. Clean Water",correct:false},{text:"C. Climate Action",correct:false},{text:"D. Life on Land",correct:false}]},
+{question:"A school eco-project idea is?",answers:[{text:"A. Waste sorting bins",correct:true},{text:"B. Burning waste",correct:false},{text:"C. Dumping in gutter",correct:false},{text:"D. Cutting trees",correct:false}]},
+{question:"In a food chain, grasshopper is eaten by?",answers:[{text:"A. Grass",correct:false},{text:"B. Frog",correct:true},{text:"C. Hawk",correct:false},{text:"D. Snake",correct:false}]},
+{question:"Which agency manages waste in Lagos?",answers:[{text:"A. LAWMA",correct:true},{text:"B. NAFDAC",correct:false},{text:"C. FRSC",correct:false},{text:"D. NDLEA",correct:false}]},
+{question:"Which is a method of conserving water?",answers:[{text:"A. Wasting water",correct:false},{text:"B. Avoiding unnecessary wastage",correct:true},{text:"C. Polluting water",correct:false},{text:"D. Leaving taps open",correct:false}]},
+{question:"Overfishing is?",answers:[{text:"A. Sustainable practice",correct:false},{text:"B. Unsustainable - removing too many fish",correct:true},{text:"C. Recycling",correct:false},{text:"D. Afforestation",correct:false}]},
+{question:"Intergenerational responsibility means?",answers:[{text:"A. Considering needs of future generations",correct:true},{text:"B. Using all resources now",correct:false},{text:"C. Ignoring children",correct:false},{text:"D. Destroying forests",correct:false}]},
+{question:"Which is a tertiary consumer in grass ecosystem?",answers:[{text:"A. Grass",correct:false},{text:"B. Rabbit",correct:false},{text:"C. Hawk",correct:true},{text:"D. Grasshopper",correct:false}]},
+{question:"Wind erosion is common in?",answers:[{text:"A. South East",correct:false},{text:"B. North",correct:true},{text:"C. Lagos",correct:false},{text:"D. Rivers",correct:false}]},
+{question:"Contour ploughing helps to?",answers:[{text:"A. Cause erosion",correct:false},{text:"B. Prevent erosion",correct:true},{text:"C. Pollute soil",correct:false},{text:"D. Burn bush",correct:false}]},
+{question:"Clean and safe water is also called?",answers:[{text:"A. Dirty water",correct:false},{text:"B. Potable water",correct:true},{text:"C. Sewage",correct:false},{text:"D. Effluent",correct:false}]},
+{question:"An example of liquid waste is?",answers:[{text:"A. Industrial effluent",correct:true},{text:"B. Paper",correct:false},{text:"C. Glass",correct:false},{text:"D. Metal",correct:false}]},
+{question:"What does the arrow in food chain show?",answers:[{text:"A. Direction of energy transfer",correct:true},{text:"B. Direction of water",correct:false},{text:"C. Growth",correct:false},{text:"D. Movement of soil",correct:false}]},
+{question:"Which practice protects biodiversity?",answers:[{text:"A. Illegal hunting",correct:false},{text:"B. Protection of plants and animals",correct:true},{text:"C. Overfishing",correct:false},{text:"D. Deforestation",correct:false}]},
+{question:"Sustainable development helps future generations to?",answers:[{text:"A. Meet their own needs",correct:true},{text:"B. Suffer",correct:false},{text:"C. Have no resources",correct:false},{text:"D. Live in pollution",correct:false}]},
+{question:"Which is NOT a benefit of recycling?",answers:[{text:"A. Reduces waste",correct:false},{text:"B. Conserves resources",correct:false},{text:"C. Increases pollution",correct:true},{text:"D. Creates employment",correct:false}]},
+{question:"Which is a cause of water scarcity?",answers:[{text:"A. Proper water use",correct:false},{text:"B. Depletion of water resources",correct:true},{text:"C. Recycling",correct:false},{text:"D. Tree planting",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Science_JSS3',st.value);localStorage.setItem('Class_Science_JSS3',cl.value);localStorage.setItem('Score_Science_JSS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

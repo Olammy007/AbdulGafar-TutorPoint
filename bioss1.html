@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - SSS1 Biology CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SSS 1 Biology - First Term CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g SSS 1A" value="SSS 1"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">60:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions = [
+{question:"Living things are organisms that?",answers:[{text:"A. Cannot carry out life processes",correct:false},{text:"B. Possess characteristics of life",correct:true},{text:"C. Are made of stones",correct:false},{text:"D. Do not grow",correct:false}]},
+{question:"Which of these is a living thing?",answers:[{text:"A. Rock",correct:false},{text:"B. Water",correct:false},{text:"C. Bacteria",correct:true},{text:"D. Air",correct:false}]},
+{question:"MRS GREN is used to remember?",answers:[{text:"A. Types of rocks",correct:false},{text:"B. Characteristics of living things",correct:true},{text:"C. Parts of a cell",correct:false},{text:"D. Classification of animals",correct:false}]},
+{question:"Movement in higher plants is?",answers:[{text:"A. Movement from place to place",correct:false},{text:"B. Movement of specific body parts in response to stimuli",correct:true},{text:"C. No movement at all",correct:false},{text:"D. Movement of roots only",correct:false}]},
+{question:"Respiration is the process of?",answers:[{text:"A. Taking in food",correct:false},{text:"B. Oxidizing food to release energy",correct:true},{text:"C. Removing waste",correct:false},{text:"D. Giving birth",correct:false}]},
+{question:"Nutrition in autotrophs means they?",answers:[{text:"A. Depend on other organisms",correct:false},{text:"B. Manufacture their own food",correct:true},{text:"C. Eat animals",correct:false},{text:"D. Eat dead matter",correct:false}]},
+{question:"Heterotrophs are organisms that?",answers:[{text:"A. Make their own food",correct:false},{text:"B. Depend on other organisms for food",correct:true},{text:"C. Use sunlight only",correct:false},{text:"D. Do not eat",correct:false}]},
+{question:"Irritability is the ability to?",answers:[{text:"A. Grow taller",correct:false},{text:"B. Perceive and respond to stimuli",correct:true},{text:"C. Produce offspring",correct:false},{text:"D. Remove waste",correct:false}]},
+{question:"Growth is defined as?",answers:[{text:"A. Temporary increase in size",correct:false},{text:"B. Irreversible permanent increase in size and dry mass",correct:true},{text:"C. Decrease in size",correct:false},{text:"D. Movement of organism",correct:false}]},
+{question:"Excretion is?",answers:[{text:"A. Removal of metabolic waste products from the body",correct:true},{text:"B. Taking in food",correct:false},{text:"C. Production of energy",correct:false},{text:"D. Giving birth",correct:false}]},
+{question:"Reproduction ensures?",answers:[{text:"A. Death of species",correct:false},{text:"B. Continuity of species",correct:true},{text:"C. Stoppage of growth",correct:false},{text:"D. Removal of waste",correct:false}]},
+{question:"Competition among living things is struggle for?",answers:[{text:"A. Food, water, light, mates and space",correct:true},{text:"B. Money only",correct:false},{text:"C. Shelter only",correct:false},{text:"D. Oxygen only",correct:false}]},
+{question:"Adaptation is?",answers:[{text:"A. Adjustments to survive in environment",correct:true},{text:"B. Death of organism",correct:false},{text:"C. Eating food",correct:false},{text:"D. Sleeping",correct:false}]},
+{question:"The correct order of organization of life is?",answers:[{text:"A. Organ - Tissue - Cell - System",correct:false},{text:"B. Cell - Tissue - Organ - System",correct:true},{text:"C. System - Organ - Cell - Tissue",correct:false},{text:"D. Tissue - System - Cell - Organ",correct:false}]},
+{question:"A tissue is?",answers:[{text:"A. Group of similar cells performing specific function",correct:true},{text:"B. Single cell",correct:false},{text:"C. Group of organs",correct:false},{text:"D. Whole organism",correct:false}]},
+{question:"An organ is made of?",answers:[{text:"A. One cell only",correct:false},{text:"B. Different tissues working together",correct:true},{text:"C. Only water",correct:false},{text:"D. Only blood",correct:false}]},
+{question:"Classification is?",answers:[{text:"A. Grouping organisms based on shared characteristics",correct:true},{text:"B. Naming rocks",correct:false},{text:"C. Counting animals",correct:false},{text:"D. Killing organisms",correct:false}]},
+{question:"One importance of classification is?",answers:[{text:"A. It makes study difficult",correct:false},{text:"B. It simplifies study of organisms",correct:true},{text:"C. It hides relationships",correct:false},{text:"D. It confuses scientists",correct:false}]},
+{question:"Taxonomy was introduced by?",answers:[{text:"A. Robert Hooke",correct:false},{text:"B. Carolus Linnaeus",correct:true},{text:"C. Rudolf Virchow",correct:false},{text:"D. Theodor Schwann",correct:false}]},
+{question:"The basic unit of classification is?",answers:[{text:"A. Kingdom",correct:false},{text:"B. Genus",correct:false},{text:"C. Species",correct:true},{text:"D. Family",correct:false}]},
+{question:"In binomial nomenclature, the generic name is?",answers:[{text:"A. Written in small letter",correct:false},{text:"B. Capitalized first name representing genus",correct:true},{text:"C. Second name",correct:false},{text:"D. Family name",correct:false}]},
+{question:"Scientific name of human is?",answers:[{text:"A. Panthera leo",correct:false},{text:"B. Zea mays",correct:false},{text:"C. Homo sapiens",correct:true},{text:"D. Homo leo",correct:false}]},
+{question:"Scientific name of lion is?",answers:[{text:"A. Homo sapiens",correct:false},{text:"B. Panthera leo",correct:true},{text:"C. Zea mays",correct:false},{text:"D. Panthera sapiens",correct:false}]},
+{question:"Scientific name of maize is?",answers:[{text:"A. Zea mays",correct:true},{text:"B. Homo sapiens",correct:false},{text:"C. Panthera leo",correct:false},{text:"D. Zea sapiens",correct:false}]},
+{question:"How many kingdoms are in the five kingdom system?",answers:[{text:"A. 3",correct:false},{text:"B. 4",correct:false},{text:"C. 5",correct:true},{text:"D. 7",correct:false}]},
+{question:"Kingdom Monera organisms lack?",answers:[{text:"A. Cell wall",correct:false},{text:"B. True nucleus",correct:true},{text:"C. DNA",correct:false},{text:"D. Ribosomes",correct:false}]},
+{question:"An example of Monera is?",answers:[{text:"A. Mushroom",correct:false},{text:"B. Amoeba",correct:false},{text:"C. Bacteria",correct:true},{text:"D. Moss",correct:false}]},
+{question:"Protista are mostly?",answers:[{text:"A. Terrestrial animals",correct:false},{text:"B. Aquatic unicellular eukaryotes",correct:true},{text:"C. Land plants",correct:false},{text:"D. Fungi",correct:false}]},
+{question:"Euglena shows both plant and animal features because it has?",answers:[{text:"A. Chloroplasts and flagellum",correct:true},{text:"B. Roots and leaves",correct:false},{text:"C. Shell and foot",correct:false},{text:"D. Wings and legs",correct:false}]},
+{question:"Fungi have cell walls made of?",answers:[{text:"A. Cellulose",correct:false},{text:"B. Chitin",correct:true},{text:"C. Protein only",correct:false},{text:"D. Calcium",correct:false}]},
+{question:"An example of fungi is?",answers:[{text:"A. Amoeba",correct:false},{text:"B. Rhizopus",correct:true},{text:"C. Paramecium",correct:false},{text:"D. Hydra",correct:false}]},
+{question:"Plantae are?",answers:[{text:"A. Heterotrophic",correct:false},{text:"B. Photosynthetic multicellular eukaryotes",correct:true},{text:"C. Unicellular prokaryotes",correct:false},{text:"D. Non-green organisms",correct:false}]},
+{question:"Bryophyta are anchored by?",answers:[{text:"A. True roots",correct:false},{text:"B. Rhizoids",correct:true},{text:"C. Taproots",correct:false},{text:"D. Fibrous roots",correct:false}]},
+{question:"Pteridophyta reproduce via?",answers:[{text:"A. Seeds",correct:false},{text:"B. Flowers",correct:false},{text:"C. Spores",correct:true},{text:"D. Fruits",correct:false}]},
+{question:"Gymnosperms have?",answers:[{text:"A. Seeds enclosed in fruits",correct:false},{text:"B. Naked seeds in cones",correct:true},{text:"C. No seeds",correct:false},{text:"D. Flowers",correct:false}]},
+{question:"Monocot plants have?",answers:[{text:"A. Two cotyledons, net venation",correct:false},{text:"B. One cotyledon, parallel venation, fibrous roots",correct:true},{text:"C. Two cotyledons, taproot",correct:false},{text:"D. No cotyledon",correct:false}]},
+{question:"An example of dicot is?",answers:[{text:"A. Maize",correct:false},{text:"B. Rice",correct:false},{text:"C. Beans",correct:true},{text:"D. Palm",correct:false}]},
+{question:"Animalia lack?",answers:[{text:"A. Nucleus",correct:false},{text:"B. Cell walls",correct:true},{text:"C. Movement",correct:false},{text:"D. Multicellularity",correct:false}]},
+{question:"Porifera are also called?",answers:[{text:"A. Flatworms",correct:false},{text:"B. Sponges",correct:true},{text:"C. Roundworms",correct:false},{text:"D. Segmented worms",correct:false}]},
+{question:"Cnidaria possess?",answers:[{text:"A. Jointed legs",correct:false},{text:"B. Stinging cells",correct:true},{text:"C. Shell",correct:false},{text:"D. Tube feet",correct:false}]},
+{question:"An example of Platyhelminthes is?",answers:[{text:"A. Earthworm",correct:false},{text:"B. Tapeworm",correct:true},{text:"C. Ascaris",correct:false},{text:"D. Snail",correct:false}]},
+{question:"Nematoda have?",answers:[{text:"A. Segmented body",correct:false},{text:"B. Cylindrical unsegmented body tapering at both ends",correct:true},{text:"C. Flat body",correct:false},{text:"D. Jointed appendages",correct:false}]},
+{question:"Annelida example is?",answers:[{text:"A. Leech",correct:true},{text:"B. Spider",correct:false},{text:"C. Crab",correct:false},{text:"D. Starfish",correct:false}]},
+{question:"Mollusca are?",answers:[{text:"A. Soft-bodied animals with shell",correct:true},{text:"B. Jointed animals",correct:false},{text:"C. Spiny animals",correct:false},{text:"D. Flatworms",correct:false}]},
+{question:"Arthropoda possess?",answers:[{text:"A. Soft body",correct:false},{text:"B. Jointed appendages and chitinous exoskeleton",correct:true},{text:"C. No legs",correct:false},{text:"D. Spiny skin",correct:false}]},
+{question:"Insecta have how many pairs of legs?",answers:[{text:"A. 2",correct:false},{text:"B. 3",correct:true},{text:"C. 4",correct:false},{text:"D. 5",correct:false}]},
+{question:"Arachnida have?",answers:[{text:"A. 3 pairs of legs, antennae",correct:false},{text:"B. 4 pairs of legs, no antennae",correct:true},{text:"C. 5 pairs of legs",correct:false},{text:"D. 2 pairs of legs",correct:false}]},
+{question:"An example of Crustacea is?",answers:[{text:"A. Spider",correct:false},{text:"B. Crab",correct:true},{text:"C. Cockroach",correct:false},{text:"D. Centipede",correct:false}]},
+{question:"Echinodermata possess?",answers:[{text:"A. Water vascular system and tube feet",correct:true},{text:"B. Jointed legs",correct:false},{text:"C. Shell",correct:false},{text:"D. Wings",correct:false}]},
+{question:"Pisces breathe through?",answers:[{text:"A. Lungs",correct:false},{text:"B. Gills",correct:true},{text:"C. Skin only",correct:false},{text:"D. Trachea",correct:false}]},
+{question:"Amphibia have?",answers:[{text:"A. Dry scaly skin",correct:false},{text:"B. Moist skin without scales",correct:true},{text:"C. Feathers",correct:false},{text:"D. Hair",correct:false}]},
+{question:"Reptilia lay?",answers:[{text:"A. Soft eggs in water",correct:false},{text:"B. Shelled eggs on land",correct:true},{text:"C. Live young",correct:false},{text:"D. No eggs",correct:false}]},
+{question:"Aves are characterized by?",answers:[{text:"A. Hair",correct:false},{text:"B. Feathers and wings",correct:true},{text:"C. Scales only",correct:false},{text:"D. Gills",correct:false}]},
+{question:"Mammalia possess?",answers:[{text:"A. Feathers",correct:false},{text:"B. Mammary glands and hair",correct:true},{text:"C. Gills",correct:false},{text:"D. Scales",correct:false}]},
+{question:"A cell is?",answers:[{text:"A. Basic structural and functional unit of life",correct:true},{text:"B. A tissue",correct:false},{text:"C. An organ",correct:false},{text:"D. A system",correct:false}]},
+{question:"Who is regarded as father of cell?",answers:[{text:"A. Theodor Schwann",correct:false},{text:"B. Robert Hooke",correct:true},{text:"C. Rudolf Virchow",correct:false},{text:"D. Mathias Schleiden",correct:false}]},
+{question:"Who concluded all cells come from pre-existing cells?",answers:[{text:"A. Robert Hooke",correct:false},{text:"B. Rudolf von Virchow",correct:true},{text:"C. Felix Dujardin",correct:false},{text:"D. Mathias Schleiden",correct:false}]},
+{question:"An example of unicellular organism is?",answers:[{text:"A. Volvox",correct:false},{text:"B. Spirogyra",correct:false},{text:"C. Amoeba",correct:true},{text:"D. Human",correct:false}]},
+{question:"Colony example is?",answers:[{text:"A. Amoeba",correct:false},{text:"B. Volvox",correct:true},{text:"C. Spirogyra",correct:false},{text:"D. Paramecium",correct:false}]},
+{question:"Filament example is?",answers:[{text:"A. Volvox",correct:false},{text:"B. Spirogyra",correct:true},{text:"C. Amoeba",correct:false},{text:"D. Chlamydomonas",correct:false}]},
+{question:"Cell membrane function is?",answers:[{text:"A. Controls cell activities",correct:false},{text:"B. Regulates entry and exit of materials",correct:true},{text:"C. Produces energy",correct:false},{text:"D. Photosynthesis",correct:false}]},
+{question:"Cell wall is found in?",answers:[{text:"A. Animal cells only",correct:false},{text:"B. Plant cells only",correct:true},{text:"C. Both",correct:false},{text:"D. None",correct:false}]},
+{question:"Nucleus contains?",answers:[{text:"A. Chlorophyll",correct:false},{text:"B. Genetic material DNA",correct:true},{text:"C. ATP",correct:false},{text:"D. Enzymes only",correct:false}]},
+{question:"Powerhouse of the cell is?",answers:[{text:"A. Ribosome",correct:false},{text:"B. Mitochondrion",correct:true},{text:"C. Nucleus",correct:false},{text:"D. Vacuole",correct:false}]},
+{question:"Chloroplast is site for?",answers:[{text:"A. Respiration",correct:false},{text:"B. Photosynthesis",correct:true},{text:"C. Protein synthesis",correct:false},{text:"D. Digestion",correct:false}]},
+{question:"Ribosomes are sites for?",answers:[{text:"A. Energy production",correct:false},{text:"B. Protein synthesis",correct:true},{text:"C. Storage",correct:false},{text:"D. Cell division",correct:false}]},
+{question:"Golgi apparatus function is?",answers:[{text:"A. Modifies, packages and distributes proteins",correct:true},{text:"B. Produces DNA",correct:false},{text:"C. Photosynthesis",correct:false},{text:"D. Stores water only",correct:false}]},
+{question:"Lysosome contains?",answers:[{text:"A. Chlorophyll",correct:false},{text:"B. Digestive enzymes",correct:true},{text:"C. DNA",correct:false},{text:"D. ATP",correct:false}]},
+{question:"Diffusion is movement from?",answers:[{text:"A. Lower to higher concentration",correct:false},{text:"B. Higher to lower concentration",correct:true},{text:"C. Equal concentration",correct:false},{text:"D. No movement",correct:false}]},
+{question:"High temperature on diffusion?",answers:[{text:"A. Slows diffusion",correct:false},{text:"B. Increases rate of diffusion",correct:true},{text:"C. Stops diffusion",correct:false},{text:"D. No effect",correct:false}]},
+{question:"Osmosis is movement of?",answers:[{text:"A. Solute across membrane",correct:false},{text:"B. Water across semi-permeable membrane",correct:true},{text:"C. Air across membrane",correct:false},{text:"D. Food across membrane",correct:false}]},
+{question:"Hypertonic solution causes?",answers:[{text:"A. Water enters cell",correct:false},{text:"B. Water leaves cell",correct:true},{text:"C. No movement",correct:false},{text:"D. Cell bursts",correct:false}]},
+{question:"Plasmolysis occurs in?",answers:[{text:"A. Red blood cells",correct:false},{text:"B. Plant cells in hypertonic solution",correct:true},{text:"C. Animal cells in hypotonic solution",correct:false},{text:"D. All cells equally",correct:false}]},
+{question:"Haemolysis is?",answers:[{text:"A. Shrinking of plant cell",correct:false},{text:"B. Bursting of red blood cells in hypotonic solution",correct:true},{text:"C. Wilting of plant",correct:false},{text:"D. Division of cell",correct:false}]},
+{question:"Turgidity makes plant?",answers:[{text:"A. Wilt",correct:false},{text:"B. Stand erect",correct:true},{text:"C. Die",correct:false},{text:"D. Shrink",correct:false}]},
+{question:"Active transport requires?",answers:[{text:"A. No energy",correct:false},{text:"B. Energy from respiration",correct:true},{text:"C. Light only",correct:false},{text:"D. Water only",correct:false}]},
+{question:"Active transport moves substances from?",answers:[{text:"A. Higher to lower concentration",correct:false},{text:"B. Lower to higher concentration",correct:true},{text:"C. Equal concentration",correct:false},{text:"D. No direction",correct:false}]},
+{question:"Autotrophic nutrition includes?",answers:[{text:"A. Holozoic",correct:false},{text:"B. Photosynthesis",correct:true},{text:"C. Parasitic",correct:false},{text:"D. Saprophytic",correct:false}]},
+{question:"Chemosynthesis uses energy from?",answers:[{text:"A. Sunlight",correct:false},{text:"B. Chemical oxidation of inorganic compounds",correct:true},{text:"C. Other organisms",correct:false},{text:"D. Dead matter",correct:false}]},
+{question:"Holozoic nutrition example is?",answers:[{text:"A. Mushroom",correct:false},{text:"B. Tapeworm",correct:false},{text:"C. Human",correct:true},{text:"D. Cuscuta",correct:false}]},
+{question:"Saprophytic nutrition is feeding on?",answers:[{text:"A. Living host",correct:false},{text:"B. Dead decaying organic matter",correct:true},{text:"C. Other animals",correct:false},{text:"D. Sunlight",correct:false}]},
+{question:"An example of saprophyte is?",answers:[{text:"A. Human",correct:false},{text:"B. Mushroom",correct:true},{text:"C. Lion",correct:false},{text:"D. Tapeworm",correct:false}]},
+{question:"Mutualism is where?",answers:[{text:"A. One benefits, other harmed",correct:false},{text:"B. Both organisms benefit",correct:true},{text:"C. Both harmed",correct:false},{text:"D. One benefits, other unaffected",correct:false}]},
+{question:"Red blood cell is adapted by?",answers:[{text:"A. Having nucleus",correct:false},{text:"B. Biconcave shape and haemoglobin",correct:true},{text:"C. Having chloroplasts",correct:false},{text:"D. Having flagellum",correct:false}]},
+{question:"Root hair cell is adapted by?",answers:[{text:"A. Long extension and large surface area",correct:true},{text:"B. Many chloroplasts",correct:false},{text:"C. Flagellum",correct:false},{text:"D. Biconcave shape",correct:false}]},
+{question:"Sperm cell is adapted by?",answers:[{text:"A. Many chloroplasts",correct:false},{text:"B. Flagellum and many mitochondria",correct:true},{text:"C. Large vacuole",correct:false},{text:"D. Thick wall",correct:false}]},
+{question:"Cellular respiration releases energy as?",answers:[{text:"A. DNA",correct:false},{text:"B. ATP",correct:true},{text:"C. Glucose",correct:false},{text:"D. Oxygen",correct:false}]},
+{question:"Aerobic respiration equation yields how many ATP?",answers:[{text:"A. 2",correct:false},{text:"B. 38",correct:true},{text:"C. 4",correct:false},{text:"D. 10",correct:false}]},
+{question:"Anaerobic respiration in yeast produces?",answers:[{text:"A. Lactic acid",correct:false},{text:"B. Ethanol + Carbon dioxide",correct:true},{text:"C. Water only",correct:false},{text:"D. Oxygen",correct:false}]},
+{question:"Anaerobic respiration in muscle produces?",answers:[{text:"A. Ethanol",correct:false},{text:"B. Lactic acid",correct:true},{text:"C. Carbon dioxide only",correct:false},{text:"D. Glucose",correct:false}]},
+{question:"Glycolysis occurs in?",answers:[{text:"A. Mitochondria",correct:false},{text:"B. Cytoplasm",correct:true},{text:"C. Nucleus",correct:false},{text:"D. Chloroplast",correct:false}]},
+{question:"Krebs cycle occurs in?",answers:[{text:"A. Cytoplasm",correct:false},{text:"B. Mitochondrial matrix",correct:true},{text:"C. Nucleus",correct:false},{text:"D. Ribosome",correct:false}]},
+{question:"Breathing is?",answers:[{text:"A. Chemical process releasing energy",correct:false},{text:"B. Physical process of taking air in and out of lungs",correct:true},{text:"C. Digestion of food",correct:false},{text:"D. Production of ATP",correct:false}]},
+{question:"Growth basis includes?",answers:[{text:"A. Cell division and enlargement",correct:true},{text:"B. Cell death only",correct:false},{text:"C. Sleeping",correct:false},{text:"D. Eating only",correct:false}]},
+{question:"Mitosis produces?",answers:[{text:"A. Four haploid cells",correct:false},{text:"B. Two genetically identical diploid cells",correct:true},{text:"C. One cell",correct:false},{text:"D. Four diploid cells",correct:false}]},
+{question:"Meiosis produces?",answers:[{text:"A. Two diploid cells",correct:false},{text:"B. Four haploid gametes",correct:true},{text:"C. Two haploid cells",correct:false},{text:"D. One diploid cell",correct:false}]},
+{question:"In mitosis, chromosomes align at?",answers:[{text:"A. Poles",correct:false},{text:"B. Equator during metaphase",correct:true},{text:"C. Nucleus",correct:false},{text:"D. Cytoplasm",correct:false}]},
+{question:"Positive phototaxis example is?",answers:[{text:"A. Euglena moving towards light",correct:true},{text:"B. Mimosa folding leaves",correct:false},{text:"C. Shoot growing to light",correct:false},{text:"D. Root growing to gravity",correct:false}]},
+{question:"Thigmonasty example is?",answers:[{text:"A. Euglena to light",correct:false},{text:"B. Mimosa folding leaves when touched",correct:true},{text:"C. Root to gravity",correct:false},{text:"D. Shoot to light",correct:false}]},
+{question:"Phototropism is?",answers:[{text:"A. Shoot grows toward light",correct:true},{text:"B. Root grows toward gravity",correct:false},{text:"C. Tendril twines",correct:false},{text:"D. Whole organism moves",correct:false}]},
+{question:"Geotropism: root grows?",answers:[{text:"A. Away from gravity",correct:false},{text:"B. Toward gravity",correct:true},{text:"C. Toward light",correct:false},{text:"D. Away from water",correct:false}]},
+{question:"Cyclosis is?",answers:[{text:"A. Movement of whole organism",correct:false},{text:"B. Rotational movement of cytoplasm within cell",correct:true},{text:"C. Division of cell",correct:false},{text:"D. Growth of plant",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Biology_SSS1',st.value);localStorage.setItem('Class_Biology_SSS1',cl.value);localStorage.setItem('Score_Biology_SSS1',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>
