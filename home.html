@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - Home</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+body { min-height: 100vh; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); padding: 12px; color: #fff; }
+
+/* TOP */
+.topbar { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 12px 16px; border-radius: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 46px; height: 46px; border-radius: 13px; background: #FFD700; color: #2d0a4e; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; }
+.logo-text b { display: block; font-size: 16px; line-height: 1.1; }
+.logo-text span { font-size: 10px; opacity: .8; letter-spacing: 1.5px; text-transform: uppercase; }
+.top-btn { background: #FFD700; color: #2d0a4e; border: 0; padding: 9px 16px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none; white-space: nowrap; }
+
+/* HERO */
+.hero { max-width: 980px; margin: 22px auto 16px; text-align: center; }
+.hero-badge { display: inline-block; background: rgba(255,215,0,.15); border: 1px solid rgba(255,215,0,.4); color: #FFD700; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 14px; border-radius: 20px; }
+.hero h1 { margin-top: 12px; font-size: clamp(28px, 7vw, 44px); line-height: 1.1; font-weight: 900; }
+.hero h1 span { color: #FFD700; }
+.hero p { margin: 10px auto 0; max-width: 560px; font-size: 14px; opacity: .85; line-height: 1.6; }
+.hero-btns { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { background: #FFD700; color: #2d0a4e; padding: 12px 22px; border-radius: 25px; font-weight: 800; font-size: 14px; text-decoration: none; }
+.btn-ghost { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: 12px 22px; border-radius: 25px; font-weight: 700; font-size: 14px; text-decoration: none; }
+
+/* STATS */
+.stats { max-width: 980px; margin: 18px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stat { background: #fff; color: #1a1a1a; border-radius: 16px; padding: 14px 10px; text-align: center; }
+.stat b { display: block; font-size: 22px; color: #2d0a4e; }
+.stat span { font-size: 11px; color: #666; }
+
+/* SECTION */
+.wrap { max-width: 980px; margin: 0 auto; }
+.section { margin-top: 22px; }
+.section h2 { font-size: 17px; margin-bottom: 4px; }
+.section p.sub { font-size: 13px; opacity: .75; margin-bottom: 12px; }
+
+/* CLASS GRID */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { background: #fff; color: #1a1a1a; border-radius: 18px; padding: 18px 14px; text-decoration: none; display: block; position: relative; overflow: hidden; }
+.card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--c, #7C3AED); }
+.card:active { transform: scale(.98); }
+.card:hover { transform: translateY(-3px); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: #f2f2f2; }
+.tag { font-size: 10px; font-weight: 800; padding: 5px 9px; border-radius: 20px; }
+.card b { display: block; font-size: 17px; margin-top: 12px; }
+.card p { font-size: 12px; color: #666; line-height: 1.5; margin-top: 4px; }
+.card .go { margin-top: 12px; display: inline-block; background: #2d0a4e; color: #fff; font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 20px; }
+
+/* QUICK LINKS */
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.quick a { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); color: #fff; border-radius: 16px; padding: 16px 10px; text-align: center; text-decoration: none; }
+.quick a div { font-size: 24px; }
+.quick a b { display: block; font-size: 13px; margin-top: 6px; }
+.quick a span { font-size: 11px; opacity: .75; }
+
+/* NOTICE */
+.notice { background: #FFD700; color: #2d0a4e; border-radius: 18px; padding: 18px; margin-top: 22px; display: flex; gap: 12px; align-items: flex-start; }
+.notice-icon { font-size: 26px; }
+.notice b { font-size: 15px; display: block; }
+.notice p { font-size: 13px; line-height: 1.6; margin-top: 4px; }
+
+/* TEACHERS */
+.teachers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.t-card { background: #fff; color: #1a1a1a; border-radius: 16px; padding: 16px; display: flex; gap: 12px; align-items: center; }
+.t-avatar { width: 52px; height: 52px; min-width: 52px; border-radius: 50%; background: #2d0a4e; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+.t-card b { font-size: 14px; display: block; }
+.t-card span { font-size: 12px; color: #666; }
+
+footer { max-width: 980px; margin: 24px auto 10px; text-align: center; font-size: 12px; opacity: .8; line-height: 1.7; }
+footer a { color: #FFD700; text-decoration: none; font-weight: 700; }
+
+/* PHONE */
+@media (max-width: 650px) {
+  body { padding: 10px; }
+  .topbar { padding: 10px 12px; }
+  .logo-mark { width: 38px; height: 38px; font-size: 18px; }
+  .logo-text b { font-size: 14px; }
+  .top-btn { padding: 8px 12px; font-size: 11px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quick { grid-template-columns: repeat(2, 1fr); }
+  .teachers { grid-template-columns: 1fr; }
+  .card { padding: 16px 12px; }
+  .card b { font-size: 15px; }
+}
+@media (max-width: 340px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-mark">A</div>
+    <div class="logo-text"><b>AbdulGafar TutorPoint</b><span>Learn • Pass • Excel</span></div>
+  </div>
+  <a class="top-btn" href="https://wa.me/2348137649542">WhatsApp Us</a>
+</div>
+
+<div class="hero">
+  <span class="hero-badge">✦ WAEC • NECO • BECE • JAMB PREP</span>
+  <h1>Welcome To<br><span>AbdulGafar TutorPoint</span></h1>
+  <p>Your complete learning portal — CBT exams, notes, assignments, results and tutor support for JSS1 to SSS3. Pick your class to start.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#classes">Choose My Class →</a>
+    <a class="btn-ghost" href="students.html">Students' Portal</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>6</b><span>Classes</span></div>
+  <div class="stat"><b>100+</b><span>Subjects & CBTs</span></div>
+  <div class="stat"><b>12</b><span>Students</span></div>
+  <div class="stat"><b>100%</b><span>WAEC Focused</span></div>
+</div>
+
+<div class="wrap">
+
+  <!-- CLASSES -->
+  <div class="section" id="classes">
+    <h2>🎓 Choose Your Class</h2>
+    <p class="sub">Tap your class to see all subjects, CBTs and assignments.</p>
+    <div class="grid">
+      <a class="card" style="--c:#059669" href="name.html"><div class="card-top"><div class="icon">📘</div><span class="tag" style="background:#DCFCE7;color:#166534">JUNIOR</span></div><b>JSS1</b><p>14 Subjects • Foundation class</p><span class="go">Enter JSS1 →</span></a>
+      <a class="card" style="--c:#0284C7" href="name.html"><div class="card-top"><div class="icon">📗</div><span class="tag" style="background:#E0F2FE;color:#075985">JUNIOR</span></div><b>JSS2</b><p>14 Subjects • Intermediate</p><span class="go">Enter JSS2 →</span></a>
+      <a class="card" style="--c:#7C3AED" href="name.html"><div class="card-top"><div class="icon">📙</div><span class="tag" style="background:#EDE9FE;color:#5B21B6">BECE</span></div><b>JSS3</b><p>14 Subjects • BECE Prep</p><span class="go">Enter JSS3 →</span></a>
+      <a class="card" style="--c:#DB2777" href="name.html"><div class="card-top"><div class="icon">📕</div><span class="tag" style="background:#FCE7F3;color:#9D174D">SENIOR</span></div><b>SS1</b><p>19 Subjects • WAEC Foundation</p><span class="go">Enter SS1 →</span></a>
+      <a class="card" style="--c:#EA580C" href="name.html"><div class="card-top"><div class="icon">📔</div><span class="tag" style="background:#FFEDD5;color:#9A3412">SENIOR</span></div><b>SS2</b><p>19 Subjects • WAEC Prep</p><span class="go">Enter SS2 →</span></a>
+      <a class="card" style="--c:#DC2626" href="name.html"><div class="card-top"><div class="icon">📓</div><span class="tag" style="background:#FEE2E2;color:#991B1B">WAEC</span></div><b>SSS3</b><p>19 Subjects • Final Year</p><span class="go">Enter SSS3 →</span></a>
+    </div>
+  </div>
+
+  <!-- QUICK -->
+  <div class="section">
+    <h2>⚡ Quick Access</h2>
+    <p class="sub">Most used pages — one tap away.</p>
+    <div class="quick">
+      <a href="students.html"><div>👨‍🎓</div><b>Students</b><span>Names & Profiles</span></a>
+      <a href="subjects-ss3.html"><div>📝</div><b>CBT Exams</b><span>Practice WAEC CBT</span></a>
+      <a href="https://wa.me/2348137649542"><div>💬</div><b>Ask Tutor</b><span>WhatsApp Support</span></a>
+      <a href="#notice"><div>📢</div><b>Notices</b><span>Latest Updates</span></a>
+    </div>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice" id="notice">
+    <div class="notice-icon">📢</div>
+    <div>
+      <b>Latest Notice — First Term CBT Now Live!</b>
+      <p>All CBTs for JSS1 to SSS3 are now available. Take your CBT, submit, and check your result instantly. Remember: No cheating — practice makes you pass WAEC!</p>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="section">
+    <h2>⭐ Why TutorPoint?</h2>
+    <p class="sub">Built for students who want to pass, not just read.</p>
+    <div class="teachers">
+      <div class="t-card"><div class="t-avatar">✓</div><div><b>WAEC Standard CBTs</b><span>Real exam style, timed, instant result</span></div></div>
+      <div class="t-card"><div class="t-avatar">📚</div><div><b>Notes & Assignments</b><span>Organised by class & subject</span></div></div>
+      <div class="t-card"><div class="t-avatar">🏆</div><div><b>Track Progress</b><span>See scores, position & improvement</span></div></div>
+      <div class="t-card"><div class="t-avatar">💬</div><div><b>Direct Tutor Support</b><span>Chat tutor on WhatsApp anytime</span></div></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 AbdulGafar TutorPoint • Excellence Through Learning<br>
+  <a href="https://wa.me/2348137649542">WhatsApp: +234 813 764 9542</a> • <a href="students.html">Students' Portal</a><br>
+  JSS1 • JSS2 • JSS3 • SS1 • SS2 • SSS3
+</footer>
+
+</body>
+</html>
