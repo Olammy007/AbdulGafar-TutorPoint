@@ -1,70 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-body{
-    min-height: 800px;
-    /*border: 3px solid dark;
-    background: url(bk.jpg);*/
-    background: grey;
-    background-repeat: no-repeat;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSS2 Subjects - AbdulGafar TutorPoint</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+body { min-height: 100vh; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); padding: 12px; color: #fff; }
+
+/* TOP BAR */
+.topbar {
+  max-width: 900px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px); padding: 12px 16px; border-radius: 16px;
 }
-h1{
-    color: white;
-    font: 3em sans-serif;
-    background: purple;
-    border-radius: 10px;
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 44px; height: 44px; border-radius: 12px; background: #FFD700; color: #2d0a4e; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; }
+.logo-text b { display: block; font-size: 15px; line-height: 1.1; }
+.logo-text span { font-size: 10px; opacity: .8; letter-spacing: 1.5px; text-transform: uppercase; }
+.top-badge { background: #FFD700; color: #2d0a4e; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; white-space: nowrap; }
+
+/* HERO */
+.hero { max-width: 900px; margin: 20px auto 16px; text-align: center; }
+.hero h1 { font-size: clamp(24px, 6vw, 36px); line-height: 1.15; font-weight: 800; }
+.hero h1 span { color: #FFD700; }
+.hero p { margin-top: 8px; font-size: 14px; opacity: .85; line-height: 1.5; }
+.search-box { margin: 16px auto 0; max-width: 480px; background: #fff; border-radius: 30px; display: flex; align-items: center; padding: 6px 6px 6px 16px; gap: 8px; }
+.search-box input { flex: 1; border: 0; outline: 0; font-size: 14px; padding: 8px 0; min-width: 0; }
+.search-box button { background: #2d0a4e; color: #fff; border: 0; padding: 10px 18px; border-radius: 20px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.count { margin-top: 12px; font-size: 12px; opacity: .75; }
+
+/* FILTER TABS */
+.tabs { max-width: 900px; margin: 0 auto 14px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.tabs button { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.tabs button.active { background: #FFD700; color: #2d0a4e; border-color: #FFD700; }
+
+/* GRID */
+.grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card {
+  background: #fff; color: #1a1a1a; border-radius: 18px; padding: 18px 12px 16px;
+  text-align: center; text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25); transition: .2s;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
 }
-.box1{
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    align-content: center;
-    background: gold;
-    width: 90%;
-    max-width: 600px;
-    margin: 100px auto 0;
-    border: 6px solid purple; 
-    border-radius: 10px;
-    padding: 30px;
+.card:active { transform: scale(.97); }
+.card:hover { transform: translateY(-3px); }
+.icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.card b { font-size: 14px; line-height: 1.3; }
+.card span { font-size: 11px; color: #666; background: #f2f2f2; padding: 4px 10px; border-radius: 20px; }
+
+/* ICON COLOURS */
+.i1{ background:#E0E7FF } .i2{ background:#FEF3C7 } .i3{ background:#DCFCE7 } .i4{ background:#FCE7F3 }
+.i5{ background:#FFE4E6 } .i6{ background:#E0F2FE } .i7{ background:#FEF9C3 } .i8{ background:#CCFBF1 }
+.i9{ background:#EDE9FE } .i10{ background:#FFEDD5 } .i11{ background:#FCE7F3 } .i12{ background:#DCFCE7 }
+.i13{ background:#E0E7FF } .i14{ background:#FEF3C7 }
+
+footer { max-width: 900px; margin: 22px auto 10px; text-align: center; font-size: 12px; opacity: .8; line-height: 1.6; }
+footer a { color: #FFD700; text-decoration: none; font-weight: 700; }
+
+/* PHONE */
+@media (max-width: 600px) {
+  body { padding: 10px; }
+  .topbar { padding: 10px 12px; }
+  .logo-mark { width: 38px; height: 38px; font-size: 18px; }
+  .logo-text b { font-size: 14px; }
+  .top-badge { display: none; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .card { padding: 16px 8px 14px; }
+  .icon { width: 50px; height: 50px; font-size: 23px; }
+  .card b { font-size: 13px; }
+  .tabs { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .tabs button { white-space: nowrap; }
 }
-.box1 .box{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 150px;
-    width: 150px;
-    background-color: lightgreen;
-    font-weight: bold;
-    font-size: 12pt;
-    border-radius: 20px;
+@media (max-width: 340px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 22px; }
 }
 </style>
 </head>
 <body>
-    <h1 align="center"> AbdulGafar TutorPoint Class Subjects Portal</h1>
-<div class="box1">
-    <div class="box"><a href="digitaljs2.html">DIGITAL TECH</a></div>
-    <div class="box"><a href="mathjs2.html">MATHEMATICS</a></div>
-    <div class="box"><a href="engjs2.html">ENGLISH</a></div>
-    <div class="box"><a href="interscjs2.html">INTER SC</a></div>
-    <div class="box"><a href="cosjs2.html">BEAUTY & COS</a></div>
-    <div class="box"><a href="bstdjs2.html">BUSINESS STUDIES</a></div>
-    <div class="box"><a href="crsjs2.html">CRS</a></div>
-    <div class="box"><a href="irsjs2.html">IRS</a></div>
-    <div class="box"><a href="hisjs2.html">HISTORY</a></div>
-    <div class="box"><a href="civicjs2.html">CITIZENSHIP</a></div>
-    <div class="box"><a href="ccajs2.html">CCA</a></div>
-    <div class="box"><a href="phejs2.html">PHE</a></div>
-    <div class="box"><a href="frejs2.html">FRENCH</a></div>
-    <div class="box"><a href="yorjs2.html">YORUBA</a></div>
 
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-mark">A</div>
+    <div class="logo-text"><b>AbdulGafar TutorPoint</b><span>Class Portal</span></div>
+  </div>
+  <div class="top-badge">JSS2 • 14 Subjects</div>
+</div>
+
+<div class="hero">
+  <h1>JSS2 Class Subjects<br><span>Choose A Subject</span></h1>
+  <p>Tap any subject to open its CBT, notes and assignments for JSS2.</p>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search subject..." onkeyup="filterSubjects()">
+    <button onclick="filterSubjects()">Search</button>
+  </div>
+  <div class="count" id="count">Showing 14 subjects</div>
+</div>
+
+<div class="tabs">
+  <button class="active" onclick="filterCat('all', this)">All</button>
+  <button onclick="filterCat('core', this)">Core</button>
+  <button onclick="filterCat('science', this)">Science</button>
+  <button onclick="filterCat('arts', this)">Arts / Languages</button>
+  <button onclick="filterCat('vocational', this)">Vocational</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <a class="card" data-cat="science" href="digitaljs2.html"><div class="icon i1">💻</div><b>DIGITAL TECH</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="core" href="mathjs2.html"><div class="icon i2">🧮</div><b>MATHEMATICS</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="core" href="engjs2.html"><div class="icon i3">📖</div><b>ENGLISH</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="science" href="interscjs2.html"><div class="icon i4">🔬</div><b>INTER SCIENCE</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="vocational" href="cosjs2.html"><div class="icon i5">💄</div><b>BEAUTY & COS</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="vocational" href="bstdjs2.html"><div class="icon i6">💼</div><b>BUSINESS STUDIES</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="arts" href="crsjs2.html"><div class="icon i7">✝️</div><b>CRS</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="arts" href="irsjs2.html"><div class="icon i8">☪️</div><b>IRS</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="arts" href="hisjs2.html"><div class="icon i9">🏛️</div><b>HISTORY</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="arts" href="civicjs2.html"><div class="icon i10">🇳🇬</div><b>CITIZENSHIP</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="arts" href="ccajs2.html"><div class="icon i11">🎨</div><b>CCA</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="core" href="phejs2.html"><div class="icon i12">⚽</div><b>PHE</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="arts" href="frejs2.html"><div class="icon i13">🇫🇷</div><b>FRENCH</b><span>JSS2 • CBT & Notes →</span></a>
+  <a class="card" data-cat="arts" href="yorjs2.html"><div class="icon i14">🗣️</div><b>YORUBA</b><span>JSS2 • CBT & Notes →</span></a>
 
 </div>
+
+<footer>
+  <a href="index.html">← Back to Students' Portal</a><br>
+  © 2026 AbdulGafar TutorPoint • Excellence Through Learning<br>
+  Need help? <a href="https://wa.me/2348137649542">Chat on WhatsApp</a>
+</footer>
+
+<script>
+function filterSubjects(){
+  let q = document.getElementById('search').value.toLowerCase();
+  let cards = document.querySelectorAll('.card');
+  let shown = 0;
+  cards.forEach(c=>{
+    let name = c.querySelector('b').innerText.toLowerCase();
+    let show = name.includes(q);
+    c.style.display = show ? 'flex' : 'none';
+    if(show) shown++;
+  });
+  document.getElementById('count').innerText = 'Showing ' + shown + ' subject' + (shown!==1?'s':'');
+}
+function filterCat(cat, btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  let cards = document.querySelectorAll('.card');
+  let shown = 0;
+  cards.forEach(c=>{
+    let show = (cat==='all' || c.dataset.cat===cat);
+    c.style.display = show ? 'flex' : 'none';
+    if(show) shown++;
+  });
+  document.getElementById('count').innerText = 'Showing ' + shown + ' subject' + (shown!==1?'s':'');
+  document.getElementById('search').value='';
+}
+</script>
 </body>
 </html>
