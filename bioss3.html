@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS3 Business Studies CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS3 Biology CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS3A" value="SS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">300:00</span></span><span>(<span id="number">0</span> of 50)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions=[
+{question:"Cell is?",answers:[{text:"A. Smallest unit of life",correct:true},{text:"B. Largest unit",correct:false},{text:"C. Tissue",correct:false},{text:"D. Organ",correct:false}]},
+{question:"Organelle for energy production is?",answers:[{text:"A. Nucleus",correct:false},{text:"B. Mitochondrion",correct:true},{text:"C. Ribosome",correct:false},{text:"D. Golgi body",correct:false}]},
+{question:"Photosynthesis takes place in?",answers:[{text:"A. Mitochondrion",correct:false},{text:"B. Chloroplast",correct:true},{text:"C. Nucleus",correct:false},{text:"D. Vacuole",correct:false}]},
+{question:"Photosynthesis equation: 6CO2 + 6H2O ->",answers:[{text:"A. C6H12O6 + 6O2",correct:true},{text:"B. 6O2 + 6H2O",correct:false},{text:"C. C6H12O6 + 6CO2",correct:false},{text:"D. 6CO2 + 6O2",correct:false}]},
+{question:"Respiration equation: C6H12O6 + 6O2 ->",answers:[{text:"A. 6CO2 + 6H2O + Energy",correct:true},{text:"B. 6O2 + Energy",correct:false},{text:"C. 6CO2 + Energy",correct:false},{text:"D. C6H12O6 + Energy",correct:false}]},
+{question:"Aerobic respiration uses?",answers:[{text:"A. No oxygen",correct:false},{text:"B. Oxygen",correct:true},{text:"C. Carbon dioxide",correct:false},{text:"D. Nitrogen",correct:false}]},
+{question:"Anaerobic respiration in yeast produces?",answers:[{text:"A. Lactic acid",correct:false},{text:"B. Alcohol + CO2 + Energy",correct:true},{text:"C. Oxygen",correct:false},{text:"D. Water",correct:false}]},
+{question:"Anaerobic respiration in muscle produces?",answers:[{text:"A. Alcohol",correct:false},{text:"B. Lactic acid + Energy",correct:true},{text:"C. CO2",correct:false},{text:"D. Oxygen",correct:false}]},
+{question:"Enzyme for starch digestion in mouth is?",answers:[{text:"A. Pepsin",correct:false},{text:"B. Ptyalin / Amylase",correct:true},{text:"C. Lipase",correct:false},{text:"D. Trypsin",correct:false}]},
+{question:"Pepsin digests?",answers:[{text:"A. Starch",correct:false},{text:"B. Protein",correct:true},{text:"C. Fat",correct:false},{text:"D. Sugar",correct:false}]},
+{question:"Lipase digests?",answers:[{text:"A. Protein",correct:false},{text:"B. Fat / Lipid",correct:true},{text:"C. Starch",correct:false},{text:"D. Sugar",correct:false}]},
+{question:"Bile is produced by?",answers:[{text:"A. Pancreas",correct:false},{text:"B. Liver",correct:true},{text:"C. Stomach",correct:false},{text:"D. Gall bladder",correct:false}]},
+{question:"Bile is stored in?",answers:[{text:"A. Liver",correct:false},{text:"B. Gall bladder",correct:true},{text:"C. Pancreas",correct:false},{text:"D. Spleen",correct:false}]},
+{question:"Insulin is produced by?",answers:[{text:"A. Liver",correct:false},{text:"B. Pancreas - Islets of Langerhans",correct:true},{text:"C. Thyroid",correct:false},{text:"D. Adrenal",correct:false}]},
+{question:"Insulin controls?",answers:[{text:"A. Blood pressure",correct:false},{text:"B. Blood sugar",correct:true},{text:"C. Growth",correct:false},{text:"D. Metabolism",correct:false}]},
+{question:"Diabetes is due to lack of?",answers:[{text:"A. Thyroxine",correct:false},{text:"B. Insulin",correct:true},{text:"C. Adrenaline",correct:false},{text:"D. Growth hormone",correct:false}]},
+{question:"Goitre is due to lack of?",answers:[{text:"A. Iron",correct:false},{text:"B. Iodine",correct:true},{text:"C. Calcium",correct:false},{text:"D. Vitamin D",correct:false}]},
+{question:"Thyroxine is produced by?",answers:[{text:"A. Pituitary",correct:false},{text:"B. Thyroid gland",correct:true},{text:"C. Pancreas",correct:false},{text:"D. Adrenal",correct:false}]},
+{question:"Adrenaline is produced by?",answers:[{text:"A. Thyroid",correct:false},{text:"B. Adrenal gland",correct:true},{text:"C. Pituitary",correct:false},{text:"D. Pancreas",correct:false}]},
+{question:"Growth hormone is produced by?",answers:[{text:"A. Thyroid",correct:false},{text:"B. Pituitary - master gland",correct:true},{text:"C. Adrenal",correct:false},{text:"D. Pancreas",correct:false}]},
+{question:"The functional unit of kidney is?",answers:[{text:"A. Neuron",correct:false},{text:"B. Nephron",correct:true},{text:"C. Alveolus",correct:false},{text:"D. Glomerulus",correct:false}]},
+{question:"Filtration in kidney occurs in?",answers:[{text:"A. Loop of Henle",correct:false},{text:"B. Glomerulus / Bowman's capsule",correct:true},{text:"C. Collecting duct",correct:false},{text:"D. Ureter",correct:false}]},
+{question:"The functional unit of nervous system is?",answers:[{text:"A. Nephron",correct:false},{text:"B. Neuron",correct:true},{text:"C. Alveolus",correct:false},{text:"D. Axon",correct:false}]},
+{question:"Neuron consists of?",answers:[{text:"A. Dendrites, cell body, axon",correct:true},{text:"B. Nephron only",correct:false},{text:"C. Axon only",correct:false},{text:"D. Dendrites only",correct:false}]},
+{question:"Synapse is?",answers:[{text:"A. Gap between neurons",correct:true},{text:"B. Nerve cell",correct:false},{text:"C. Brain",correct:false},{text:"D. Spinal cord",correct:false}]},
+{question:"The largest part of brain is?",answers:[{text:"A. Cerebellum",correct:false},{text:"B. Cerebrum",correct:true},{text:"C. Medulla",correct:false},{text:"D. Pons",correct:false}]},
+{question:"Cerebellum controls?",answers:[{text:"A. Thinking",correct:false},{text:"B. Balance and coordination",correct:true},{text:"C. Breathing",correct:false},{text:"D. Heartbeat",correct:false}]},
+{question:"Medulla controls?",answers:[{text:"A. Balance",correct:false},{text:"B. Breathing, heartbeat, swallowing - involuntary",correct:true},{text:"C. Thinking",correct:false},{text:"D. Vision",correct:false}]},
+{question:"Reflex action is?",answers:[{text:"A. Slow response",correct:false},{text:"B. Immediate involuntary response",correct:true},{text:"C. Voluntary",correct:false},{text:"D. Thinking",correct:false}]},
+{question:"Example of reflex is?",answers:[{text:"A. Writing",correct:false},{text:"B. Withdrawing hand from hot object",correct:true},{text:"C. Reading",correct:false},{text:"D. Running",correct:false}]},
+{question:"Genotype is?",answers:[{text:"A. Physical appearance",correct:false},{text:"B. Genetic makeup - e.g. AA, AS, SS",correct:true},{text:"C. Blood group",correct:false},{text:"D. Height",correct:false}]},
+{question:"Phenotype is?",answers:[{text:"A. Genetic makeup",correct:false},{text:"B. Physical appearance / observable traits",correct:true},{text:"C. Blood group",correct:false},{text:"D. Genotype",correct:false}]},
+{question:"If AA x AS, probability of SS child is?",answers:[{text:"A. 0%",correct:true},{text:"B. 25%",correct:false},{text:"C. 50%",correct:false},{text:"D. 100%",correct:false}]},
+{question:"If AS x AS, probability of SS is?",answers:[{text:"A. 0%",correct:false},{text:"B. 25%",correct:true},{text:"C. 50%",correct:false},{text:"D. 75%",correct:false}]},
+{question:"Sickle cell is caused by?",answers:[{text:"A. Bacteria",correct:false},{text:"B. Mutation in haemoglobin gene",correct:true},{text:"C. Virus",correct:false},{text:"D. Lack of iron",correct:false}]},
+{question:"Blood group O can donate to?",answers:[{text:"A. O only",correct:false},{text:"B. All groups - universal donor",correct:true},{text:"C. AB only",correct:false},{text:"D. A only",correct:false}]},
+{question:"Blood group AB can receive from?",answers:[{text:"A. O only",correct:false},{text:"B. All groups - universal recipient",correct:true},{text:"C. AB only",correct:false},{text:"D. A only",correct:false}]},
+{question:"Rhesus factor: Rh+ means?",answers:[{text:"A. No antigen",correct:false},{text:"B. Has Rh antigen",correct:true},{text:"C. No blood",correct:false},{text:"D. Has antibody",correct:false}]},
+{question:"Erythroblastosis fetalis is due to?",answers:[{text:"A. Rh incompatibility - Rh- mother, Rh+ baby",correct:true},{text:"B. ABO incompatibility",correct:false},{text:"C. Malaria",correct:false},{text:"D. Anaemia",correct:false}]},
+{question:"Photosynthesis is affected by?",answers:[{text:"A. Light, CO2, temperature, water",correct:true},{text:"B. Light only",correct:false},{text:"C. CO2 only",correct:false},{text:"D. Temperature only",correct:false}]},
+{question:"Transpiration is?",answers:[{text:"A. Loss of water vapour from leaves via stomata",correct:true},{text:"B. Loss of water from roots",correct:false},{text:"C. Absorption of water",correct:false},{text:"D. Photosynthesis",correct:false}]},
+{question:"Stomata are for?",answers:[{text:"A. Photosynthesis only",correct:false},{text:"B. Gas exchange and transpiration",correct:true},{text:"C. Absorption",correct:false},{text:"D. Support",correct:false}]},
+{question:"Pollination is?",answers:[{text:"A. Transfer of pollen from anther to stigma",correct:true},{text:"B. Fusion of gametes",correct:false},{text:"C. Germination",correct:false},{text:"D. Fertilisation",correct:false}]},
+{question:"Fertilisation is?",answers:[{text:"A. Transfer of pollen",correct:false},{text:"B. Fusion of male and female gametes",correct:true},{text:"C. Germination",correct:false},{text:"D. Pollination",correct:false}]},
+{question:"Double fertilisation occurs in?",answers:[{text:"A. Animals",correct:false},{text:"B. Flowering plants",correct:true},{text:"C. Fungi",correct:false},{text:"D. Bacteria",correct:false}]},
+{question:"Placenta is for?",answers:[{text:"A. Digestion",correct:false},{text:"B. Exchange of nutrients, oxygen, waste between mother and foetus",correct:true},{text:"C. Breathing",correct:false},{text:"D. Movement",correct:false}]},
+{question:"Gestation period in human is?",answers:[{text:"A. 6 months",correct:false},{text:"B. 9 months / 280 days",correct:true},{text:"C. 12 months",correct:false},{text:"D. 3 months",correct:false}]},
+{question:"Ecosystem is?",answers:[{text:"A. Community + environment interacting",correct:true},{text:"B. Community only",correct:false},{text:"C. Environment only",correct:false},{text:"D. Population only",correct:false}]},
+{question:"Food chain starts with?",answers:[{text:"A. Consumer",correct:false},{text:"B. Producer - green plant",correct:true},{text:"C. Decomposer",correct:false},{text:"D. Herbivore",correct:false}]},
+{question:"Primary consumer is?",answers:[{text:"A. Producer",correct:false},{text:"B. Herbivore - eats plants",correct:true},{text:"C. Carnivore",correct:false},{text:"D. Decomposer",correct:false}]},
+];
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(30*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Business_JSS3',st.value);localStorage.setItem('Class_Business_JSS3',cl.value);localStorage.setItem('Score_Business_JSS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

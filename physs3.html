@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS3 Business Studies CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS3 Physics CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS3A" value="SS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">300:00</span></span><span>(<span id="number">0</span> of 50)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions=[
+{question:"Dimension of velocity is?",answers:[{text:"A. [LT^-1]",correct:true},{text:"B. [LT^-2]",correct:false},{text:"C. [MLT^-1]",correct:false},{text:"D. [L]",correct:false}]},
+{question:"Dimension of force is?",answers:[{text:"A. [MLT^-1]",correct:false},{text:"B. [MLT^-2]",correct:true},{text:"C. [ML^2T^-2]",correct:false},{text:"D. [LT^-2]",correct:false}]},
+{question:"A body moves with u=10m/s, a=2m/s² for 5s, v =",answers:[{text:"A. 20 m/s",correct:true},{text:"B. 15",correct:false},{text:"C. 30",correct:false},{text:"D. 10",correct:false}]},
+{question:"Using v²=u²+2as, if u=0, a=10, s=20, v =",answers:[{text:"A. 10",correct:false},{text:"B. 20",correct:true},{text:"C. 40",correct:false},{text:"D. 400",correct:false}]},
+{question:"A projectile at 45° has maximum?",answers:[{text:"A. Range",correct:true},{text:"B. Height",correct:false},{text:"C. Time",correct:false},{text:"D. Speed",correct:false}]},
+{question:"Range of projectile R = ?",answers:[{text:"A. u² sin2θ / g",correct:true},{text:"B. u² sinθ / g",correct:false},{text:"C. u² / g",correct:false},{text:"D. u sinθ / g",correct:false}]},
+{question:"Time of flight T = ?",answers:[{text:"A. 2u sinθ / g",correct:true},{text:"B. u sinθ / g",correct:false},{text:"C. 2u / g",correct:false},{text:"D. u² / g",correct:false}]},
+{question:"Maximum height H = ?",answers:[{text:"A. u² sin²θ / 2g",correct:true},{text:"B. u² sinθ / g",correct:false},{text:"C. u² / 2g",correct:false},{text:"D. u sinθ / g",correct:false}]},
+{question:"Centripetal force F =",answers:[{text:"A. mv² / r",correct:true},{text:"B. mv / r",correct:false},{text:"C. mv² r",correct:false},{text:"D. mvr",correct:false}]},
+{question:"Angular velocity ω =",answers:[{text:"A. v/r",correct:true},{text:"B. v r",correct:false},{text:"C. r/v",correct:false},{text:"D. v²/r",correct:false}]},
+{question:"Period T = ?",answers:[{text:"A. 2π / ω",correct:true},{text:"B. ω / 2π",correct:false},{text:"C. 2π ω",correct:false},{text:"D. 1/ω",correct:false}]},
+{question:"Moment of force = ?",answers:[{text:"A. Force x perpendicular distance",correct:true},{text:"B. Force / distance",correct:false},{text:"C. Force + distance",correct:false},{text:"D. Force x time",correct:false}]},
+{question:"Principle of moments: For equilibrium,",answers:[{text:"A. Clockwise moment = Anticlockwise moment",correct:true},{text:"B. Clockwise > Anticlockwise",correct:false},{text:"C. Clockwise < Anticlockwise",correct:false},{text:"D. No moment",correct:false}]},
+{question:"Work done by force 20N moving 5m =",answers:[{text:"A. 4J",correct:false},{text:"B. 100J",correct:true},{text:"C. 25J",correct:false},{text:"D. 15J",correct:false}]},
+{question:"Power of machine doing 200J in 4s =",answers:[{text:"A. 50W",correct:true},{text:"B. 800W",correct:false},{text:"C. 200W",correct:false},{text:"D. 4W",correct:false}]},
+{question:"Efficiency = ?",answers:[{text:"A. Output / Input x 100%",correct:true},{text:"B. Input / Output",correct:false},{text:"C. Output + Input",correct:false},{text:"D. Output - Input",correct:false}]},
+{question:"A machine has MA=3, VR=5, efficiency =",answers:[{text:"A. 60%",correct:true},{text:"B. 15%",correct:false},{text:"C. 150%",correct:false},{text:"D. 8%",correct:false}]},
+{question:"Pressure in liquid P = ?",answers:[{text:"A. hρg",correct:true},{text:"B. hρ / g",correct:false},{text:"C. ρg / h",correct:false},{text:"D. h g",correct:false}]},
+{question:"Archimedes principle: Upthrust =",answers:[{text:"A. Weight of displaced fluid",correct:true},{text:"B. Weight of body",correct:false},{text:"C. Volume of body",correct:false},{text:"D. Density of body",correct:false}]},
+{question:"A body floats if?",answers:[{text:"A. Density of body < density of fluid",correct:true},{text:"B. Density > fluid",correct:false},{text:"C. Weight > upthrust",correct:false},{text:"D. Volume > fluid",correct:false}]},
+{question:"Young's modulus E = ?",answers:[{text:"A. Stress / Strain",correct:true},{text:"B. Strain / Stress",correct:false},{text:"C. Force / Area",correct:false},{text:"D. Extension / Length",correct:false}]},
+{question:"Hooke's Law: F =",answers:[{text:"A. kx",correct:true},{text:"B. k / x",correct:false},{text:"C. x / k",correct:false},{text:"D. k + x",correct:false}]},
+{question:"Heat energy Q = ?",answers:[{text:"A. mcΔθ",correct:true},{text:"B. m / cΔθ",correct:false},{text:"C. mc / Δθ",correct:false},{text:"D. cΔθ",correct:false}]},
+{question:"Specific heat capacity unit is?",answers:[{text:"A. J/kgK",correct:true},{text:"B. J/kg",correct:false},{text:"C. J/K",correct:false},{text:"D. J",correct:false}]},
+{question:"Latent heat Q = ?",answers:[{text:"A. mL",correct:true},{text:"B. mcΔθ",correct:false},{text:"C. m / L",correct:false},{text:"D. L / m",correct:false}]},
+{question:"Boyle's Law: P1V1 =",answers:[{text:"A. P2V2 (at constant T)",correct:true},{text:"B. P2 / V2",correct:false},{text:"C. P2 + V2",correct:false},{text:"D. T2",correct:false}]},
+{question:"Charles' Law: V1/T1 =",answers:[{text:"A. V2/T2 (at constant P)",correct:true},{text:"B. V2 x T2",correct:false},{text:"C. P2 / T2",correct:false},{text:"D. P1V1",correct:false}]},
+{question:"Pressure Law: P1/T1 =",answers:[{text:"A. P2/T2 (at constant V)",correct:true},{text:"B. V2 / T2",correct:false},{text:"C. P2V2",correct:false},{text:"D. V1 / T1",correct:false}]},
+{question:"General gas law: PV/T =",answers:[{text:"A. Constant",correct:true},{text:"B. Zero",correct:false},{text:"C. Variable",correct:false},{text:"D. Pressure",correct:false}]},
+{question:"Wave speed v = ?",answers:[{text:"A. fλ",correct:true},{text:"B. f / λ",correct:false},{text:"C. λ / f",correct:false},{text:"D. f + λ",correct:false}]},
+{question:"If f=50Hz, λ=2m, v =",answers:[{text:"A. 25 m/s",correct:false},{text:"B. 100 m/s",correct:true},{text:"C. 52 m/s",correct:false},{text:"D. 48 m/s",correct:false}]},
+{question:"Period T = 1/f. If f=20Hz, T =",answers:[{text:"A. 0.05s",correct:true},{text:"B. 20s",correct:false},{text:"C. 0.5s",correct:false},{text:"D. 2s",correct:false}]},
+{question:"Sound speed in air approx?",answers:[{text:"A. 340 m/s",correct:true},{text:"B. 1500 m/s",correct:false},{text:"C. 3x10^8",correct:false},{text:"D. 100 m/s",correct:false}]},
+{question:"Echo: distance = ?",answers:[{text:"A. v x t / 2",correct:true},{text:"B. v x t",correct:false},{text:"C. v / t",correct:false},{text:"D. v t / 4",correct:false}]},
+{question:"If echo returns in 2s, v=340, distance =",answers:[{text:"A. 680m",correct:false},{text:"B. 340m",correct:true},{text:"C. 170m",correct:false},{text:"D. 6800m",correct:false}]},
+{question:"Image in plane mirror is?",answers:[{text:"A. Virtual, erect, same size, laterally inverted",correct:true},{text:"B. Real, inverted",correct:false},{text:"C. Real, erect",correct:false},{text:"D. Virtual, inverted",correct:false}]},
+{question:"Magnification m = ?",answers:[{text:"A. Image height / Object height = v/u",correct:true},{text:"B. u / v",correct:false},{text:"C. v + u",correct:false},{text:"D. v - u",correct:false}]},
+{question:"Mirror formula: 1/f =",answers:[{text:"A. 1/v + 1/u",correct:true},{text:"B. 1/v - 1/u",correct:false},{text:"C. 1/u - 1/v",correct:false},{text:"D. v + u",correct:false}]},
+{question:"Critical angle is angle of incidence in denser medium when angle of refraction =",answers:[{text:"A. 90°",correct:true},{text:"B. 0°",correct:false},{text:"C. 45°",correct:false},{text:"D. 60°",correct:false}]},
+{question:"Total internal reflection occurs when?",answers:[{text:"A. Light goes from denser to rarer, angle > critical",correct:true},{text:"B. Light goes rarer to denser",correct:false},{text:"C. Angle < critical",correct:false},{text:"D. No light",correct:false}]},
+{question:"Refractive index n = ?",answers:[{text:"A. sin i / sin r",correct:true},{text:"B. sin r / sin i",correct:false},{text:"C. sin i + sin r",correct:false},{text:"D. sin i x sin r",correct:false}]},
+{question:"If sin i=0.6, sin r=0.4, n =",answers:[{text:"A. 1.5",correct:true},{text:"B. 0.67",correct:false},{text:"C. 2.4",correct:false},{text:"D. 0.24",correct:false}]},
+{question:"Ohm's Law V = IR. If I=2A, R=5Ω, V =",answers:[{text:"A. 2.5V",correct:false},{text:"B. 10V",correct:true},{text:"C. 7V",correct:false},{text:"D. 3V",correct:false}]},
+{question:"Resistors in series: R_total =",answers:[{text:"A. R1+R2",correct:true},{text:"B. 1/R1+1/R2",correct:false},{text:"C. R1 x R2",correct:false},{text:"D. R1 / R2",correct:false}]},
+{question:"Resistors in parallel: 1/R =",answers:[{text:"A. 1/R1 + 1/R2",correct:true},{text:"B. R1+R2",correct:false},{text:"C. R1 x R2",correct:false},{text:"D. R1 - R2",correct:false}]},
+{question:"Two 4Ω in parallel, total =",answers:[{text:"A. 8Ω",correct:false},{text:"B. 2Ω",correct:true},{text:"C. 4Ω",correct:false},{text:"D. 16Ω",correct:false}]},
+{question:"Electric power P = ?",answers:[{text:"A. IV = I²R = V²/R",correct:true},{text:"B. I/V",correct:false},{text:"C. V/I",correct:false},{text:"D. IR",correct:false}]},
+{question:"If V=220V, I=2A, P =",answers:[{text:"A. 110W",correct:false},{text:"B. 440W",correct:true},{text:"C. 220W",correct:false},{text:"D. 222W",correct:false}]},
+{question:"Transformer works on?",answers:[{text:"A. Mutual induction",correct:true},{text:"B. Static induction",correct:false},{text:"C. Conduction",correct:false},{text:"D. Convection",correct:false}]},
+{question:"Transformer equation: Vp/Vs =",answers:[{text:"A. Np/Ns",correct:true},{text:"B. Ns/Np",correct:false},{text:"C. Np+Ns",correct:false},{text:"D. Np-Ns",correct:false}]},
+];
+
+const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Business_JSS3',st.value);localStorage.setItem('Class_Business_JSS3',cl.value);localStorage.setItem('Score_Business_JSS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>
