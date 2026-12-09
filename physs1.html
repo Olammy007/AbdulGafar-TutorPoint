@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS3 Business Studies CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.png" width="60" height="60"> AbdulGafar TutorPoint<br>SS1 Physics CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS3A" value="JSS3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">300:00</span></span><span>(<span id="number">0</span> of 100)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions=[
+{question:"Physics is study of?",answers:[{text:"A. Matter, energy and their interactions",correct:true},{text:"B. Living things",correct:false},{text:"C. Chemicals only",correct:false},{text:"D. Weather only",correct:false}]},
+{question:"SI unit of length is?",answers:[{text:"A. cm",correct:false},{text:"B. metre (m)",correct:true},{text:"C. km",correct:false},{text:"D. inch",correct:false}]},
+{question:"SI unit of mass is?",answers:[{text:"A. gram",correct:false},{text:"B. kilogram (kg)",correct:true},{text:"C. pound",correct:false},{text:"D. tonne",correct:false}]},
+{question:"SI unit of time is?",answers:[{text:"A. minute",correct:false},{text:"B. second (s)",correct:true},{text:"C. hour",correct:false},{text:"D. day",correct:false}]},
+{question:"SI unit of force is?",answers:[{text:"A. Joule",correct:false},{text:"B. Newton (N)",correct:true},{text:"C. Watt",correct:false},{text:"D. Pascal",correct:false}]},
+{question:"SI unit of energy is?",answers:[{text:"A. Watt",correct:false},{text:"B. Joule (J)",correct:true},{text:"C. Newton",correct:false},{text:"D. Volt",correct:false}]},
+{question:"SI unit of power is?",answers:[{text:"A. Joule",correct:false},{text:"B. Watt (W)",correct:true},{text:"C. Newton",correct:false},{text:"D. Ohm",correct:false}]},
+{question:"SI unit of electric current is?",answers:[{text:"A. Volt",correct:false},{text:"B. Ampere (A)",correct:true},{text:"C. Ohm",correct:false},{text:"D. Watt",correct:false}]},
+{question:"SI unit of temperature is?",answers:[{text:"A. °C",correct:false},{text:"B. Kelvin (K)",correct:true},{text:"C. °F",correct:false},{text:"D. Joule",correct:false}]},
+{question:"Speed = ?",answers:[{text:"A. Distance / Time",correct:true},{text:"B. Distance x Time",correct:false},{text:"C. Time / Distance",correct:false},{text:"D. Force x Time",correct:false}]},
+{question:"Velocity is?",answers:[{text:"A. Speed in a given direction",correct:true},{text:"B. Distance only",correct:false},{text:"C. Speed only",correct:false},{text:"D. Acceleration",correct:false}]},
+{question:"Acceleration = ?",answers:[{text:"A. Change in velocity / Time",correct:true},{text:"B. Distance / Time",correct:false},{text:"C. Force / Mass",correct:false},{text:"D. Velocity x Time",correct:false}]},
+{question:"A car travels 100m in 10s, speed =",answers:[{text:"A. 5 m/s",correct:false},{text:"B. 10 m/s",correct:true},{text:"C. 100 m/s",correct:false},{text:"D. 1000 m/s",correct:false}]},
+{question:"Newton's First Law is?",answers:[{text:"A. Law of Inertia - body stays at rest/uniform motion unless acted on",correct:true},{text:"B. F=ma",correct:false},{text:"C. Action-Reaction",correct:false},{text:"D. Gravity",correct:false}]},
+{question:"Newton's Second Law is?",answers:[{text:"A. F=ma",correct:true},{text:"B. Inertia",correct:false},{text:"C. Action-Reaction",correct:false},{text:"D. Gravity",correct:false}]},
+{question:"Newton's Third Law is?",answers:[{text:"A. F=ma",correct:false},{text:"B. Action and Reaction are equal and opposite",correct:true},{text:"C. Inertia",correct:false},{text:"D. Gravity",correct:false}]},
+{question:"Force = ?",answers:[{text:"A. Mass x Acceleration",correct:true},{text:"B. Mass / Acceleration",correct:false},{text:"C. Mass + Acceleration",correct:false},{text:"D. Mass - Acceleration",correct:false}]},
+{question:"If mass=2kg, a=3m/s², Force =",answers:[{text:"A. 5N",correct:false},{text:"B. 6N",correct:true},{text:"C. 1.5N",correct:false},{text:"D. 9N",correct:false}]},
+{question:"Weight = ?",answers:[{text:"A. Mass x Gravity (mg)",correct:true},{text:"B. Mass / Gravity",correct:false},{text:"C. Mass + Gravity",correct:false},{text:"D. Mass x Acceleration",correct:false}]},
+{question:"Weight of 10kg mass (g=10) =",answers:[{text:"A. 10N",correct:false},{text:"B. 100N",correct:true},{text:"C. 1N",correct:false},{text:"D. 1000N",correct:false}]},
+{question:"Work = ?",answers:[{text:"A. Force x Distance",correct:true},{text:"B. Force / Distance",correct:false},{text:"C. Force + Distance",correct:false},{text:"D. Mass x Velocity",correct:false}]},
+{question:"Work done lifting 10N through 2m =",answers:[{text:"A. 5J",correct:false},{text:"B. 20J",correct:true},{text:"C. 12J",correct:false},{text:"D. 8J",correct:false}]},
+{question:"Power = ?",answers:[{text:"A. Work / Time",correct:true},{text:"B. Work x Time",correct:false},{text:"C. Force x Time",correct:false},{text:"D. Energy / Force",correct:false}]},
+{question:"Kinetic Energy = ?",answers:[{text:"A. mgh",correct:false},{text:"B. 1/2 mv²",correct:true},{text:"C. mv",correct:false},{text:"D. ma",correct:false}]},
+{question:"Potential Energy = ?",answers:[{text:"A. 1/2 mv²",correct:false},{text:"B. mgh",correct:true},{text:"C. mv",correct:false},{text:"D. ma",correct:false}]},
+{question:"Energy can be?",answers:[{text:"A. Created",correct:false},{text:"B. Transformed, not created/destroyed - conservation",correct:true},{text:"C. Destroyed",correct:false},{text:"D. Lost",correct:false}]},
+{question:"Momentum = ?",answers:[{text:"A. Mass x Velocity",correct:true},{text:"B. Mass / Velocity",correct:false},{text:"C. Force x Time",correct:false},{text:"D. Mass x Acceleration",correct:false}]},
+{question:"Density = ?",answers:[{text:"A. Mass / Volume",correct:true},{text:"B. Mass x Volume",correct:false},{text:"C. Volume / Mass",correct:false},{text:"D. Mass + Volume",correct:false}]},
+{question:"Density of 100g in 50cm³ =",answers:[{text:"A. 2 g/cm³",correct:true},{text:"B. 5 g/cm³",correct:false},{text:"C. 50 g/cm³",correct:false},{text:"D. 150 g/cm³",correct:false}]},
+{question:"Pressure = ?",answers:[{text:"A. Force / Area",correct:true},{text:"B. Force x Area",correct:false},{text:"C. Force + Area",correct:false},{text:"D. Area / Force",correct:false}]},
+{question:"SI unit of pressure is?",answers:[{text:"A. Newton",correct:false},{text:"B. Pascal (Pa)",correct:true},{text:"C. Joule",correct:false},{text:"D. Watt",correct:false}]},
+{question:"Heat flows from?",answers:[{text:"A. Cold to hot",correct:false},{text:"B. Hot to cold",correct:true},{text:"C. Cold to cold",correct:false},{text:"D. Hot to hot",correct:false}]},
+{question:"Which is a good conductor of heat?",answers:[{text:"A. Wood",correct:false},{text:"B. Metal - copper, aluminium",correct:true},{text:"C. Plastic",correct:false},{text:"D. Rubber",correct:false}]},
+{question:"Which is insulator?",answers:[{text:"A. Copper",correct:false},{text:"B. Wood / plastic / rubber",correct:true},{text:"C. Iron",correct:false},{text:"D. Aluminium",correct:false}]},
+{question:"Temperature is?",answers:[{text:"A. Heat content",correct:false},{text:"B. Measure of hotness / coldness",correct:true},{text:"C. Energy",correct:false},{text:"D. Force",correct:false}]},
+{question:"Thermometer measures?",answers:[{text:"A. Heat",correct:false},{text:"B. Temperature",correct:true},{text:"C. Pressure",correct:false},{text:"D. Force",correct:false}]},
+{question:"Boiling point of water at sea level?",answers:[{text:"A. 0°C",correct:false},{text:"B. 100°C",correct:true},{text:"C. 50°C",correct:false},{text:"D. 37°C",correct:false}]},
+{question:"Freezing point of water?",answers:[{text:"A. 100°C",correct:false},{text:"B. 0°C",correct:true},{text:"C. 50°C",correct:false},{text:"D. -100°C",correct:false}]},
+{question:"Light travels in?",answers:[{text:"A. Straight lines",correct:true},{text:"B. Curves",correct:false},{text:"C. Circles",correct:false},{text:"D. Zigzag",correct:false}]},
+{question:"Speed of light in vacuum is?",answers:[{text:"A. 3 x 10^8 m/s",correct:true},{text:"B. 3 x 10^6 m/s",correct:false},{text:"C. 340 m/s",correct:false},{text:"D. 1500 m/s",correct:false}]},
+{question:"Reflection is?",answers:[{text:"A. Bending of light",correct:false},{text:"B. Bouncing back of light from surface",correct:true},{text:"C. Splitting of light",correct:false},{text:"D. Absorption",correct:false}]},
+{question:"Refraction is?",answers:[{text:"A. Bouncing back",correct:false},{text:"B. Bending of light when passing from one medium to another",correct:true},{text:"C. Splitting",correct:false},{text:"D. Absorption",correct:false}]},
+{question:"Sound travels fastest in?",answers:[{text:"A. Vacuum",correct:false},{text:"B. Solid",correct:true},{text:"C. Gas",correct:false},{text:"D. Liquid",correct:false}]},
+{question:"Sound cannot travel in?",answers:[{text:"A. Solid",correct:false},{text:"B. Vacuum",correct:true},{text:"C. Liquid",correct:false},{text:"D. Gas",correct:false}]},
+{question:"Frequency is measured in?",answers:[{text:"A. Hertz (Hz)",correct:true},{text:"B. Metre",correct:false},{text:"C. Second",correct:false},{text:"D. Newton",correct:false}]},
+{question:"Echo is?",answers:[{text:"A. Reflection of sound",correct:true},{text:"B. Refraction of sound",correct:false},{text:"C. Absorption",correct:false},{text:"D. Transmission",correct:false}]},
+{question:"Ohm's Law: V =",answers:[{text:"A. IR",correct:true},{text:"B. I/R",correct:false},{text:"C. R/I",correct:false},{text:"D. I²R",correct:false}]},
+{question:"If V=12V, R=4Ω, I =",answers:[{text:"A. 48A",correct:false},{text:"B. 3A",correct:true},{text:"C. 16A",correct:false},{text:"D. 8A",correct:false}]},
+{question:"Resistance is measured in?",answers:[{text:"A. Volt",correct:false},{text:"B. Ohm (Ω)",correct:true},{text:"C. Ampere",correct:false},{text:"D. Watt",correct:false}]},
+{question:"A magnet attracts?",answers:[{text:"A. Wood",correct:false},{text:"B. Iron, nickel, cobalt",correct:true},{text:"C. Plastic",correct:false},{text:"D. Rubber",correct:false}]},
+];const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(60*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_Business_JSS3',st.value);localStorage.setItem('Class_Business_JSS3',cl.value);localStorage.setItem('Score_Business_JSS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>

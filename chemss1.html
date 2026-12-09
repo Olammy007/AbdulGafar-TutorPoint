@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdulGafar TutorPoint - JSS3 CCA CBT</title>
+<style>
+* { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+body { background: #f2f2f2; padding: 15px; }
+.app { background: #fff; width: 100%; max-width: 650px; margin: 20px auto; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #001e4d; }
+.app h1 { font-size: 20px; color: #001e4d; font-weight: 700; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #ddd; line-height: 1.4; }
+.app h1 img { vertical-align: middle; border-radius: 50%; }
+.top-form { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.top-form label { font-size: 14px; font-weight: 600; }
+.top-form input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; width: 180px; font-size: 14px; }
+.info { display: flex; justify-content: space-between; flex-wrap: wrap; background: #001e4d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+.quiz { padding: 15px 0; }
+.quiz h2 { font-size: 18px; color: #001e4d; font-weight: 600; line-height: 1.5; min-height: 60px; }
+.btn { background: #fff; color: #222; font-weight: 500; width: 100%; border: 1px solid #ccc; padding: 12px; margin: 8px 0; text-align: left; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+.btn:hover:not([disabled]) { background: #001e4d; color: #fff; }
+.btn:disabled { cursor: not-allowed; opacity: 0.9; }
+#next-btn { background: #001e4d; color: #fff; font-weight: 600; width: 150px; border: 0; padding: 12px; margin: 20px auto 0; border-radius: 8px; cursor: pointer; display: none; }
+.correct { background: #9aeabc !important; color: #000 !important; border-color: #2ecc71 !important; }
+.incorrect { background: #ff9393 !important; color: #000 !important; border-color: #e74c3c !important; }
+.b { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.b button { background: #6c3483; color: white; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+marquee { display: block; margin-top: 20px; padding: 8px; border-radius: 6px; }
+@media (max-width: 480px) { .app { padding: 15px; margin: 10px auto; } .app h1 { font-size: 17px; } .top-form input { width: 100%; } .quiz h2 { font-size: 16px; } .btn { font-size: 14px; } .info { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><img src="logo2.jpg" width="60" height="60">Treasure Corner College<br>JSS 3 CCA - First Term CBT</h1>
+  <div class="top-form"><label>Name: <input type="text" id="st" placeholder="Enter your name"></label><label>Class: <input type="text" id="cl" placeholder="e.g JSS 3A" value="JSS 3"></label></div>
+  <div class="info"><span>Time Left: <span id="demo">20:00</span></span><span>(<span id="number">0</span> of 30)</span></div>
+  <div class="quiz"><h2 id="question">Question goes here</h2><div id="answer-buttons"></div><button id="next-btn">Next</button></div>
+  <div class="b"><button hidden id="clear-btn" onclick="location.reload()">Reset</button><button hidden id="print-btn" onclick="myfunc()">Submit</button></div>
+  <marquee style='color: white; background-color: blue;'>Contact AbdulGafar Tutorpoint @ +2348137649542 for more fantastic Web Designs</marquee>
+</div>
+<script>
+const questions=[
+{question:"Chemistry is study of?",answers:[{text:"A. Living things",correct:false},{text:"B. Matter, its composition, properties and changes",correct:true},{text:"C. Rocks only",correct:false},{text:"D. Weather",correct:false}]},
+{question:"Matter is?",answers:[{text:"A. Anything that has mass and occupies space",correct:true},{text:"B. Anything that is liquid",correct:false},{text:"C. Gas only",correct:false},{text:"D. Solid only",correct:false}]},
+{question:"States of matter are?",answers:[{text:"A. Solid, liquid, gas",correct:true},{text:"B. Solid, liquid only",correct:false},{text:"C. Gas, plasma only",correct:false},{text:"D. Liquid, gas only",correct:false}]},
+{question:"An element is?",answers:[{text:"A. Substance made of one type of atom",correct:true},{text:"B. Mixture of two atoms",correct:false},{text:"C. Compound",correct:false},{text:"D. Mixture",correct:false}]},
+{question:"Symbol for Sodium is?",answers:[{text:"A. S",correct:false},{text:"B. Na",correct:true},{text:"C. So",correct:false},{text:"D. N",correct:false}]},
+{question:"Symbol for Potassium is?",answers:[{text:"A. P",correct:false},{text:"B. K",correct:true},{text:"C. Po",correct:false},{text:"D. Ka",correct:false}]},
+{question:"Symbol for Iron is?",answers:[{text:"A. Ir",correct:false},{text:"B. Fe",correct:true},{text:"C. I",correct:false},{text:"D. In",correct:false}]},
+{question:"Symbol for Calcium is?",answers:[{text:"A. C",correct:false},{text:"B. Ca",correct:true},{text:"C. Cl",correct:false},{text:"D. Cm",correct:false}]},
+{question:"Atomic number is?",answers:[{text:"A. Number of neutrons",correct:false},{text:"B. Number of protons",correct:true},{text:"C. Number of electrons + neutrons",correct:false},{text:"D. Mass",correct:false}]},
+{question:"Mass number is?",answers:[{text:"A. Protons + Neutrons",correct:true},{text:"B. Protons only",correct:false},{text:"C. Electrons only",correct:false},{text:"D. Neutrons only",correct:false}]},
+{question:"An atom with 6 protons, 6 neutrons has mass number?",answers:[{text:"A. 6",correct:false},{text:"B. 12",correct:true},{text:"C. 18",correct:false},{text:"D. 0",correct:false}]},
+{question:"Isotopes are atoms with same?",answers:[{text:"A. Mass number, different protons",correct:false},{text:"B. Protons, different neutrons",correct:true},{text:"C. Neutrons, different protons",correct:false},{text:"D. Electrons only",correct:false}]},
+{question:"Electron configuration of Oxygen (8) is?",answers:[{text:"A. 2,8",correct:false},{text:"B. 2,6",correct:true},{text:"C. 2,4",correct:false},{text:"D. 2,8,1",correct:false}]},
+{question:"Valency of Oxygen is?",answers:[{text:"A. 1",correct:false},{text:"B. 2",correct:true},{text:"C. 3",correct:false},{text:"D. 4",correct:false}]},
+{question:"Valency of Sodium is?",answers:[{text:"A. 1",correct:true},{text:"B. 2",correct:false},{text:"C. 3",correct:false},{text:"D. 0",correct:false}]},
+{question:"Formula for water is?",answers:[{text:"A. CO2",correct:false},{text:"B. H2O",correct:true},{text:"C. O2",correct:false},{text:"D. NaCl",correct:false}]},
+{question:"Formula for Carbon dioxide is?",answers:[{text:"A. CO",correct:false},{text:"B. CO2",correct:true},{text:"C. C2O",correct:false},{text:"D. O2",correct:false}]},
+{question:"Formula for Sodium chloride is?",answers:[{text:"A. NaCl",correct:true},{text:"B. KCl",correct:false},{text:"C. CaCl2",correct:false},{text:"D. Na2O",correct:false}]},
+{question:"A compound is?",answers:[{text:"A. Two or more elements chemically combined",correct:true},{text:"B. Mixture",correct:false},{text:"C. Element",correct:false},{text:"D. Atom",correct:false}]},
+{question:"A mixture is?",answers:[{text:"A. Chemically combined",correct:false},{text:"B. Physically combined, can be separated",correct:true},{text:"C. Compound",correct:false},{text:"D. Element",correct:false}]},
+{question:"Which is a mixture?",answers:[{text:"A. Water",correct:false},{text:"B. Air",correct:true},{text:"C. Salt",correct:false},{text:"D. Sugar",correct:false}]},
+{question:"Filtration separates?",answers:[{text:"A. Solid from liquid - insoluble solid",correct:true},{text:"B. Two liquids",correct:false},{text:"C. Two gases",correct:false},{text:"D. Salt from water",correct:false}]},
+{question:"Evaporation separates?",answers:[{text:"A. Solid from liquid - soluble solid",correct:true},{text:"B. Insoluble solid",correct:false},{text:"C. Two liquids",correct:false},{text:"D. Gases",correct:false}]},
+{question:"Distillation separates?",answers:[{text:"A. Liquids with different boiling points",correct:true},{text:"B. Solids",correct:false},{text:"C. Gases",correct:false},{text:"D. Insoluble solids",correct:false}]},
+{question:"Sublimation is?",answers:[{text:"A. Solid to gas directly - iodine, camphor",correct:true},{text:"B. Liquid to gas",correct:false},{text:"C. Gas to liquid",correct:false},{text:"D. Solid to liquid",correct:false}]},
+{question:"Melting point of ice is?",answers:[{text:"A. 0°C",correct:true},{text:"B. 100°C",correct:false},{text:"C. 50°C",correct:false},{text:"D. -10°C",correct:false}]},
+{question:"Boiling point of water is?",answers:[{text:"A. 0°C",correct:false},{text:"B. 100°C",correct:true},{text:"C. 50°C",correct:false},{text:"D. 200°C",correct:false}]},
+{question:"Which is a physical change?",answers:[{text:"A. Burning",correct:false},{text:"B. Melting ice",correct:true},{text:"C. Rusting",correct:false},{text:"D. Cooking",correct:false}]},
+{question:"Which is a chemical change?",answers:[{text:"A. Melting",correct:false},{text:"B. Rusting of iron",correct:true},{text:"C. Freezing",correct:false},{text:"D. Dissolving salt",correct:false}]},
+{question:"Acid has pH?",answers:[{text:"A. Less than 7",correct:true},{text:"B. Greater than 7",correct:false},{text:"C. Equal 7",correct:false},{text:"D. 14",correct:false}]},
+{question:"Base has pH?",answers:[{text:"A. Less than 7",correct:false},{text:"B. Greater than 7",correct:true},{text:"C. Equal 7",correct:false},{text:"D. 0",correct:false}]},
+{question:"Neutral pH is?",answers:[{text:"A. 0",correct:false},{text:"B. 7",correct:true},{text:"C. 14",correct:false},{text:"D. 1",correct:false}]},
+{question:"Which is an acid?",answers:[{text:"A. NaOH",correct:false},{text:"B. HCl",correct:true},{text:"C. NH3",correct:false},{text:"D. CaO",correct:false}]},
+{question:"Which is a base?",answers:[{text:"A. HCl",correct:false},{text:"B. NaOH",correct:true},{text:"C. H2SO4",correct:false},{text:"D. HNO3",correct:false}]},
+{question:"Acid turns blue litmus?",answers:[{text:"A. Blue",correct:false},{text:"B. Red",correct:true},{text:"C. No change",correct:false},{text:"D. Green",correct:false}]},
+{question:"Base turns red litmus?",answers:[{text:"A. Red",correct:false},{text:"B. Blue",correct:true},{text:"C. No change",correct:false},{text:"D. Green",correct:false}]},
+{question:"Neutralisation: Acid + Base ->",answers:[{text:"A. Salt + Water",correct:true},{text:"B. Salt + Gas",correct:false},{text:"C. Water only",correct:false},{text:"D. Salt only",correct:false}]},
+{question:"Periodic Table has how many groups?",answers:[{text:"A. 7",correct:false},{text:"B. 8",correct:true},{text:"C. 18",correct:false},{text:"D. 10",correct:false}]},
+{question:"Group 1 elements are called?",answers:[{text:"A. Halogens",correct:false},{text:"B. Alkali metals",correct:true},{text:"C. Noble gases",correct:false},{text:"D. Alkaline earth",correct:false}]},
+{question:"Group 7 elements are called?",answers:[{text:"A. Alkali metals",correct:false},{text:"B. Halogens",correct:true},{text:"C. Noble gases",correct:false},{text:"D. Transition",correct:false}]},
+{question:"Group 0 elements are called?",answers:[{text:"A. Halogens",correct:false},{text:"B. Noble gases",correct:true},{text:"C. Alkali metals",correct:false},{text:"D. Transition",correct:false}]},
+{question:"Which is a noble gas?",answers:[{text:"A. Oxygen",correct:false},{text:"B. Argon",correct:true},{text:"C. Chlorine",correct:false},{text:"D. Sodium",correct:false}]},
+{question:"Which is a halogen?",answers:[{text:"A. Sodium",correct:false},{text:"B. Chlorine",correct:true},{text:"C. Argon",correct:false},{text:"D. Calcium",correct:false}]},
+{question:"Mole is unit of?",answers:[{text:"A. Mass",correct:false},{text:"B. Amount of substance",correct:true},{text:"C. Length",correct:false},{text:"D. Time",correct:false}]},
+{question:"Avogadro's number is?",answers:[{text:"A. 6.02 x 10^23",correct:true},{text:"B. 6.02 x 10^22",correct:false},{text:"C. 1.6 x 10^-19",correct:false},{text:"D. 9.11 x 10^-31",correct:false}]},
+{question:"Molar mass of H2O is?",answers:[{text:"A. 16",correct:false},{text:"B. 18g/mol",correct:true},{text:"C. 20",correct:false},{text:"D. 36",correct:false}]},
+{question:"Molar mass of CO2 is?",answers:[{text:"A. 28",correct:false},{text:"B. 44g/mol",correct:true},{text:"C. 32",correct:false},{text:"D. 16",correct:false}]},
+{question:"Oxidation is?",answers:[{text:"A. Gain of oxygen / loss of electrons",correct:true},{text:"B. Loss of oxygen",correct:false},{text:"C. Gain of electrons",correct:false},{text:"D. Loss of hydrogen",correct:false}]},
+{question:"Reduction is?",answers:[{text:"A. Gain of oxygen",correct:false},{text:"B. Loss of oxygen / gain of electrons",correct:true},{text:"C. Loss of electrons",correct:false},{text:"D. Gain of hydrogen only",correct:false}]},
+];const questionElement=document.getElementById("question");const answerButtons=document.getElementById("answer-buttons");const nextButton=document.getElementById("next-btn");const resetButton=document.getElementById("clear-btn");const printButton=document.getElementById("print-btn");const number=document.getElementById("number");const st=document.getElementById("st");const cl=document.getElementById("cl");let currentQuestionIndex=0;let score=0;let countDownDate=Date.now()+(30*60*1000);let x=setInterval(function(){let distance=countDownDate-Date.now();let minutes=Math.floor((distance%(1000*60*60))/(1000*60));let seconds=Math.floor((distance%(1000*60))/1000);document.getElementById("demo").innerHTML=String(minutes).padStart(2,'0')+":"+String(seconds).padStart(2,'0');if(distance<0){clearInterval(x);document.getElementById("demo").innerHTML="EXPIRED";showScore();}},1000);
+function startQuiz(){currentQuestionIndex=0;score=0;nextButton.innerHTML="Next";showQuestion();}
+function showQuestion(){resetState();let q=questions[currentQuestionIndex];questionElement.innerHTML=(currentQuestionIndex+1)+". "+q.question;number.innerHTML=currentQuestionIndex+1;q.answers.forEach(a=>{const b=document.createElement("button");b.innerHTML=a.text;b.classList.add("btn");answerButtons.appendChild(b);if(a.correct)b.dataset.correct="true";b.addEventListener("click",selectAnswer);});}
+function resetState(){nextButton.style.display="none";while(answerButtons.firstChild)answerButtons.removeChild(answerButtons.firstChild);}
+function selectAnswer(e){const s=e.target;const c=s.dataset.correct==="true";if(c){s.classList.add("correct");score++;}else{s.classList.add("incorrect");}Array.from(answerButtons.children).forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");b.disabled=true;});nextButton.style.display="block";}
+function myfunc(){localStorage.setItem('Name_CCA_JSS3',st.value);localStorage.setItem('Class_CCA_JSS3',cl.value);localStorage.setItem('Score_CCA_JSS3',score);alert('Your result has been stored. '+st.value+' scored '+score+' / '+questions.length);}
+function showScore(){resetState();clearInterval(x);questionElement.innerHTML=`Congratulations ${st.value||'Student'}, you scored ${score} out of ${questions.length}!`;nextButton.innerHTML="Next Student";nextButton.style.display="block";resetButton.style.display="block";printButton.style.display="block";}
+function handleNextButton(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)showQuestion();else showScore();}
+nextButton.addEventListener("click",()=>{if(currentQuestionIndex<questions.length)handleNextButton();else startQuiz();});
+startQuiz();
+</script>
+</body>
+</html>
