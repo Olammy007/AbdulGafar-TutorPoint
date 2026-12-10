@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result Sheets - AbdulGafar TutorPoint</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+body { min-height: 100vh; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); padding: 12px; color: #fff; }
+.topbar { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 12px 16px; border-radius: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 42px; height: 42px; border-radius: 12px; background: #FFD700; color: #2d0a4e; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; }
+.logo-text b { display: block; font-size: 15px; line-height: 1.1; }
+.logo-text span { font-size: 10px; opacity: .8; letter-spacing: 1.5px; text-transform: uppercase; }
+.top-btn { background: #FFD700; color: #2d0a4e; border: 0; padding: 9px 16px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.wrap { max-width: 1000px; margin: 16px auto; }
+.hero { text-align: center; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(24px, 6vw, 34px); line-height: 1.15; }
+.hero h1 span { color: #FFD700; }
+.hero p { font-size: 13px; opacity: .8; margin-top: 6px; }
+.controls { background: #fff; color: #1a1a1a; border-radius: 16px; padding: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.controls label { font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px; }
+.controls input, .controls select { padding: 10px 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 13px; width: 100%; min-width: 0; }
+.field { flex: 1 1 140px; }
+.btn { border: 0; padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.btn-add { background: #2d0a4e; color: #fff; }
+.btn-print { background: #FFD700; color: #2d0a4e; }
+.btn-clear { background: #FEE2E2; color: #991B1B; }
+.btn-load { background: #DCFCE7; color: #166534; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.filters button { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.filters button.active { background: #FFD700; color: #2d0a4e; border-color: #FFD700; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.stat { background: #fff; color: #1a1a1a; border-radius: 14px; padding: 14px 10px; text-align: center; }
+.stat b { display: block; font-size: 20px; color: #2d0a4e; }
+.stat span { font-size: 11px; color: #666; }
+.table-box { background: #fff; color: #1a1a1a; border-radius: 16px; overflow: hidden; margin-top: 14px; }
+.table-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 8px; }
+.table-head b { font-size: 15px; }
+.table-head span { font-size: 12px; color: #666; }
+.search { padding: 9px 12px; border: 1px solid #ddd; border-radius: 20px; font-size: 13px; width: 220px; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #2d0a4e; color: #fff; text-align: left; padding: 11px 10px; font-size: 12px; white-space: nowrap; }
+td { padding: 11px 10px; border-bottom: 1px solid #eee; }
+tr:last-child td { border-bottom: 0; }
+.pill { font-size: 11px; padding: 4px 8px; border-radius: 20px; font-weight: 700; white-space: nowrap; }
+.pass { background: #DCFCE7; color: #166534; } .good { background: #FEF3C7; color: #92400E; } .fail { background: #FEE2E2; color: #991B1B; }
+.del { background: #FEE2E2; color: #991B1B; border: 0; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+.empty { padding: 30px 16px; text-align: center; color: #666; font-size: 13px; line-height: 1.6; }
+footer { text-align: center; font-size: 12px; opacity: .8; margin: 18px 0 10px; line-height: 1.6; }
+footer a { color: #FFD700; text-decoration: none; font-weight: 700; }
+
+/* PRINT - Only table prints clean */
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .topbar, .hero, .controls, .filters, .stats, footer, .table-head, .del { display: none !important; }
+  .wrap { max-width: 100%; margin: 0; }
+  .table-box { border-radius: 0; box-shadow: none; }
+  .table-box::before { content: 'AbdulGafar TutorPoint - Result Sheet - First Term'; display: block; font-size: 18px; font-weight: 800; padding: 16px; text-align: center; }
+}
+@media (max-width: 650px) {
+  body { padding: 10px; }
+  .topbar { padding: 10px 12px; }
+  .logo-mark { width: 38px; height: 38px; font-size: 18px; }
+  .top-btn { display: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .controls { padding: 12px; }
+  .field { flex: 1 1 100%; }
+  .table-box { overflow-x: auto; }
+  table { min-width: 620px; }
+  .search { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><div class="logo-mark">A</div><div class="logo-text"><b>AbdulGafar TutorPoint</b><span>Result Sheets</span></div></div>
+  <a class="top-btn" href="index.html">← Home</a>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>📊 Result Sheets<br><span>All Classes • All Subjects</span></h1>
+    <p>Scores from CBTs appear automatically. You can also add results manually, filter, and print.</p>
+  </div>
+
+  <!-- ADD RESULT -->
+  <div class="controls">
+    <div class="field"><label>Student Name</label><input id="fName" placeholder="e.g Olanrewaju"></div>
+    <div class="field"><label>Class</label><select id="fClass"><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SS1</option><option selected>SS2</option><option>SS3</option><option>SSS3</option></select></div>
+    <div class="field"><label>Subject</label><select id="fSubject"><option>Financial Accounting</option><option>Mathematics</option><option>English</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Further Maths</option><option>Economics</option><option>Marketing</option><option>Commerce</option><option>Government</option><option>Literature</option><option>Geography</option><option>History</option><option>PHE</option><option>Computer / GSM</option><option>Digital Tech</option><option>CRS</option><option>IRS</option><option>Yoruba</option><option>French</option></select></div>
+    <div class="field"><label>Score</label><input id="fScore" type="number" min="0" placeholder="e.g 34"></div>
+    <div class="field"><label>Total</label><input id="fTotal" type="number" min="1" value="50"></div>
+    <button class="btn btn-add" onclick="addResult()">+ Add Result</button>
+    <button class="btn btn-load" onclick="loadFromCBT()">↻ Load CBT Scores</button>
+    <button class="btn btn-print" onclick="window.print()">🖨️ Print</button>
+    <button class="btn btn-clear" onclick="clearAll()">Clear All</button>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="active" onclick="setFilter('All', this)">All</button>
+    <button onclick="setFilter('JSS2', this)">JSS2</button>
+    <button onclick="setFilter('JSS3', this)">JSS3</button>
+    <button onclick="setFilter('SS1', this)">SS1</button>
+    <button onclick="setFilter('SS2', this)">SS2</button>
+    <button onclick="setFilter('SS3', this)">SS3</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><span>Total Results</span></div>
+    <div class="stat"><b id="sAvg">0%</b><span>Average</span></div>
+    <div class="stat"><b id="sPass">0</b><span>Passed (≥50%)</span></div>
+    <div class="stat"><b id="sTop">—</b><span>Top Student</span></div>
+  </div>
+
+  <div class="table-box">
+    <div class="table-head"><div><b>Results Table</b><br><span id="countText">Showing 0 results</span></div><input class="search" id="search" placeholder="Search name / subject..." onkeyup="render()"></div>
+    <table>
+      <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Subject</th><th>Score</th><th>%</th><th>Grade</th><th>Date</th><th>Action</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none">No results yet.<br>Take a CBT and click <b>Submit</b> — it will appear here automatically.<br>Or add one manually above.</div>
+  </div>
+</div>
+
+<footer>
+  © 2026 AbdulGafar TutorPoint • <a href="index.html">Home</a> • <a href="students.html">Students</a> • <a href="https://wa.me/2348137649542">WhatsApp Tutor</a>
+</footer>
+
+<script>
+// --- STORAGE ---
+let results = JSON.parse(localStorage.getItem('ATP_RESULTS') || '[]');
+let currentFilter = 'All';
+
+function save() { localStorage.setItem('ATP_RESULTS', JSON.stringify(results)); }
+function gradeOf(p) { if(p>=70) return ['A','pass']; if(p>=60) return ['B','pass']; if(p>=50) return ['C','good']; if(p>=40) return ['D','good']; return ['F','fail']; }
+function gradeText(p) { if(p>=70) return 'A • Excellent'; if(p>=60) return 'B • Very Good'; if(p>=50) return 'C • Good'; if(p>=40) return 'D • Pass'; return 'F • Fail'; }
+
+// --- ADD MANUAL ---
+function addResult() {
+  const name = document.getElementById('fName').value.trim();
+  const cls = document.getElementById('fClass').value;
+  const subj = document.getElementById('fSubject').value;
+  const score = parseInt(document.getElementById('fScore').value);
+  const total = parseInt(document.getElementById('fTotal').value) || 50;
+  if(!name || isNaN(score)) { alert('Enter student name and score'); return; }
+  results.unshift({ name, cls, subj, score, total, date: new Date().toLocaleDateString(), src: 'Manual' });
+  save(); render();
+  document.getElementById('fName').value=''; document.getElementById('fScore').value='';
+}
+
+// --- LOAD FROM YOUR CBTs (they save Name_xxx / Score_xxx) ---
+function loadFromCBT() {
+  const map = [
+    ['Accounting SS2','SS2','Financial Accounting','Name_Accounting_SS2','Score_Accounting_SS2',40],
+    ['Maths SS1','SS1','Mathematics','Name_Maths_SSS1','Score_Maths_SSS1',50],
+    ['Maths SS3','SS3','Mathematics','Name_Maths_SS3','Score_Maths_SS3',50],
+    ['PHE JSS2','JSS2','PHE','Name_PHE_JSS2','Score_PHE_JSS2',100],
+    ['PHE JSS3','JSS3','PHE','Name_PHE_JSS3','Score_PHE_JSS3',100],
+  ];
+  let added = 0;
+  map.forEach(([label, cls, subj, nk, sk, total]) => {
+    const n = localStorage.getItem(nk);
+    const s = localStorage.getItem(sk);
+    if(n && s !== null) {
+      // avoid duplicates
+      const exists = results.some(r => r.name===n && r.subj===subj && r.score==s && r.src==='CBT');
+      if(!exists) { results.unshift({ name: n, cls, subj, score: parseInt(s), total, date: new Date().toLocaleDateString(), src: 'CBT' }); added++; }
+    }
+  });
+  // Also scan ANY Name_* / Score_* saved by CBTs
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k && k.startsWith('Name_') && !map.some(m=>m[3]===k)){
+      const name = localStorage.getItem(k);
+      const scoreKey = k.replace('Name_','Score_');
+      const sc = localStorage.getItem(scoreKey);
+      if(name && sc!==null){
+        const exists = results.some(r=>r.name===name && r.score==sc && r.src==='CBT');
+        if(!exists){ results.unshift({name, cls:'SS1', subj:k.replace('Name_','').replace(/_/g,' '), score:parseInt(sc), total:50, date:new Date().toLocaleDateString(), src:'CBT'}); added++; }
+      }
+    }
+  }
+  save(); render();
+  alert(added ? added + ' CBT result(s) loaded!' : 'No new CBT scores found yet. Take a CBT and click Submit first.');
+}
+
+function clearAll() { if(confirm('Clear ALL results?')) { results=[]; save(); render(); } }
+function delOne(i) { results.splice(i,1); save(); render(); }
+function setFilter(f, btn) { currentFilter=f; document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); render(); }
+
+function render() {
+  const q = (document.getElementById('search').value||'').toLowerCase();
+  let list = results.filter(r => (currentFilter==='All' || r.cls===currentFilter || (currentFilter==='SS3' && r.cls==='SSS3')) && (r.name.toLowerCase().includes(q) || r.subj.toLowerCase().includes(q) || r.cls.toLowerCase().includes(q)));
+  const tb = document.getElementById('tbody');
+  tb.innerHTML = '';
+  list.forEach((r, idx) => {
+    const realIdx = results.indexOf(r);
+    const p = Math.round((r.score / r.total) * 100);
+    const [g, cls] = gradeOf(p);
+    tb.innerHTML += `<tr><td>${idx+1}</td><td><b>${r.name}</b><br><span style="font-size:11px;color:#888">${r.src||''}</span></td><td>${r.cls}</td><td>${r.subj}</td><td><b>${r.score} / ${r.total}</b></td><td>${p}%</td><td><span class="pill ${cls}">${gradeText(p)}</span></td><td>${r.date}</td><td><button class="del" onclick="delOne(${realIdx})">✕</button></td></tr>`;
+  });
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  document.getElementById('countText').innerText = 'Showing ' + list.length + ' result' + (list.length!==1?'s':'');
+  // stats
+  document.getElementById('sTotal').innerText = results.length;
+  const avg = results.length ? Math.round(results.reduce((a,r)=>a+(r.score/r.total*100),0)/results.length) : 0;
+  document.getElementById('sAvg').innerText = avg + '%';
+  document.getElementById('sPass').innerText = results.filter(r=> (r.score/r.total*100)>=50).length;
+  let top = results.length ? [...results].sort((a,b)=>(b.score/b.total)-(a.score/a.total))[0] : null;
+  document.getElementById('sTop').innerText = top ? top.name : '—';
+}
+
+// Demo data on first visit so you see how it looks (delete if you want empty)
+if(results.length===0){
+  results = [
+    {name:'Olanrewaju', cls:'SS2', subj:'Financial Accounting', score:34, total:40, date:new Date().toLocaleDateString(), src:'CBT'},
+    {name:'Delight', cls:'SS2', subj:'Financial Accounting', score:31, total:40, date:new Date().toLocaleDateString(), src:'CBT'},
+    {name:'Desire', cls:'SS1', subj:'Mathematics', score:42, total:50, date:new Date().toLocaleDateString(), src:'CBT'},
+    {name:'Semilore', cls:'JSS3', subj:'PHE', score:78, total:100, date:new Date().toLocaleDateString(), src:'CBT'},
+  ];
+  save();
+}
+render();
+</script>
+</body>
+</html>
