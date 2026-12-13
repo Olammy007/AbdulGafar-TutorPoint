@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>JSS2 Digital Technology CBT</title>
+<style>*{box-sizing:border-box;font-family:Arial,sans-serif}body{background:#eef2f7;margin:0;padding:15px}.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}h1{text-align:center;color:#1a3a5f;font-size:22px}.top{display:flex;justify-content:space-between;background:#1a3a5f;color:#fff;padding:10px 15px;border-radius:8px;font-weight:bold}#qText{font-size:18px;font-weight:bold;margin:20px 0 15px}.opt{display:block;width:100%;text-align:left;padding:12px 15px;margin:8px 0;border:2px solid #ddd;border-radius:8px;cursor:pointer;background:#f9f9f9;font-size:16px}.opt:hover{border-color:#1a3a5f;background:#eaf1ff}.opt.selected{background:#1a3a5f;color:#fff}.btns{display:flex;justify-content:space-between;margin-top:20px}button{padding:11px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}#prevBtn{background:#ccc}#nextBtn{background:#1a3a5f;color:#fff}#submitBtn{background:#28a745;color:#fff;width:100%;margin-top:15px;font-size:17px}#palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.pal{width:36px;height:36px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:#fff}.pal.ans{background:#ffc107}.pal.cur{border:2px solid #1a3a5f}#result{display:none;text-align:center}table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}td,th{border:1px solid #ddd;padding:8px;font-size:14px}.correct{background:#d4edda}.wrong{background:#f8d7da}</style></head>
+<body><div class="container"><h1>JSS2 DIGITAL TECHNOLOGY CBT<br><small>Reshuffled - A / C / D Balanced</small></h1>
+<div id="startDiv" style="text-align:center"><p><b>Name:</b> <input id="stuName" placeholder="Enter your name" style="padding:10px;width:80%;border-radius:8px;border:1px solid #ccc"></p><p><b>Time:</b> 50 Minutes | <b>Questions:</b> 50</p><button onclick="startExam()" style="background:#1a3a5f;color:#fff;width:80%">START EXAM</button></div>
+<div id="examDiv" style="display:none"><div class="top"><span id="qCount"></span><span id="timer">50:00</span></div><div id="qText"></div><div id="opts"></div><div class="btns"><button id="prevBtn" onclick="prevQ()">Previous</button><button id="nextBtn" onclick="nextQ()">Next</button></div><div id="palette"></div><button id="submitBtn" onclick="submitExam()">SUBMIT EXAM</button></div>
+<div id="result"><h2 id="scoreText"></h2><p id="nameText"></p><div id="review"></div><button onclick="location.reload()" style="background:#1a3a5f;color:#fff">RETAKE</button></div></div>
+<script>
+const questions=[
+{q:"What is a computer?",o:["An electronic device that processes data","A type of food","A building","A toy"],a:0},
+{q:"Which is an input device?",o:["Monitor","Printer","Keyboard","Speaker"],a:2},
+{q:"Which is an output device?",o:["Mouse","Scanner","Keyboard","Monitor"],a:3},
+{q:"The brain of the computer is called?",o:["CPU","RAM","Hard Disk","Mouse"],a:0},
+{q:"CPU means?",o:["Computer Personal Unit","Central Power Unit","Central Processing Unit","Control Processing Unit"],a:2},
+{q:"Which is a storage device?",o:["Keyboard","Monitor","Mouse","Flash drive"],a:3},
+{q:"Which is system software?",o:["Windows Operating System","Microsoft Word","WhatsApp","Excel"],a:0},
+{q:"Which is application software?",o:["Windows 10","Linux","Microsoft Word","BIOS"],a:2},
+{q:"The main screen of Windows is called?",o:["Taskbar","Icon","Window","Desktop"],a:3},
+{q:"Which key is used to delete?",o:["Delete","Enter","Shift","Tab"],a:0},
+{q:"Which key creates space between words?",o:["Enter","Backspace","Spacebar","Ctrl"],a:2},
+{q:"To save a document, press?",o:["Ctrl + P","Ctrl + C","Ctrl + X","Ctrl + S"],a:3},
+{q:"To copy, press?",o:["Ctrl + C","Ctrl + X","Ctrl + V","Ctrl + Z"],a:0},
+{q:"To paste, press?",o:["Ctrl + C","Ctrl + A","Ctrl + V","Ctrl + S"],a:2},
+{q:"What is the internet?",o:["A computer game","A type of printer","A school","A global network connecting computers"],a:3},
+{q:"A website address is called?",o:["URL","Email","Password","Folder"],a:0},
+{q:"www means?",o:["World Wide Word","Web Wide World","World Wide Web","World Web Wide"],a:2},
+{q:"Which is a web browser?",o:["Microsoft Word","Paint","Excel","Google Chrome"],a:3},
+{q:"Which is a search engine?",o:["Google","Facebook","WhatsApp","Word"],a:0},
+{q:"Email means?",o:["Electric Mail","Easy Mail","Electronic Mail","Enter Mail"],a:2},
+{q:"Which is a good password?",o:["12345","password","myname","Ada@2026!"],a:3},
+{q:"To stay safe online, you should NOT share your?",o:["Password","Name of school","Favourite colour","Hobby"],a:0},
+{q:"Cyberbullying means?",o:["Playing games","Watching videos","Using internet to hurt others","Sending homework"],a:2},
+{q:"A virus in computer is?",o:["A medicine","A game","A keyboard","A harmful program"],a:3},
+{q:"Antivirus is used to?",o:["Protect computer from viruses","Type documents","Draw pictures","Play music"],a:0},
+{q:"In MS Word, to make text bold press?",o:["Ctrl + I","Ctrl + U","Ctrl + B","Ctrl + S"],a:2},
+{q:"In MS Word, to underline press?",o:["Ctrl + B","Ctrl + I","Ctrl + P","Ctrl + U"],a:3},
+{q:"In MS Word, to make text italic press?",o:["Ctrl + I","Ctrl + B","Ctrl + U","Ctrl + A"],a:0},
+{q:"Which tool is used to change font size?",o:["Paint","Calculator","Font Size box","Speaker"],a:2},
+{q:"The file extension for Word document is?",o:[".xlsx",".pptx",".jpg",".docx"],a:3},
+{q:"The file extension for Excel is?",o:[".xlsx",".docx",".pptx",".mp3"],a:0},
+{q:"MS Excel is used for?",o:["Drawing","Typing letters","Calculations and spreadsheets","Watching films"],a:2},
+{q:"In Excel, columns are named with?",o:["Numbers","Symbols","Colours","Letters"],a:3},
+{q:"In Excel, rows are named with?",o:["Numbers","Letters","Symbols","Pictures"],a:0},
+{q:"A cell is the intersection of?",o:["Mouse and Keyboard","Page and Book","Row and Column","Word and Excel"],a:2},
+{q:"What is data?",o:["Cooked food","Finished answer","A computer","Raw facts and figures"],a:3},
+{q:"Information is?",o:["Processed data","Raw data","A virus","A printer"],a:0},
+{q:"Which is a social media app?",o:["MS Word","Paint","WhatsApp","Calculator"],a:2},
+{q:"Which device is portable?",o:["Desktop","Printer","Projector","Laptop"],a:3},
+{q:"Which part displays pictures?",o:["Monitor","Keyboard","Mouse","CPU"],a:0},
+{q:"RAM means?",o:["Read Access Memory","Run And Move","Random Access Memory","Rapid Access Machine"],a:2},
+{q:"ROM means?",o:["Random Only Memory","Run Only Memory","Read Open Memory","Read Only Memory"],a:3},
+{q:"Which is an example of hardware?",o:["Keyboard","Windows","Word","Antivirus"],a:0},
+{q:"Which is an example of software?",o:["Mouse","Monitor","Microsoft Word","Printer"],a:2},
+{q:"To shut down computer properly, you should?",o:["Pull plug","Press power button hard","Remove battery","Click Start > Shut down"],a:3},
+{q:"The recycle bin is used to?",o:["Store deleted files","Type letters","Play games","Browse internet"],a:0},
+{q:"Which is a good computer habit?",o:["Sitting too close","Eating over keyboard","Taking breaks","Shouting at computer"],a:2},
+{q:"ICT means?",o:["Internet Computer Training","Information Computer Teacher","Internet Communication Tool","Information and Communication Technology"],a:3},
+{q:"A computer network in a small area is called?",o:["LAN","WAN","MAN","Internet"],a:0},
+{q:"What should you do if you see a strange message online?",o:["Click it quickly","Share it","Tell a trusted adult","Reply angrily"],a:2}
+];
+let cur=0,answers=new Array(questions.length).fill(null),timeLeft=50*60,timerInt;
+function startExam(){if(!document.getElementById('stuName').value.trim()){alert('Enter your name');return;}document.getElementById('startDiv').style.display='none';document.getElementById('examDiv').style.display='block';renderQ();renderPalette();timerInt=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timer').textContent=m+":"+(s<10?'0'+s:s);if(timeLeft<=0){clearInterval(timerInt);submitExam();}},1000);}
+function renderQ(){document.getElementById('qCount').textContent=`Question ${cur+1} / ${questions.length}`;document.getElementById('qText').textContent=(cur+1)+". "+questions[cur].q;let labels=['A','B','C','D'],html='';questions[cur].o.forEach((opt,i)=>{html+=`<button class="opt ${answers[cur]===i?'selected':''}" onclick="choose(${i})"><b>${labels[i]}.</b> ${opt}</button>`;});document.getElementById('opts').innerHTML=html;renderPalette();}
+function choose(i){answers[cur]=i;renderQ();}function nextQ(){if(cur<questions.length-1){cur++;renderQ();}}function prevQ(){if(cur>0){cur--;renderQ();}}
+function renderPalette(){let h='';for(let i=0;i<questions.length;i++){h+=`<button class="pal ${answers[i]!==null?'ans':''} ${i===cur?'cur':''}" onclick="cur=${i};renderQ()">${i+1}</button>`;}document.getElementById('palette').innerHTML=h;}
+function submitExam(){clearInterval(timerInt);let score=0,review='<table><tr><th>Q</th><th>Your Answer</th><th>Correct Answer</th><th>Status</th></tr>';let labels=['A','B','C','D'];questions.forEach((qq,i)=>{let c=answers[i]===qq.a;if(c)score++;review+=`<tr class="${c?'correct':'wrong'}"><td>${i+1}</td><td>${answers[i]!==null?labels[answers[i]]+') '+qq.o[answers[i]]:'Not answered'}</td><td>${labels[qq.a]}) ${qq.o[qq.a]}</td><td>${c?'✔ Correct':'✘ Wrong'}</td></tr>`;});review+='</table>';document.getElementById('examDiv').style.display='none';document.getElementById('result').style.display='block';document.getElementById('nameText').textContent='Candidate: '+document.getElementById('stuName').value;document.getElementById('scoreText').textContent=`Score: ${score} / ${questions.length} (${Math.round(score/questions.length*100)}%)`;document.getElementById('review').innerHTML=review;window.scrollTo(0,0);}
+</script></body></html>

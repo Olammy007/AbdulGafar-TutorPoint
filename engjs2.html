@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSS2 English CBT - 50 Questions</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eef2f7;margin:0;padding:15px}
+.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{text-align:center;color:#1a3a5f;font-size:22px}
+.top{display:flex;justify-content:space-between;background:#1a3a5f;color:#fff;padding:10px 15px;border-radius:8px;font-weight:bold}
+#qText{font-size:18px;font-weight:bold;margin:20px 0 15px}
+.opt{display:block;width:100%;text-align:left;padding:12px 15px;margin:8px 0;border:2px solid #ddd;border-radius:8px;cursor:pointer;background:#f9f9f9;font-size:16px}
+.opt:hover{border-color:#1a3a5f;background:#eaf1ff}
+.opt.selected{background:#1a3a5f;color:#fff;border-color:#1a3a5f}
+.btns{display:flex;justify-content:space-between;margin-top:20px}
+button{padding:11px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}
+#prevBtn{background:#ccc}
+#nextBtn{background:#1a3a5f;color:#fff}
+#submitBtn{background:#28a745;color:#fff;width:100%;margin-top:15px;font-size:17px}
+#palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.pal{width:36px;height:36px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:#fff}
+.pal.ans{background:#ffc107}
+.pal.cur{border:2px solid #1a3a5f}
+#result{display:none;text-align:center}
+table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}
+td,th{border:1px solid #ddd;padding:8px;font-size:14px}
+.correct{background:#d4edda}
+.wrong{background:#f8d7da}
+.passage{background:#f1f5ff;padding:15px;border-radius:8px;font-size:15px;line-height:1.6;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>JSS2 ENGLISH LANGUAGE CBT<br><small>Grammar • Comprehension • Vocabulary • Oral English • Writing</small></h1>
+<div id="startDiv" style="text-align:center">
+<p><b>Name:</b> <input id="stuName" placeholder="Enter your name" style="padding:10px;width:80%;border-radius:8px;border:1px solid #ccc"></p>
+<p><b>Time:</b> 50 Minutes &nbsp;|&nbsp; <b>Questions:</b> 50</p>
+<button onclick="startExam()" style="background:#1a3a5f;color:#fff;width:80%">START EXAM</button>
+</div>
+
+<div id="examDiv" style="display:none">
+<div class="top"><span id="qCount">Question 1 / 50</span><span id="timer">50:00</span></div>
+<div id="qBox"><div id="qText"></div><div id="opts"></div></div>
+<div class="btns"><button id="prevBtn" onclick="prevQ()">Previous</button><button id="nextBtn" onclick="nextQ()">Next</button></div>
+<div id="palette"></div>
+<button id="submitBtn" onclick="submitExam()">SUBMIT EXAM</button>
+</div>
+
+<div id="result">
+<h2 id="scoreText"></h2>
+<p id="nameText"></p>
+<div id="review"></div>
+<button onclick="location.reload()" style="background:#1a3a5f;color:#fff">RETAKE</button>
+</div>
+</div>
+
+<script>
+const questions=[
+{q:"Choose the correct noun: The ______ is barking loudly.",o:["dog","run","quickly","happy"],a:0},
+{q:"Which word is a pronoun?",o:["Table","She","Lagos","Book"],a:1},
+{q:"Identify the verb in: Ada sings beautifully.",o:["Ada","Beautifully","Sings","Song"],a:2},
+{q:"Which word is an adjective?",o:["Run","Tall","Quickly","Happiness"],a:1},
+{q:"Choose the correct adverb: He runs ______.",o:["quick","quickly","quickness","quickest"],a:1},
+{q:"Which sentence is in past tense?",o:["She goes to school.","She went to school.","She will go to school.","She is going to school."],a:1},
+{q:"Choose the correct plural of 'baby'.",o:["Babys","Babies","Babyies","Babyes"],a:1},
+{q:"The opposite of 'brave' is ______.",o:["Bold","Fearful","Cowardly","Strong"],a:2},
+{q:"The synonym of 'happy' is ______.",o:["Sad","Joyful","Angry","Tired"],a:1},
+{q:"Choose the correct preposition: The book is ______ the table.",o:["on","go","run","they"],a:0},
+{q:"Which is a conjunction?",o:["And","Happy","Table","Quick"],a:0},
+{q:"Choose the correct article: I saw ______ elephant.",o:["an","a","the","some"],a:0},
+{q:"She ______ to school every day.",o:["go","goes","going","gone"],a:1},
+{q:"They ______ playing football now.",o:["is","are","was","has"],a:1},
+{q:"Choose the correct comparative: This bag is ______ than that one.",o:["big","bigger","biggest","more big"],a:1},
+{q:"Choose the correct superlative: She is the ______ girl in the class.",o:["tall","taller","tallest","more tall"],a:2},
+{q:"Which word is a collective noun?",o:["Crowd","Boy","Water","Rice"],a:0},
+{q:"The past tense of 'write' is ______.",o:["Writed","Wrote","Written","Writing"],a:1},
+{q:"Choose the correct question tag: You are coming, ______?",o:["aren't you","isn't you","don't you","are you"],a:0},
+{q:"Which sentence is correct?",o:["He don't like rice.","He doesn't like rice.","He not like rice.","He no like rice."],a:1},
+{q:"PASSAGE: Mr. Ade is a kind teacher. He teaches English in our school. He comes early every day and helps students who find English difficult. Everyone loves him. (Q21) Who is Mr. Ade?",o:["A teacher","A doctor","A farmer","A driver"],a:0},
+{q:"From the passage, Mr. Ade teaches ______.",o:["Maths","English","Science","History"],a:1},
+{q:"From the passage, Mr. Ade comes to school ______.",o:["Late","Early","At night","Never"],a:1},
+{q:"The word 'kind' in the passage means ______.",o:["Wicked","Good-hearted","Angry","Lazy"],a:1},
+{q:"Everyone loves Mr. Ade because he is ______.",o:["Wicked","Kind and helpful","Lazy","Rude"],a:1},
+{q:"Choose the correct spelling.",o:["Neccessary","Necessary","Necesary","Neccesary"],a:1},
+{q:"Choose the correct spelling.",o:["Enviroment","Environment","Environmet","Enviromentt"],a:1},
+{q:"The feminine of 'boy' is ______.",o:["Man","Girl","Son","Brother"],a:1},
+{q:"The masculine of 'aunt' is ______.",o:["Uncle","Niece","Sister","Mother"],a:0},
+{q:"Choose the word that means the same as 'begin'.",o:["End","Start","Stop","Finish"],a:1},
+{q:"Choose the word opposite to 'early'.",o:["Soon","Late","Quick","First"],a:1},
+{q:"A person who writes books is a/an ______.",o:["Author","Teacher","Farmer","Driver"],a:0},
+{q:"A place where birds are kept is a/an ______.",o:["Stable","Aviary","Kennel","Aquarium"],a:1},
+{q:"Choose the correct form: I have ______ my homework.",o:["do","did","done","doing"],a:2},
+{q:"Choose the correct form: She ______ here since morning.",o:["has been","have been","is been","was been"],a:0},
+{q:"Which is an interrogative sentence?",o:["Go home.","What is your name?","She is beautiful.","Close the door."],a:1},
+{q:"Which is an exclamatory sentence?",o:["What a beautiful day!","She is going home.","Where are you?","Sit down."],a:0},
+{q:"Choose the correct direct speech: He said, 'I am hungry.'",o:["He said he is hungry.","He said that he was hungry.","He said he was hungry.","He says he is hungry."],a:2},
+{q:"The antonym of 'ancient' is ______.",o:["Old","Modern","Past","Long"],a:1},
+{q:"Choose the correct homophone: I can ______ the bell.",o:["hear","here","hair","hare"],a:0},
+{q:"Choose the correct word: The ______ of the story was interesting.",o:["moral","morale","morel","moraly"],a:0},
+{q:"Which word has the /θ/ sound as in 'think'?",o:["This","Thank","That","There"],a:1},
+{q:"Which word has the /ʃ/ sound as in 'ship'?",o:["Sheep","Cheap","School","Chair"],a:0},
+{q:"Choose the correct tense: By next year, I ______ my exams.",o:["will have finished","finish","finished","finishing"],a:0},
+{q:"Identify the subject: The little boy runs fast.",o:["The little boy","Runs","Fast","Little"],a:0},
+{q:"Identify the predicate: The little boy runs fast.",o:["The little boy","Runs fast","Little","Boy"],a:1},
+{q:"Choose the correct sentence with correct punctuation.",o:["mary went to lagos.","Mary went to Lagos.","mary went to Lagos.","Mary went to lagos"],a:1},
+{q:"A formal letter starts with ______.",o:["Dear Sir,","Hi bro,","Hello dear,","Hey"],a:0},
+{q:"Which is a formal greeting in a letter?",o:["Dear Sir,","What's up?","Hi baby,","Yo!"],a:0},
+{q:"Choose the best topic sentence for a composition about 'My School'.",o:["My school is a beautiful place where I learn.","I like rice.","Yesterday I slept.","Football is good."],a:0}
+];
+let cur=0, answers=new Array(questions.length).fill(null), timeLeft=50*60, timerInt;
+function startExam(){
+ if(!document.getElementById('stuName').value.trim()){alert('Enter your name');return;}
+ document.getElementById('startDiv').style.display='none';
+ document.getElementById('examDiv').style.display='block';
+ renderQ(); renderPalette();
+ timerInt=setInterval(()=>{timeLeft--; let m=Math.floor(timeLeft/60), s=timeLeft%60;
+ document.getElementById('timer').textContent=m+":"+(s<10?'0'+s:s);
+ if(timeLeft<=0){clearInterval(timerInt); submitExam();}},1000);
+}
+function renderQ(){
+ document.getElementById('qCount').textContent=`Question ${cur+1} / ${questions.length}`;
+ document.getElementById('qText').textContent=(cur+1)+". "+questions[cur].q;
+ let labels=['A','B','C','D'], html='';
+ questions[cur].o.forEach((opt,i)=>{
+  html+=`<button class="opt ${answers[cur]===i?'selected':''}" onclick="choose(${i})"><b>${labels[i]}.</b> ${opt}</button>`;
+ });
+ document.getElementById('opts').innerHTML=html;
+ renderPalette();
+}
+function choose(i){answers[cur]=i; renderQ();}
+function nextQ(){if(cur<questions.length-1){cur++; renderQ();}}
+function prevQ(){if(cur>0){cur--; renderQ();}}
+function renderPalette(){
+ let h='';
+ for(let i=0;i<questions.length;i++){
+  h+=`<button class="pal ${answers[i]!==null?'ans':''} ${i===cur?'cur':''}" onclick="cur=${i};renderQ()">${i+1}</button>`;
+ }
+ document.getElementById('palette').innerHTML=h;
+}
+function submitExam(){
+ clearInterval(timerInt);
+ let score=0, review='<table><tr><th>Q</th><th>Your Answer</th><th>Correct Answer</th><th>Status</th></tr>';
+ let labels=['A','B','C','D'];
+ questions.forEach((qq,i)=>{
+  let correct = answers[i]===qq.a;
+  if(correct) score++;
+  review+=`<tr class="${correct?'correct':'wrong'}"><td>${i+1}</td><td>${answers[i]!==null?labels[answers[i]]+') '+qq.o[answers[i]]:'Not answered'}</td><td>${labels[qq.a]}) ${qq.o[qq.a]}</td><td>${correct?'✔ Correct':'✘ Wrong'}</td></tr>`;
+ });
+ review+='</table>';
+ document.getElementById('examDiv').style.display='none';
+ document.getElementById('result').style.display='block';
+ document.getElementById('nameText').textContent='Candidate: '+document.getElementById('stuName').value;
+ document.getElementById('scoreText').textContent=`Score: ${score} / ${questions.length}  (${Math.round(score/questions.length*100)}%)`;
+ document.getElementById('review').innerHTML=review;
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

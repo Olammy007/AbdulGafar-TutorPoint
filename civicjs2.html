@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>JSS2 Social Studies CBT</title>
+<style>*{box-sizing:border-box;font-family:Arial,sans-serif}body{background:#eef2f7;margin:0;padding:15px}.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}h1{text-align:center;color:#1a3a5f;font-size:22px}.top{display:flex;justify-content:space-between;background:#1a3a5f;color:#fff;padding:10px 15px;border-radius:8px;font-weight:bold}#qText{font-size:18px;font-weight:bold;margin:20px 0 15px}.opt{display:block;width:100%;text-align:left;padding:12px 15px;margin:8px 0;border:2px solid #ddd;border-radius:8px;cursor:pointer;background:#f9f9f9;font-size:16px}.opt:hover{border-color:#1a3a5f;background:#eaf1ff}.opt.selected{background:#1a3a5f;color:#fff}.btns{display:flex;justify-content:space-between;margin-top:20px}button{padding:11px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}#prevBtn{background:#ccc}#nextBtn{background:#1a3a5f;color:#fff}#submitBtn{background:#28a745;color:#fff;width:100%;margin-top:15px;font-size:17px}#palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.pal{width:36px;height:36px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:#fff}.pal.ans{background:#ffc107}.pal.cur{border:2px solid #1a3a5f}#result{display:none;text-align:center}table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}td,th{border:1px solid #ddd;padding:8px;font-size:14px}.correct{background:#d4edda}.wrong{background:#f8d7da}</style></head>
+<body><div class="container"><h1>JSS2 CITIZENSHIP & SOCIAL STUDIES CBT<br><small>Reshuffled - A / C / D Balanced</small></h1>
+<div id="startDiv" style="text-align:center"><p><b>Name:</b> <input id="stuName" placeholder="Enter your name" style="padding:10px;width:80%;border-radius:8px;border:1px solid #ccc"></p><p><b>Time:</b> 50 Minutes | <b>Questions:</b> 50</p><button onclick="startExam()" style="background:#1a3a5f;color:#fff;width:80%">START EXAM</button></div>
+<div id="examDiv" style="display:none"><div class="top"><span id="qCount"></span><span id="timer">50:00</span></div><div id="qText"></div><div id="opts"></div><div class="btns"><button id="prevBtn" onclick="prevQ()">Previous</button><button id="nextBtn" onclick="nextQ()">Next</button></div><div id="palette"></div><button id="submitBtn" onclick="submitExam()">SUBMIT EXAM</button></div>
+<div id="result"><h2 id="scoreText"></h2><p id="nameText"></p><div id="review"></div><button onclick="location.reload()" style="background:#1a3a5f;color:#fff">RETAKE</button></div></div>
+<script>
+const questions=[
+{q:"Social Studies is the study of?",o:["Man and his environment","Animals only","Plants only","Rocks"],a:0},
+{q:"A family made up of father, mother and children is called?",o:["Extended family","Large family","Nuclear family","Single family"],a:2},
+{q:"Extended family includes?",o:["Father, mother, children","Only friends","Only teachers","Grandparents, uncles, aunts"],a:3},
+{q:"The head of a nuclear family is usually the?",o:["Father","Child","Neighbour","Teacher"],a:0},
+{q:"Which is a function of the family?",o:["Punishing neighbours","Building roads","Providing food and shelter","Making laws"],a:2},
+{q:"Culture means?",o:["Type of food only","Type of clothes only","Dance only","Way of life of people"],a:3},
+{q:"Which is an example of culture?",o:["Language","Money","Car","Phone"],a:0},
+{q:"A citizen is a person who?",o:["Visits a country","Lives in a hotel","Belongs to a country legally","Works in a shop"],a:2},
+{q:"A Nigerian citizen can become citizen by?",o:["Buying a car","Going to school","Watching TV","Birth"],a:3},
+{q:"Which is a duty of a citizen?",o:["Paying tax","Breaking laws","Littering","Disrespecting leaders"],a:0},
+{q:"Which is a right of a citizen?",o:["Right to steal","Right to fight","Right to education","Right to break laws"],a:2},
+{q:"The green colour on Nigerian flag means?",o:["Peace","Blood","Water","Agriculture"],a:3},
+{q:"The white colour on Nigerian flag means?",o:["Peace and unity","War","Hunger","Fear"],a:0},
+{q:"Nigeria gained independence in?",o:["1963","1970","1960","1950"],a:2},
+{q:"The first President of Nigeria was?",o:["Tafawa Balewa","Obasanjo","Buhari","Dr. Nnamdi Azikiwe"],a:3},
+{q:"The capital of Nigeria is?",o:["Abuja","Lagos","Kano","Ibadan"],a:0},
+{q:"How many states are in Nigeria?",o:["30","25","36 + FCT","40"],a:2},
+{q:"The national anthem is sung to show?",o:["Fear","Hunger","Anger","Patriotism"],a:3},
+{q:"A good citizen should?",o:["Obey laws","Break laws","Fight others","Steal"],a:0},
+{q:"Honesty means?",o:["Telling lies","Stealing","Saying the truth","Cheating"],a:2},
+{q:"Which is a value?",o:["Stealing","Lying","Cheating","Respect"],a:3},
+{q:"Respect for elders means?",o:["Greeting and obeying them","Insulting them","Ignoring them","Fighting them"],a:0},
+{q:"The family is important because it?",o:["Teaches stealing","Makes children lazy","Teaches good values","Causes fights"],a:2},
+{q:"Marriage is?",o:["Fight between friends","School meeting","Market day","Union between man and woman"],a:3},
+{q:"Which is a type of marriage in Nigeria?",o:["Christian marriage","School marriage","Office marriage","Market marriage"],a:0},
+{q:"Government is?",o:["A market","A school","People who rule a country","A church"],a:2},
+{q:"The three arms of government are?",o:["Police, Army, Navy","Father, Mother, Child","School, Church, Mosque","Executive, Legislature, Judiciary"],a:3},
+{q:"The Legislature makes?",o:["Laws","Food","Cars","Clothes"],a:0},
+{q:"The Executive does?",o:["Makes laws","Implements laws","Judges cases","Sells goods"],a:1},
+{q:"The Judiciary does?",o:["Makes laws","Cooks food","Interprets laws","Builds houses"],a:2},
+{q:"Democracy means?",o:["Government by one man","Government by animals","No government","Government by the people"],a:3},
+{q:"In democracy, leaders are chosen by?",o:["Election","Fighting","Stealing","Lying"],a:0},
+{q:"Voting age in Nigeria is?",o:["10 years","12 years","18 years","15 years"],a:2},
+{q:"Which is a national symbol?",o:["School bag","Market","Car","Coat of Arms"],a:3},
+{q:"The motto of Nigeria is?",o:["Unity and Faith, Peace and Progress","Love and War","Money and Power","Work and Play"],a:0},
+{q:"Traffic light RED means?",o:["Go","Wait","Stop","Run"],a:2},
+{q:"Traffic light GREEN means?",o:["Stop","Wait","Turn back","Go"],a:3},
+{q:"Traffic light YELLOW means?",o:["Get ready","Go fast","Sleep","Stop forever"],a:0},
+{q:"Which agency controls traffic in Nigeria?",o:["NEMA","EFCC","FRSC","NDLEA"],a:2},
+{q:"Drug abuse means?",o:["Using drugs correctly","Taking vitamins","Drinking water","Misusing drugs"],a:3},
+{q:"One effect of drug abuse is?",o:["Madness","Good health","Success","Happiness"],a:0},
+{q:"A good leader should be?",o:["Corrupt","Selfish","Honest","Wicked"],a:2},
+{q:"Corruption means?",o:["Helping others","Being kind","Obeying laws","Dishonest behaviour for personal gain"],a:3},
+{q:"Which is an effect of corruption?",o:["Poverty","Development","Peace","Progress"],a:0},
+{q:"Conflict means?",o:["Agreement","Peace","Disagreement","Love"],a:2},
+{q:"A peaceful way to solve conflict is?",o:["Fighting","Stealing","Insulting","Dialogue"],a:3},
+{q:"The environment includes?",o:["Land, water, air and living things","Only cars","Only houses","Only phones"],a:0},
+{q:"One way to protect environment is?",o:["Cutting trees","Burning bush","Planting trees","Dumping waste in river"],a:2},
+{q:"A citizen who loves his country is called?",o:["Selfish","Wicked","Lazy","Patriotic"],a:3},
+{q:"The Nigerian currency is?",o:["Naira","Dollar","Pound","Euro"],a:0}
+];
+let cur=0,answers=new Array(questions.length).fill(null),timeLeft=50*60,timerInt;
+function startExam(){if(!document.getElementById('stuName').value.trim()){alert('Enter your name');return;}document.getElementById('startDiv').style.display='none';document.getElementById('examDiv').style.display='block';renderQ();renderPalette();timerInt=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timer').textContent=m+":"+(s<10?'0'+s:s);if(timeLeft<=0){clearInterval(timerInt);submitExam();}},1000);}
+function renderQ(){document.getElementById('qCount').textContent=`Question ${cur+1} / ${questions.length}`;document.getElementById('qText').textContent=(cur+1)+". "+questions[cur].q;let labels=['A','B','C','D'],html='';questions[cur].o.forEach((opt,i)=>{html+=`<button class="opt ${answers[cur]===i?'selected':''}" onclick="choose(${i})"><b>${labels[i]}.</b> ${opt}</button>`;});document.getElementById('opts').innerHTML=html;renderPalette();}
+function choose(i){answers[cur]=i;renderQ();}function nextQ(){if(cur<questions.length-1){cur++;renderQ();}}function prevQ(){if(cur>0){cur--;renderQ();}}
+function renderPalette(){let h='';for(let i=0;i<questions.length;i++){h+=`<button class="pal ${answers[i]!==null?'ans':''} ${i===cur?'cur':''}" onclick="cur=${i};renderQ()">${i+1}</button>`;}document.getElementById('palette').innerHTML=h;}
+function submitExam(){clearInterval(timerInt);let score=0,review='<table><tr><th>Q</th><th>Your Answer</th><th>Correct Answer</th><th>Status</th></tr>';let labels=['A','B','C','D'];questions.forEach((qq,i)=>{let c=answers[i]===qq.a;if(c)score++;review+=`<tr class="${c?'correct':'wrong'}"><td>${i+1}</td><td>${answers[i]!==null?labels[answers[i]]+') '+qq.o[answers[i]]:'Not answered'}</td><td>${labels[qq.a]}) ${qq.o[qq.a]}</td><td>${c?'✔ Correct':'✘ Wrong'}</td></tr>`;});review+='</table>';document.getElementById('examDiv').style.display='none';document.getElementById('result').style.display='block';document.getElementById('nameText').textContent='Candidate: '+document.getElementById('stuName').value;document.getElementById('scoreText').textContent=`Score: ${score} / ${questions.length} (${Math.round(score/questions.length*100)}%)`;document.getElementById('review').innerHTML=review;window.scrollTo(0,0);}
+</script></body></html>

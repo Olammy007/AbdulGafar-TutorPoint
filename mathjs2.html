@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSS2 Mathematics CBT - 50 Questions</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eef2f7;margin:0;padding:15px}
+.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{text-align:center;color:#1a3a5f;font-size:22px}
+.top{display:flex;justify-content:space-between;background:#1a3a5f;color:#fff;padding:10px 15px;border-radius:8px;font-weight:bold}
+#qBox{margin-top:20px}
+#qText{font-size:18px;font-weight:bold;margin-bottom:15px}
+.opt{display:block;width:100%;text-align:left;padding:12px 15px;margin:8px 0;border:2px solid #ddd;border-radius:8px;cursor:pointer;background:#f9f9f9;font-size:16px}
+.opt:hover{border-color:#1a3a5f;background:#eaf1ff}
+.opt.selected{background:#1a3a5f;color:#fff;border-color:#1a3a5f}
+.btns{display:flex;justify-content:space-between;margin-top:20px}
+button{padding:11px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}
+#prevBtn{background:#ccc}
+#nextBtn{background:#1a3a5f;color:#fff}
+#submitBtn{background:#28a745;color:#fff;width:100%;margin-top:15px;font-size:17px}
+#palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.pal{width:36px;height:36px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:#fff}
+.pal.ans{background:#ffc107}
+.pal.cur{border:2px solid #1a3a5f}
+#result{display:none;text-align:center}
+#result h2{color:#28a745}
+table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}
+td,th{border:1px solid #ddd;padding:8px;font-size:14px}
+.correct{background:#d4edda}
+.wrong{background:#f8d7da}
+@media(max-width:500px){#qText{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>JSS2 MATHEMATICS CBT<br><small>Standard Form • Prime Factors • LCM & HCF • Fractions • Approximation</small></h1>
+<div id="startDiv" style="text-align:center">
+<p><b>Name:</b> <input id="stuName" placeholder="Enter your name" style="padding:10px;width:80%;border-radius:8px;border:1px solid #ccc"></p>
+<p><b>Time:</b> 50 Minutes &nbsp;|&nbsp; <b>Questions:</b> 50</p>
+<button onclick="startExam()" style="background:#1a3a5f;color:#fff;width:80%">START EXAM</button>
+</div>
+
+<div id="examDiv" style="display:none">
+<div class="top"><span id="qCount">Question 1 / 50</span><span id="timer">50:00</span></div>
+<div id="qBox"><div id="qText"></div><div id="opts"></div></div>
+<div class="btns"><button id="prevBtn" onclick="prevQ()">Previous</button><button id="nextBtn" onclick="nextQ()">Next</button></div>
+<div id="palette"></div>
+<button id="submitBtn" onclick="submitExam()">SUBMIT EXAM</button>
+</div>
+
+<div id="result">
+<h2 id="scoreText"></h2>
+<p id="nameText"></p>
+<div id="review"></div>
+<button onclick="location.reload()" style="background:#1a3a5f;color:#fff">RETAKE</button>
+</div>
+</div>
+
+<script>
+const questions=[
+{q:"What is standard form of 5,000?",o:["5 × 10³","5 × 10²","50 × 10²","5 × 10⁴"],a:0},
+{q:"Which of these is in correct standard form?",o:["12.5 × 10⁴","0.5 × 10³","6.78 × 10⁵","78 × 10²"],a:2},
+{q:"Express 456,000 in standard form.",o:["45.6 × 10⁴","4.56 × 10⁵","456 × 10³","4.56 × 10⁴"],a:1},
+{q:"Express 78,900,000 in standard form.",o:["7.89 × 10⁷","7.89 × 10⁶","78.9 × 10⁶","7.89 × 10⁸"],a:0},
+{q:"Express 0.005 in standard form.",o:["5 × 10⁻²","0.5 × 10⁻²","5 × 10⁻³","5 × 10³"],a:2},
+{q:"Express 0.000067 in standard form.",o:["6.7 × 10⁻⁴","67 × 10⁻⁶","6.7 × 10⁻⁵","0.67 × 10⁻⁴"],a:2},
+{q:"Convert 3.5 × 10⁴ to ordinary form.",o:["350","3,500","35,000","350,000"],a:2},
+{q:"Convert 6.78 × 10⁶ to ordinary form.",o:["67,800","678,000","6,780,000","67,800,000"],a:2},
+{q:"Convert 3.5 × 10⁻⁴ to ordinary form.",o:["0.0035","0.00035","0.035","0.000035"],a:1},
+{q:"Calculate (2 × 10³) × (3 × 10⁴)",o:["6 × 10⁷","6 × 10¹²","5 × 10⁷","6 × 10⁶"],a:0},
+{q:"Calculate (8 × 10⁵) ÷ (2 × 10²)",o:["4 × 10⁷","4 × 10²","4 × 10³","16 × 10³"],a:2},
+{q:"Calculate (3 × 10⁴) + (5 × 10⁴)",o:["8 × 10⁸","15 × 10⁴","8 × 10⁴","8 × 10⁵"],a:2},
+{q:"Which is a prime number?",o:["21","27","19","25"],a:2},
+{q:"Which is NOT a prime number?",o:["2","3","4","5"],a:2},
+{q:"2 is special because it is the only...",o:["Odd prime","Even prime","Composite","Square number"],a:1},
+{q:"Express 60 as product of prime factors.",o:["2² × 3 × 5","2 × 3 × 5","2³ × 3","2² × 5"],a:0},
+{q:"Express 72 in index form.",o:["2² × 3³","2³ × 3²","2⁴ × 3","2³ × 3"],a:1},
+{q:"Express 144 in index form.",o:["2³ × 3²","2⁴ × 3²","2² × 3³","2⁴ × 3"],a:1},
+{q:"Is 144 a perfect square?",o:["Yes, √144 = 12","No","Yes, √144 = 14","Yes, √144 = 24"],a:0},
+{q:"Find the LCM of 4 and 6.",o:["24","18","12","6"],a:2},
+{q:"Find the LCM of 12 and 18.",o:["18","24","36","72"],a:2},
+{q:"Find the HCF of 12 and 18.",o:["3","12","6","9"],a:2},
+{q:"Find the HCF of 24 and 36.",o:["6","8","12","24"],a:2},
+{q:"If LCM × HCF = a × b, find LCM if a=12, b=18, HCF=6.",o:["36","30","24","18"],a:0},
+{q:"Two bells ring every 12 and 18 mins. If they ring together at 8:00, when next?",o:["8:36 a.m.","8:30 a.m.","9:00 a.m.","8:18 a.m."],a:0},
+{q:"Find √324 using prime factorization.",o:["16","18","14","20"],a:1},
+{q:"Find √576.",o:["22","24","26","28"],a:1},
+{q:"Convert 3/4 to decimal.",o:["0.75","0.34","0.5","0.8"],a:0},
+{q:"Convert 0.75 to fraction in simplest form.",o:["3/4","75/100","1/2","3/5"],a:0},
+{q:"Convert 3/5 to percentage.",o:["60%","35%","50%","30%"],a:0},
+{q:"Convert 75% to fraction.",o:["3/4","7/5","3/5","1/4"],a:0},
+{q:"Express ratio 15 boys : 20 girls in simplest form.",o:["3:4","4:3","15:20","5:4"],a:0},
+{q:"Share ₦550 in ratio 3:2. First share is?",o:["₦330","₦220","₦275","₦300"],a:0},
+{q:"A shirt ₦2,400 with 25% discount. Amount paid?",o:["₦1,800","₦1,200","₦600","₦2,000"],a:0},
+{q:"Trader bought ₦12,000 sold ₦15,000. Profit %?",o:["25%","20%","30%","15%"],a:0},
+{q:"Find simple interest on ₦20,000 at 5% for 3 years.",o:["₦3,000","₦2,000","₦1,000","₦6,000"],a:0},
+{q:"Round 47.6 to nearest whole number.",o:["47","48","50","46"],a:1},
+{q:"Round 45.67 to 1 decimal place.",o:["45.6","45.7","45.8","46.0"],a:1},
+{q:"Round 45.678 to 2 decimal places.",o:["45.67","45.68","45.69","45.60"],a:1},
+{q:"How many significant figures in 0.0045?",o:["4","3","2","1"],a:2},
+{q:"Round 456 to 1 significant figure.",o:["400","450","500","460"],a:2},
+{q:"Round 4,567 to 2 significant figures.",o:["4,500","4,600","4,000","4,570"],a:1},
+{q:"Round 234 to nearest ten.",o:["230","240","200","250"],a:0},
+{q:"Round 2,345 to nearest hundred.",o:["2,300","2,400","2,350","2,000"],a:0},
+{q:"Round 12,345 to nearest thousand.",o:["12,000","13,000","12,300","12,400"],a:0},
+{q:"Estimate 49 × 21 using approximation.",o:["1,000","980","1,029","900"],a:0},
+{q:"A length 45cm correct to nearest cm. Lower bound?",o:["44.5 cm","45.5 cm","44 cm","45 cm"],a:0},
+{q:"Absolute Error = ?",o:["|Actual - Approximate|","Actual + Approximate","Actual ÷ Approximate","Approximate - Actual"],a:0},
+{q:"Convert 9,500,000,000 to standard form.",o:["9.5 × 10⁹","9.5 × 10⁸","95 × 10⁸","9.5 × 10¹⁰"],a:0},
+{q:"Which number cannot be a perfect square because of last digit?",o:["342","144","169","225"],a:0}
+];
+let cur=0, answers=new Array(questions.length).fill(null), timeLeft=50*60, timerInt;
+function startExam(){
+ if(!document.getElementById('stuName').value.trim()){alert('Enter your name');return;}
+ document.getElementById('startDiv').style.display='none';
+ document.getElementById('examDiv').style.display='block';
+ renderQ(); renderPalette();
+ timerInt=setInterval(()=>{timeLeft--; let m=Math.floor(timeLeft/60), s=timeLeft%60;
+ document.getElementById('timer').textContent=m+":"+(s<10?'0'+s:s);
+ if(timeLeft<=0){clearInterval(timerInt); submitExam();}},1000);
+}
+function renderQ(){
+ document.getElementById('qCount').textContent=`Question ${cur+1} / ${questions.length}`;
+ document.getElementById('qText').textContent=(cur+1)+". "+questions[cur].q;
+ let labels=['A','B','C','D'], html='';
+ questions[cur].o.forEach((opt,i)=>{
+  html+=`<button class="opt ${answers[cur]===i?'selected':''}" onclick="choose(${i})"><b>${labels[i]}.</b> ${opt}</button>`;
+ });
+ document.getElementById('opts').innerHTML=html;
+ renderPalette();
+}
+function choose(i){answers[cur]=i; renderQ();}
+function nextQ(){if(cur<questions.length-1){cur++; renderQ();}}
+function prevQ(){if(cur>0){cur--; renderQ();}}
+function renderPalette(){
+ let h='';
+ for(let i=0;i<questions.length;i++){
+  h+=`<button class="pal ${answers[i]!==null?'ans':''} ${i===cur?'cur':''}" onclick="cur=${i};renderQ()">${i+1}</button>`;
+ }
+ document.getElementById('palette').innerHTML=h;
+}
+function submitExam(){
+ clearInterval(timerInt);
+ let score=0, review='<table><tr><th>Q</th><th>Your Answer</th><th>Correct Answer</th><th>Status</th></tr>';
+ let labels=['A','B','C','D'];
+ questions.forEach((qq,i)=>{
+  let correct = answers[i]===qq.a;
+  if(correct) score++;
+  review+=`<tr class="${correct?'correct':'wrong'}"><td>${i+1}</td><td>${answers[i]!==null?labels[answers[i]]+') '+qq.o[answers[i]]:'Not answered'}</td><td>${labels[qq.a]}) ${qq.o[qq.a]}</td><td>${correct?'✔ Correct':'✘ Wrong'}</td></tr>`;
+ });
+ review+='</table>';
+ document.getElementById('examDiv').style.display='none';
+ document.getElementById('result').style.display='block';
+ document.getElementById('nameText').textContent='Candidate: '+document.getElementById('stuName').value;
+ document.getElementById('scoreText').textContent=`Score: ${score} / ${questions.length}  (${Math.round(score/questions.length*100)}%)`;
+ document.getElementById('review').innerHTML=review;
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
