@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSS3 CBT - 50 Questions</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{background:#eef2f7;margin:0;padding:15px}
+.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{text-align:center;color:#1a3a5f;font-size:22px}.top{display:flex;justify-content:space-between;background:#1a3a5f;color:#fff;padding:12px 15px;border-radius:8px;font-weight:bold;position:sticky;top:10px}
+#qText{font-size:18px;font-weight:bold;margin:20px 0 15px;line-height:1.5}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:15px;margin:10px 0;border:2px solid #ddd;border-radius:12px;cursor:pointer;background:#f9f9f9;font-size:16px;min-height:58px}
+.opt:hover{border-color:#1a3a5f;background:#eaf1ff}.opt.selected{background:#1a3a5f;color:#fff;border-color:#1a3a5f}
+.badge{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#111}
+.opt.selected .badge{background:#fff;color:#1a3a5f}
+.btns{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+button{padding:13px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}
+#prevBtn{background:#ccc;flex:1}#nextBtn{background:#1a3a5f;color:#fff;flex:1}
+#submitBtn{background:#28a745;color:#fff;width:100%;margin-top:15px;font-size:17px;padding:16px}
+#palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.pal{width:38px;height:38px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:#fff;padding:0}
+.pal.ans{background:#ffc107}.pal.cur{border:3px solid #1a3a5f}
+#result{display:none;text-align:center}table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}
+td,th{border:1px solid #ddd;padding:8px;font-size:14px}.correct{background:#d4edda}.wrong{background:#f8d7da}
+input,select{padding:13px;width:100%;border-radius:8px;border:2px solid #ccc;font-size:16px;margin:6px 0}
+</style></head><body><div class="container">
+<h1 id="mainTitle">SSS3 CBT<br><small>Geography • Government • Visual Arts • Literature • Commerce</small></h1>
+<div id="startDiv" style="text-align:center">
+<p><b>Name:</b><input id="stuName" placeholder="Enter your full name"></p>
+<p><b>Subject:</b><select id="subject">
+<option>Geography</option><option>Government</option><option>Visual Arts</option><option>Literature</option><option>Commerce</option>
+</select></p>
+<p><b>Time:</b> 45 Minutes | <b>Questions:</b> 50</p>
+<button onclick="startExam()" style="background:#1a3a5f;color:#fff;width:100%;padding:16px">START EXAM</button>
+</div>
+<div id="examDiv" style="display:none">
+<div class="top"><span id="qCount"></span><span id="timer">45:00</span></div>
+<div id="qText"></div><div id="opts"></div>
+<div class="btns"><button id="prevBtn" onclick="prevQ()">Previous</button><button id="nextBtn" onclick="nextQ()">Next</button></div>
+<div id="palette"></div>
+<button id="submitBtn" onclick="submitExam()">SUBMIT EXAM & SEND PDF</button>
+</div>
+<div id="result"><h2 id="scoreText"></h2><p id="nameText"></p><p id="sendStatus"></p><div id="review"></div>
+<button onclick="location.reload()" style="background:#1a3a5f;color:#fff;width:100%">RETAKE / ANOTHER SUBJECT</button></div>
+</div>
+<script>
+const BANK={
+"Geography":[
+{q:"The outermost solid layer of the earth is called",o:["Crust","Mantle","Core","Asthenosphere"],a:0},
+{q:"Scale 1:50,000 means 1cm on map represents",o:["50,000cm on ground","50cm","500cm","5cm"],a:0},
+{q:"Which is an igneous rock?",o:["Granite","Sandstone","Limestone","Shale"],a:0},
+{q:"Instrument to measure wind speed is",o:["Anemometer","Barometer","Thermometer","Rain gauge"],a:0},
+{q:"Lines joining places of equal temperature are",o:["Isotherms","Isobars","Contours","Isohyets"],a:0},
+{q:"Earth interior heat causes",o:["Volcanism","Erosion","Weathering","Deposition"],a:0},
+{q:"Climate with convectional rainfall all year is",o:["Equatorial","Desert","Mediterranean","Monsoon"],a:0},
+{q:"Longest river in Africa is",o:["Nile","Niger","Congo","Zambezi"],a:0},
+{q:"Wind erosion is most severe in",o:["Desert","Forest","Swamp","Grassland"],a:0},
+{q:"Breaking down rocks in situ is",o:["Weathering","Erosion","Mass wasting","Deposition"],a:0},
+{q:"Which is sedimentary rock?",o:["Sandstone","Basalt","Marble","Granite"],a:0},
+{q:"Longitude 0 degrees is",o:["Greenwich Meridian","Equator","Tropic of Cancer","Date Line"],a:0},
+{q:"Major export of Nigeria in 1960 was",o:["Cocoa","Petroleum","Groundnut","Palm oil"],a:0},
+{q:"Steep sided valley by river erosion is",o:["Gorge","Delta","Meander","Flood plain"],a:0},
+{q:"Map showing height is",o:["Contour map","Political map","Vegetation map","Rainfall map"],a:0},
+{q:"Rural to urban movement is",o:["Rural-urban migration","Emigration","Immigration","Transhumance"],a:0},
+{q:"Which is renewable?",o:["Solar energy","Coal","Petroleum","Iron ore"],a:0},
+{q:"Ozone layer is in",o:["Stratosphere","Troposphere","Mesosphere","Exosphere"],a:0},
+{q:"Seasons are caused by",o:["Revolution of earth","Rotation","Moon","Solar flare"],a:0},
+{q:"River deposits load at sea forming",o:["Delta","Estuary","Waterfall","Ox-bow lake"],a:0},
+{q:"Which country is landlocked?",o:["Chad","Ghana","Nigeria","Senegal"],a:0},
+{q:"Pressure is measured by",o:["Barometer","Hygrometer","Anemometer","Altimeter"],a:0},
+{q:"Limestone region has",o:["Karst topography","Volcanic","Glacial","Desert"],a:0},
+{q:"Largest hot desert is",o:["Sahara","Gobi","Kalahari","Arabian"],a:0},
+{q:"Largest ocean is",o:["Pacific","Atlantic","Indian","Arctic"],a:0},
+{q:"Water vapour to liquid is",o:["Condensation","Evaporation","Transpiration","Precipitation"],a:0},
+{q:"Most populous African country is",o:["Nigeria","Egypt","Ethiopia","South Africa"],a:0},
+{q:"Metamorphic rock is",o:["Marble","Sandstone","Granite","Basalt"],a:0},
+{q:"River Niger source is in",o:["Guinea","Mali","Nigeria","Benin"],a:0},
+{q:"Tropic of Cancer is at",o:["23.5N","23.5S","0","66.5N"],a:0},
+{q:"Relief by colours is",o:["Layer tinting","Hachures","Spot height","Benchmark"],a:0},
+{q:"Footloose industry is",o:["Electronics","Iron and steel","Petrochemical","Paper"],a:0},
+{q:"Major farming in Nigeria is",o:["Subsistence","Plantation","Mechanised","Irrigation"],a:0},
+{q:"Human settlement factor is",o:["Trade","Relief","Climate","Soil"],a:0},
+{q:"Equatorial temperature range is about",o:["3C","15C","25C","35C"],a:0},
+{q:"Main rural occupation in Nigeria is",o:["Farming","Banking","Trading","Fishing"],a:0},
+{q:"Great Rift Valley is in",o:["East Africa","West Africa","North Africa","Southern Africa"],a:0},
+{q:"Tributary of Niger is",o:["Benue","Ogun","Cross","Bight"],a:0},
+{q:"Time at Greenwich is",o:["GMT","Local time","Standard time","Daylight time"],a:0},
+{q:"Best soil for agriculture is",o:["Loamy","Sandy","Clayey","Stony"],a:0},
+{q:"Fold mountain is",o:["Atlas","Kilimanjaro","Fuji","Etna"],a:0},
+{q:"Water cycle is driven by",o:["Solar energy","Wind","Gravity","Tides"],a:0},
+{q:"Capital of Australia is",o:["Canberra","Sydney","Melbourne","Perth"],a:0},
+{q:"Scale 1:100,000 is",o:["Medium scale","Large scale","Small scale","Atlas"],a:0},
+{q:"Iron and steel location needs mainly",o:["Raw material","Labour","Market","Capital"],a:0},
+{q:"Gaseous pollutant is",o:["Carbon monoxide","Dust","Lead","Soot"],a:0},
+{q:"Earth rotation takes",o:["24 hours","365 days","12 hours","30 days"],a:0},
+{q:"Savanna is mainly",o:["Grassland","Forest","Desert","Mangrove"],a:0},
+{q:"Wearing rocks by water is",o:["Hydraulic action","Oxidation","Carbonation","Exfoliation"],a:0},
+{q:"Top cocoa producer in West Africa is",o:["Cote dIvoire","Togo","Ghana","Nigeria"],a:0}
+],
+"Government":[
+{q:"Government is",o:["Machinery that runs a state","People in village","Army only","Court only"],a:0},
+{q:"Democracy is government by",o:["The people","One man","Few rich","Soldiers"],a:0},
+{q:"Nigeria became republic in",o:["1963","1960","1966","1979"],a:0},
+{q:"Supreme law is",o:["Constitution","Decree","Edict","Bye-law"],a:0},
+{q:"Head in presidential system is",o:["President","Prime Minister","King","Governor"],a:0},
+{q:"Federalism means power is",o:["Shared centre and states","One man","Army","Chiefs"],a:0},
+{q:"Nigerian legislature is",o:["National Assembly","Parliament","Congress","Duma"],a:0},
+{q:"Upper house is",o:["Senate","House of Reps","House of Chiefs","Council"],a:0},
+{q:"Citizen is person who",o:["Belongs to state with rights","Lives abroad","No rights","Soldier"],a:0},
+{q:"Voting is a",o:["Political right","Crime","Rich privilege","Duty only"],a:0},
+{q:"1979 constitution introduced",o:["Presidential system","Parliamentary","Military","Monarchy"],a:0},
+{q:"Judiciary interprets",o:["Laws","Budgets","Policies","Treaties"],a:0},
+{q:"Rule of law means",o:["All equal before law","Rulers above law","Poor no rights","Army rules"],a:0},
+{q:"Political party function is",o:["Contest elections","Make laws","Judge cases","Collect tax"],a:0},
+{q:"Nigeria has how many states?",o:["36","37","30","19"],a:0},
+{q:"First coup was in",o:["1966","1960","1970","1975"],a:0},
+{q:"Pressure groups aim to",o:["Influence policy","Take power","Make laws","Run elections"],a:0},
+{q:"Flag designer was",o:["Taiwo Akinkunmi","Azikiwe","Awolowo","Bello"],a:0},
+{q:"Sovereignty is",o:["Supreme power of state","King power","Army power","Party power"],a:0},
+{q:"Local government is",o:["Third tier","First tier","Second tier","Fourth tier"],a:0},
+{q:"Executive does",o:["Implement laws","Make laws","Interpret laws","Amend constitution"],a:0},
+{q:"Bicameral means",o:["Two houses","One house","Three houses","Four houses"],a:0},
+{q:"President term is",o:["4 years","5 years","6 years","7 years"],a:0},
+{q:"INEC conducts",o:["Elections","Laws","Tax","Cases"],a:0},
+{q:"Unitary power is at",o:["Centre","States","Local","Village"],a:0},
+{q:"Current constitution is",o:["1999","1979","1963","1960"],a:0},
+{q:"Right to life is",o:["Fundamental right","Political right","Economic right","Cultural right"],a:0},
+{q:"Senate members are",o:["109","360","774","36"],a:0},
+{q:"House of Reps members are",o:["360","109","774","200"],a:0},
+{q:"Separation of powers prevents",o:["Dictatorship","Democracy","Election","Federalism"],a:0},
+{q:"Nigeria is federation due to",o:["Size and diversity","Small size","One religion","One tribe"],a:0},
+{q:"Judiciary head is",o:["Chief Justice","President","Senate President","Attorney General"],a:0},
+{q:"Hard to amend constitution is",o:["Rigid","Flexible","Unwritten","Decree"],a:0},
+{q:"First Republic was",o:["1963-1966","1960-1963","1979-1983","1999-2003"],a:0},
+{q:"Party in power is",o:["Ruling party","Opposition","Pressure group","Interest group"],a:0},
+{q:"Voting age is",o:["18","16","21","25"],a:0},
+{q:"Military rule is",o:["Authoritarian","Democratic","Federal","Republican"],a:0},
+{q:"Anthem changed in",o:["2024","2020","2015","1999"],a:0},
+{q:"Governor heads",o:["State executive","Federal executive","Local","Judiciary"],a:0},
+{q:"Public opinion is",o:["Views of people","Decree","Manifesto","Judgement"],a:0},
+{q:"Bill becomes law after",o:["Presidential assent","First reading","Debate","Election"],a:0},
+{q:"Coat of arms has",o:["Eagle and horses","Lion","Star","Crown"],a:0},
+{q:"Main revenue is",o:["Petroleum","Agriculture","Tax","Tourism"],a:0},
+{q:"ECOWAS HQ is in",o:["Abuja","Lagos","Accra","Dakar"],a:0},
+{q:"Nigeria joined UN in",o:["1960","1963","1970","1945"],a:0},
+{q:"Federal character aims at",o:["Fair representation","One tribe","Military rule","Centralisation"],a:0},
+{q:"Opposition party",o:["Checks government","Collects tax","Runs army","Makes laws only"],a:0},
+{q:"Citizen by birth is",o:["Born to Nigerian parents","Naturalised","Registered","Honoured"],a:0},
+{q:"Local govt chairman term in many states is",o:["3 years","4 years","5 years","2 years"],a:0},
+{q:"A state governor is elected for",o:["4 years","3 years","5 years","6 years"],a:0}
+],
+"Visual Arts":[
+{q:"Visual art is art that is",o:["Seen","Heard","Tasted","Smelt"],a:0},
+{q:"Primary colours are",o:["Red Yellow Blue","Red Green Blue","Orange Green Purple","Black White Grey"],a:0},
+{q:"Secondary colours come from mixing",o:["Two primaries","Two secondaries","Black white","Three primaries"],a:0},
+{q:"Red + Yellow =",o:["Orange","Green","Purple","Brown"],a:0},
+{q:"Blue + Yellow =",o:["Green","Orange","Purple","Pink"],a:0},
+{q:"Red + Blue =",o:["Purple","Orange","Green","Brown"],a:0},
+{q:"Pencil drawing is",o:["Sketching","Painting","Sculpture","Textile"],a:0},
+{q:"Sculptor works with",o:["Clay wood stone","Paper only","Cloth only","Ink only"],a:0},
+{q:"Pot making is",o:["Ceramics","Painting","Textile","Graphics"],a:0},
+{q:"Lightness/darkness is",o:["Value","Line","Shape","Texture"],a:0},
+{q:"Texture is",o:["How surface feels","Colour","Size","Shape"],a:0},
+{q:"Perspective shows",o:["Depth","Colour","Texture","Pattern"],a:0},
+{q:"Nok is famous for",o:["Terracotta","Bronze plaques","Beads","Painting"],a:0},
+{q:"Benin art is famous for",o:["Bronze plaques","Terracotta","Wood only","Beads"],a:0},
+{q:"Ife art is famous for",o:["Naturalistic bronze heads","Abstract","Pottery","Textile"],a:0},
+{q:"Still life is drawing of",o:["Non-living objects","People","Landscape","Animals"],a:0},
+{q:"Portrait is drawing of",o:["Persons face","Landscape","Animal","Building"],a:0},
+{q:"Landscape shows",o:["Scenery","Face","Table objects","Abstract"],a:0},
+{q:"Balance means",o:["Equal visual weight","Bright colours","Many lines","Big size"],a:0},
+{q:"Rhythm means",o:["Repetition movement","Balance","Colour","Size"],a:0},
+{q:"Painting tool is",o:["Brush","Chisel","Loom","Kiln"],a:0},
+{q:"Carving tool is",o:["Chisel","Brush","Loom","Palette"],a:0},
+{q:"Tie and dye is",o:["Textile","Sculpture","Ceramics","Graphics"],a:0},
+{q:"Batik uses",o:["Wax resist","Clay","Stone","Metal"],a:0},
+{q:"Kiln is for",o:["Firing ceramics","Weaving","Painting","Drawing"],a:0},
+{q:"Weaving is",o:["Textile","Sculpture","Ceramics","Photo"],a:0},
+{q:"Complementary colours are",o:["Opposite on wheel","Same","Next to each other","Black white"],a:0},
+{q:"Red and green are",o:["Complementary","Analogous","Primary","Neutral"],a:0},
+{q:"Warm colours are",o:["Red Orange Yellow","Blue Green Purple","Black White","Grey Brown"],a:0},
+{q:"Cool colours are",o:["Blue Green Purple","Red Orange","Yellow Pink","Brown Black"],a:0},
+{q:"Oil painting surface is",o:["Canvas","Paper only","Clay","Wood"],a:0},
+{q:"Watercolour uses",o:["Water","Oil","Wax","Clay"],a:0},
+{q:"Mosaic uses",o:["Small coloured pieces","One paint","Clay","Metal"],a:0},
+{q:"Collage uses",o:["Pasted materials","Clay","Stone","Casting"],a:0},
+{q:"Beautiful writing is",o:["Calligraphy","Graphics","Sculpture","Ceramics"],a:0},
+{q:"Poster is",o:["Graphic art","Sculpture","Ceramics","Textile"],a:0},
+{q:"Life drawing is from",o:["Live model","Photo","Imagination","Memory"],a:0},
+{q:"Shape is defined by",o:["Line","Colour","Texture","Value"],a:0},
+{q:"Famous Nigerian painter is",o:["Ben Enwonwu","Nok artist","Unknown","None"],a:0},
+{q:"Uli art is from",o:["Igbo","Yoruba","Hausa","Edo"],a:0},
+{q:"Adire is Yoruba",o:["Textile","Sculpture","Ceramics","Painting"],a:0},
+{q:"Cloth printing is",o:["Textile design","Sculpture","Ceramics","Graphics"],a:0},
+{q:"Mural is painting on",o:["Wall","Paper","Canvas","Cloth"],a:0},
+{q:"Emphasis means",o:["Focus important part","Equal weight","Repetition","Balance"],a:0},
+{q:"Sketch is",o:["Quick rough drawing","Finished painting","Sculpture","Photo"],a:0},
+{q:"Photography is",o:["Camera images","Drawing","Painting","Carving"],a:0},
+{q:"Armature supports",o:["Clay sculpture","Painting","Weaving","Drawing"],a:0},
+{q:"Exhibition is for",o:["Displaying artworks","Selling food","Football","Dancing"],a:0},
+{q:"Analogous colours are",o:["Next on wheel","Opposite","Primary","Neutral"],a:0},
+{q:"Neutral colours include",o:["Black White Grey","Red Blue","Yellow Green","Orange Purple"],a:0}
+],
+"Literature":[
+{q:"Literature is",o:["Written and oral artistic expression","Only novels","Only poems","Only drama"],a:0},
+{q:"Things Fall Apart author is",o:["Chinua Achebe","Wole Soyinka","Adichie","Ngugi"],a:0},
+{q:"Main character in Things Fall Apart is",o:["Okonkwo","Obierika","Nwoye","Unoka"],a:0},
+{q:"Play is written to be",o:["Performed","Read only","Sung","Danced"],a:0},
+{q:"Lion and the Jewel author is",o:["Wole Soyinka","Achebe","Clark","Rotimi"],a:0},
+{q:"Sonnet has",o:["14 lines","12 lines","10 lines","16 lines"],a:0},
+{q:"Villain is",o:["Antagonist","Protagonist","Narrator","Chorus"],a:0},
+{q:"Irony is",o:["Opposite of meant","Truth","Exaggeration","Repetition"],a:0},
+{q:"Setting is",o:["Time and place","Character","Moral","Plot"],a:0},
+{q:"Purple Hibiscus author is",o:["Adichie","Achebe","Emecheta","Nwapa"],a:0},
+{q:"Plot is",o:["Sequence of events","Character","Theme","Style"],a:0},
+{q:"Gods Are Not To Blame author is",o:["Ola Rotimi","Soyinka","Clark","Osofisan"],a:0},
+{q:"Metaphor is",o:["Direct comparison","Like/as","Exaggeration","Opposite"],a:0},
+{q:"Simile uses",o:["Like or as","Metaphor","Irony","Personification"],a:0},
+{q:"Theme is",o:["Central idea","Title","Author","Setting"],a:0},
+{q:"Protagonist is",o:["Main character","Villain","Author","Reader"],a:0},
+{q:"No Longer at Ease author is",o:["Achebe","Soyinka","Ekwensi","Armah"],a:0},
+{q:"Elegy is poem of",o:["Mourning","Joy","Love","War"],a:0},
+{q:"Narrator is",o:["Story teller","Hero","Reader","Author wife"],a:0},
+{q:"River Between author is",o:["Ngugi","Achebe","Soyinka","Abrahams"],a:0},
+{q:"Personification gives",o:["Human qualities to non-human","Animal qualities","Exaggeration","Opposite"],a:0},
+{q:"Drama is divided into",o:["Acts and scenes","Chapters","Stanzas","Verses"],a:0},
+{q:"Death and Kings Horseman author is",o:["Soyinka","Achebe","Rotimi","Clark"],a:0},
+{q:"Tragedy ends with",o:["Sadness death","Joy","Marriage","Victory"],a:0},
+{q:"Comedy ends with",o:["Happiness","Death","Sadness","War"],a:0},
+{q:"Joys of Motherhood author is",o:["Emecheta","Nwapa","Adichie","Ba"],a:0},
+{q:"Ode is poem of",o:["Praise","Mourning","Insult","War"],a:0},
+{q:"Passport of Mallam Ilia author is",o:["Ekwensi","Achebe","Soyinka","Ngugi"],a:0},
+{q:"Flashback is",o:["Back to past","Future","Dream","Dialogue"],a:0},
+{q:"So Long a Letter author is",o:["Mariama Ba","Emecheta","Nwapa","Aidoo"],a:0},
+{q:"Symbolism uses",o:["Objects for ideas","Speech","Songs","Dance"],a:0},
+{q:"Mine Boy author is",o:["Peter Abrahams","Ngugi","Achebe","Soyinka"],a:0},
+{q:"Ballad is",o:["Narrative poem song","Short story","Play","Essay"],a:0},
+{q:"Concubine author is",o:["Elechi Amadi","Achebe","Soyinka","Clark"],a:0},
+{q:"Prose is in",o:["Sentences paragraphs","Verses","Lines","Acts"],a:0},
+{q:"Man of the People author is",o:["Achebe","Soyinka","Ngugi","Osofisan"],a:0},
+{q:"Satire aims to",o:["Ridicule correct society","Praise leaders","Mourn","Love story"],a:0},
+{q:"Beautiful Ones author is",o:["Armah","Ngugi","Achebe","Soyinka"],a:0},
+{q:"Fable uses",o:["Animals teach lesson","Humans","Gods","Ghosts"],a:0},
+{q:"Efuru author is",o:["Flora Nwapa","Emecheta","Adichie","Ba"],a:0},
+{q:"Dialogue is",o:["Conversation characters","Narrator speech","Author note","Song"],a:0},
+{q:"Arrow of God author is",o:["Achebe","Soyinka","Clark","Rotimi"],a:0},
+{q:"Epic is",o:["Long heroic poem","Short poem","Play","Novel"],a:0},
+{q:"Half of Yellow Sun author is",o:["Adichie","Emecheta","Nwapa","Ba"],a:0},
+{q:"Stanza is like",o:["Paragraph","Chapter","Act","Scene"],a:0},
+{q:"Trials of Brother Jero author is",o:["Soyinka","Achebe","Rotimi","Clark"],a:0},
+{q:"Hyperbole is",o:["Exaggeration","Opposite","Comparison","Repetition"],a:0},
+{q:"Alliteration is",o:["Same initial sound","Same ending","Opposite","Exaggeration"],a:0},
+{q:"Oxymoron is",o:["Contradictory words together","Same words","Exaggeration","Comparison"],a:0},
+{q:"Climax is",o:["Highest point","Beginning","Ending","Setting"],a:0}
+],
+"Commerce":[
+{q:"Commerce is",o:["Trade plus aids to trade","Trade only","Buying only","Selling only"],a:0},
+{q:"Trade is",o:["Buying and selling","Producing","Transport","Banking"],a:0},
+{q:"Home trade is within",o:["Same country","Two countries","Continent","World"],a:0},
+{q:"Foreign trade is between",o:["Different countries","States","Villages","Towns"],a:0},
+{q:"Middleman buys to",o:["Resell","Consume","Produce","Store only"],a:0},
+{q:"Final user is",o:["Consumer","Wholesaler","Retailer","Producer"],a:0},
+{q:"Wholesale is buying in",o:["Bulk to retailers","Small qty","Single","Abroad"],a:0},
+{q:"Retail is selling in",o:["Small qty to consumers","Bulk","Abroad","Factory"],a:0},
+{q:"Aids to trade include",o:["Transport banking insurance","Farming","Mining","Teaching"],a:0},
+{q:"Transport moves",o:["Goods place to place","Money only","People only","Ideas"],a:0},
+{q:"Banking helps by",o:["Keeping lending money","Transport","Insurance","Advertising"],a:0},
+{q:"Insurance covers",o:["Risk loss","Profit","Tax","Wages"],a:0},
+{q:"Advertising aims to",o:["Inform persuade buyers","Transport","Insure","Bank"],a:0},
+{q:"Warehousing is",o:["Storing goods","Producing","Selling","Transport"],a:0},
+{q:"Communication sends",o:["Information","Goods","Money","Risk"],a:0},
+{q:"Bank payment document is",o:["Cheque","Invoice","Receipt","Waybill"],a:0},
+{q:"Invoice is sent by",o:["Seller to buyer","Buyer to seller","Bank","Government"],a:0},
+{q:"Receipt is proof of",o:["Payment","Order","Delivery","Advert"],a:0},
+{q:"CBN is",o:["Apex bank","Commercial bank","Merchant bank","Development bank"],a:0},
+{q:"Commercial banks",o:["Deposits and loans","Only deposits","Only loans","Insurance"],a:0},
+{q:"Nigerian currency is",o:["Naira","Cedi","Dollar","Pound"],a:0},
+{q:"Stock exchange deals in",o:["Shares stocks","Goods","Food","Clothes"],a:0},
+{q:"Shareholder owns part of",o:["Company","Bank","Market","Shop"],a:0},
+{q:"Dividend goes to",o:["Shareholders","Workers","Government","Customers"],a:0},
+{q:"Sole trader owned by",o:["One person","Two","Government","Shareholders"],a:0},
+{q:"Partnership owned by",o:["Two or more","One","Government","Public"],a:0},
+{q:"Limited company has",o:["Separate legal entity","No entity","One owner","No shares"],a:0},
+{q:"Company rules document is",o:["Articles of Association","Memorandum","Prospectus","Certificate"],a:0},
+{q:"Memorandum shows",o:["Objectives","Rules","Share price","Workers"],a:0},
+{q:"Cooperative helps",o:["Members economically","One man profit","Evade tax","Control market"],a:0},
+{q:"Public corporation owned by",o:["Government","One man","Partnership","Cooperative"],a:0},
+{q:"Main business aim is",o:["Profit","Charity","Loss","Tax"],a:0},
+{q:"Entrepreneur",o:["Starts runs business","Govt worker","Consumer","Hawker only"],a:0},
+{q:"Marketing includes",o:["Buying selling advertising","Only selling","Only buying","Only producing"],a:0},
+{q:"4Ps are Product Price Place and",o:["Promotion","People","Profit","Packaging"],a:0},
+{q:"Market is where",o:["Buying selling occur","Production","Storage","Printing money"],a:0},
+{q:"Demand is qty willing to buy at",o:["Given price","Any price","High price","Low price"],a:0},
+{q:"Supply is qty willing to sell at",o:["Given price","Any price","Low price","High price"],a:0},
+{q:"Price rises demand",o:["Falls","Rises","Same","Doubles"],a:0},
+{q:"E-commerce is via",o:["Internet","Market","Shop","Hawking"],a:0},
+{q:"Debit card uses",o:["Bank account directly","Credit","Loan","Cash"],a:0},
+{q:"Credit card allows",o:["Buy on credit","Cash","Cheque","Barter"],a:0},
+{q:"Stock exchange now called",o:["NGX","CBN","NDIC","SEC"],a:0},
+{q:"Companies regulator is",o:["CAC","CBN","NDIC","SEC"],a:0},
+{q:"Tax paid to",o:["Government","Bank","Trader","Worker"],a:0},
+{q:"VAT means",o:["Value Added Tax","Value And Tax","Volume Tax","Variable Tax"],a:0},
+{q:"Road goods document is",o:["Waybill","Invoice","Receipt","Cheque"],a:0},
+{q:"Proforma invoice sent",o:["Before sale","After payment","After delivery","After tax"],a:0},
+{q:"Trade discount encourages",o:["Bulk buying","Cash payment","Credit","Advertising"],a:0},
+{q:"Cash discount is for",o:["Prompt payment","Bulk buying","Advertising","Storage"],a:0}
+]
+};
+let questions=[],cur=0,answers=[],timeLeft=45*60,timerInt,subject="";
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startExam(){
+ if(!stuName.value.trim()){alert('Enter your name');return}
+ subject=document.getElementById('subject').value;
+ questions=shuffle(JSON.parse(JSON.stringify(BANK[subject]))).map(q=>{
+   let correct=q.o[q.a]; q.o=shuffle(q.o); q.a=q.o.indexOf(correct); return q;
+ });
+ answers=new Array(questions.length).fill(null);cur=0;
+ mainTitle.innerHTML="SSS3 "+subject.toUpperCase()+" CBT";
+ startDiv.style.display='none';examDiv.style.display='block';
+ renderQ();
+ timerInt=setInterval(()=>{timeLeft--;timer.textContent=Math.floor(timeLeft/60)+":"+(timeLeft%60<10?'0':'')+(timeLeft%60);if(timeLeft<=0)submitExam()},1000);
+}
+function renderQ(){
+ qCount.textContent=`Question ${cur+1} / ${questions.length} | Answered ${answers.filter(x=>x!==null).length}`;
+ qText.textContent=(cur+1)+". "+questions[cur].q;
+ opts.innerHTML=questions[cur].o.map((opt,i)=>`<button class="opt ${answers[cur]===i?'selected':''}" onclick="choose(${i})"><span class="badge">${'ABCD'[i]}</span><span>${opt}</span></button>`).join('');
+ palette.innerHTML=questions.map((_,i)=>`<button class="pal ${answers[i]!==null?'ans':''} ${i===cur?'cur':''}" onclick="cur=${i};renderQ()">${i+1}</button>`).join('');
+}
+function choose(i){answers[cur]=i;renderQ()}
+function nextQ(){if(cur<questions.length-1){cur++;renderQ()}}
+function prevQ(){if(cur>0){cur--;renderQ()}}
+async function submitExam(){
+ clearInterval(timerInt);let score=0;
+ let review='<table><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th>Status</th></tr>';
+ questions.forEach((qq,i)=>{let ok=answers[i]===qq.a;if(ok)score++;
+ review+=`<tr class="${ok?'correct':'wrong'}"><td>${i+1}</td><td>${answers[i]!==null?'ABCD'[answers[i]]+') '+qq.o[answers[i]]:'Not answered'}</td><td>${'ABCD'[qq.a]}) ${qq.o[qq.a]}</td><td>${ok?'✔':'✘'}</td></tr>`});
+ review+='</table>';examDiv.style.display='none';result.style.display='block';
+ let res=`SSS3 ${subject} - Score: ${score}/${questions.length} (${Math.round(score/questions.length*100)}%)`;
+ scoreText.textContent=res;nameText.textContent='Candidate: '+stuName.value;
+ document.getElementById('review').innerHTML=review;window.scrollTo(0,0);
+ try{
+  sendStatus.textContent='Sending PDF to school...';
+  const {jsPDF}=window.jspdf;const doc=new jsPDF();
+  doc.text("Treasure Corner College - CBT Result",10,15);doc.text("Student: "+stuName.value,10,25);doc.text(res,10,35);
+  let pdf=doc.output('datauristring').split(',')[1];
+  let r=await fetch('send_result.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:stuName.value,score:res,pdf})});
+  sendStatus.textContent=await r.text();
+ }catch(e){sendStatus.textContent='Result shown above. PDF not sent - check send_result.php';}
+}
+</script></body></html>
