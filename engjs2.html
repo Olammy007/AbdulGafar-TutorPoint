@@ -1,63 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JSS2 English CBT - 50 Questions</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#eef2f7;margin:0;padding:15px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{background:#eef2f7;margin:0;padding:15px}
 .container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
 h1{text-align:center;color:#1a3a5f;font-size:22px}
-.top{display:flex;justify-content:space-between;background:#1a3a5f;color:#fff;padding:10px 15px;border-radius:8px;font-weight:bold}
-#qText{font-size:18px;font-weight:bold;margin:20px 0 15px}
-.opt{display:block;width:100%;text-align:left;padding:12px 15px;margin:8px 0;border:2px solid #ddd;border-radius:8px;cursor:pointer;background:#f9f9f9;font-size:16px}
-.opt:hover{border-color:#1a3a5f;background:#eaf1ff}
-.opt.selected{background:#1a3a5f;color:#fff;border-color:#1a3a5f}
-.btns{display:flex;justify-content:space-between;margin-top:20px}
-button{padding:11px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}
-#prevBtn{background:#ccc}
-#nextBtn{background:#1a3a5f;color:#fff}
-#submitBtn{background:#28a745;color:#fff;width:100%;margin-top:15px;font-size:17px}
-#palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.pal{width:36px;height:36px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:#fff}
-.pal.ans{background:#ffc107}
-.pal.cur{border:2px solid #1a3a5f}
-#result{display:none;text-align:center}
-table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}
-td,th{border:1px solid #ddd;padding:8px;font-size:14px}
-.correct{background:#d4edda}
-.wrong{background:#f8d7da}
-.passage{background:#f1f5ff;padding:15px;border-radius:8px;font-size:15px;line-height:1.6;margin-bottom:10px}
-</style>
-</head>
-<body>
-<div class="container">
+.top{display:flex;justify-content:space-between;background:#1a3a5f;color:#fff;padding:12px 15px;border-radius:8px;font-weight:bold;position:sticky;top:10px}
+#qText{font-size:18px;font-weight:bold;margin:20px 0 15px;line-height:1.5;white-space:pre-line}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:15px;margin:10px 0;border:2px solid #ddd;border-radius:12px;cursor:pointer;background:#f9f9f9;font-size:16px;min-height:58px}
+.opt:hover{border-color:#1a3a5f;background:#eaf1ff}.opt.selected{background:#1a3a5f;color:#fff;border-color:#1a3a5f}
+.badge{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#e5e7eb;color:#111;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.opt.selected .badge{background:#fff;color:#1a3a5f}
+.btns{display:flex;gap:10px;margin-top:20px}button{padding:13px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}
+#prevBtn{background:#ccc;flex:1}#nextBtn{background:#1a3a5f;color:#fff;flex:1}
+#submitBtn{background:#28a745;color:#fff;width:100%;margin-top:15px;font-size:17px;padding:16px}
+#sendBtn{background:#d32f2f;color:#fff;width:100%;margin-top:12px;font-size:17px;padding:16px}
+#sendBtn:disabled{background:#999}
+#palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.pal{width:38px;height:38px;border:1px solid #ccc;border-radius:6px;background:#fff;padding:0}
+.pal.ans{background:#ffc107}.pal.cur{border:3px solid #1a3a5f}
+#result{display:none;text-align:center}table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}
+td,th{border:1px solid #ddd;padding:8px;font-size:14px}.correct{background:#d4edda}.wrong{background:#f8d7da}
+input{padding:13px;width:100%;border-radius:8px;border:2px solid #ccc;font-size:16px}
+</style></head><body><div class="container">
 <h1>JSS2 ENGLISH LANGUAGE CBT<br><small>Grammar • Comprehension • Vocabulary • Oral English • Writing</small></h1>
+
 <div id="startDiv" style="text-align:center">
-<p><b>Name:</b> <input id="stuName" placeholder="Enter your name" style="padding:10px;width:80%;border-radius:8px;border:1px solid #ccc"></p>
-<p><b>Time:</b> 50 Minutes &nbsp;|&nbsp; <b>Questions:</b> 50</p>
-<button onclick="startExam()" style="background:#1a3a5f;color:#fff;width:80%">START EXAM</button>
+<p><b>Name:</b><input id="stuName" placeholder="Enter your full name"></p>
+<p><b>Class:</b><input id="stuClass" placeholder="e.g. JSS2A"></p>
+<p><b>Time:</b> 50 Minutes | <b>Questions:</b> 50</p>
+<button onclick="startExam()" style="background:#1a3a5f;color:#fff;width:100%;padding:16px">START EXAM</button>
 </div>
 
 <div id="examDiv" style="display:none">
-<div class="top"><span id="qCount">Question 1 / 50</span><span id="timer">50:00</span></div>
-<div id="qBox"><div id="qText"></div><div id="opts"></div></div>
+<div class="top"><span id="qCount"></span><span id="timer">50:00</span></div>
+<div id="qText"></div><div id="opts"></div>
 <div class="btns"><button id="prevBtn" onclick="prevQ()">Previous</button><button id="nextBtn" onclick="nextQ()">Next</button></div>
 <div id="palette"></div>
 <button id="submitBtn" onclick="submitExam()">SUBMIT EXAM</button>
 </div>
 
 <div id="result">
-<h2 id="scoreText"></h2>
-<p id="nameText"></p>
+<h2 id="scoreText"></h2><p id="nameText"></p>
+<button id="sendBtn" onclick="sendToEmail()">📧 SEND RESULT TO SCHOOL EMAIL</button>
+<p id="sendStatus" style="font-weight:bold"></p>
 <div id="review"></div>
-<button onclick="location.reload()" style="background:#1a3a5f;color:#fff">RETAKE</button>
-</div>
-</div>
+<button onclick="location.reload()" style="background:#1a3a5f;color:#fff;width:100%;margin-top:15px">RETAKE</button>
+</div></div>
 
 <script>
-const questions=[
+const BANK=[
 {q:"Choose the correct noun: The ______ is barking loudly.",o:["dog","run","quickly","happy"],a:0},
 {q:"Which word is a pronoun?",o:["Table","She","Lagos","Book"],a:1},
 {q:"Identify the verb in: Ada sings beautifully.",o:["Ada","Beautifully","Sings","Song"],a:2},
@@ -78,11 +70,11 @@ const questions=[
 {q:"The past tense of 'write' is ______.",o:["Writed","Wrote","Written","Writing"],a:1},
 {q:"Choose the correct question tag: You are coming, ______?",o:["aren't you","isn't you","don't you","are you"],a:0},
 {q:"Which sentence is correct?",o:["He don't like rice.","He doesn't like rice.","He not like rice.","He no like rice."],a:1},
-{q:"PASSAGE: Mr. Ade is a kind teacher. He teaches English in our school. He comes early every day and helps students who find English difficult. Everyone loves him. (Q21) Who is Mr. Ade?",o:["A teacher","A doctor","A farmer","A driver"],a:0},
-{q:"From the passage, Mr. Ade teaches ______.",o:["Maths","English","Science","History"],a:1},
-{q:"From the passage, Mr. Ade comes to school ______.",o:["Late","Early","At night","Never"],a:1},
-{q:"The word 'kind' in the passage means ______.",o:["Wicked","Good-hearted","Angry","Lazy"],a:1},
-{q:"Everyone loves Mr. Ade because he is ______.",o:["Wicked","Kind and helpful","Lazy","Rude"],a:1},
+{q:"PASSAGE: Mr. Ade is a kind teacher. He teaches English in our school. He comes early every day and helps students who find English difficult. Everyone loves him.\n\nWho is Mr. Ade?",o:["A teacher","A doctor","A farmer","A driver"],a:0},
+{q:"PASSAGE: Mr. Ade is a kind teacher. He teaches English in our school. He comes early every day and helps students.\n\nMr. Ade teaches ______.",o:["Maths","English","Science","History"],a:1},
+{q:"PASSAGE: Mr. Ade comes early every day and helps students.\n\nMr. Ade comes to school ______.",o:["Late","Early","At night","Never"],a:1},
+{q:"PASSAGE: Mr. Ade is a kind teacher.\n\nThe word 'kind' means ______.",o:["Wicked","Good-hearted","Angry","Lazy"],a:1},
+{q:"PASSAGE: Everyone loves Mr. Ade. He is kind and helps students.\n\nEveryone loves him because he is ______.",o:["Wicked","Kind and helpful","Lazy","Rude"],a:1},
 {q:"Choose the correct spelling.",o:["Neccessary","Necessary","Necesary","Neccesary"],a:1},
 {q:"Choose the correct spelling.",o:["Enviroment","Environment","Environmet","Enviromentt"],a:1},
 {q:"The feminine of 'boy' is ______.",o:["Man","Girl","Son","Brother"],a:1},
@@ -95,7 +87,7 @@ const questions=[
 {q:"Choose the correct form: She ______ here since morning.",o:["has been","have been","is been","was been"],a:0},
 {q:"Which is an interrogative sentence?",o:["Go home.","What is your name?","She is beautiful.","Close the door."],a:1},
 {q:"Which is an exclamatory sentence?",o:["What a beautiful day!","She is going home.","Where are you?","Sit down."],a:0},
-{q:"Choose the correct direct speech: He said, 'I am hungry.'",o:["He said he is hungry.","He said that he was hungry.","He said he was hungry.","He says he is hungry."],a:2},
+{q:"Reported speech: He said, 'I am hungry.'",o:["He said he is hungry.","He said that he was hungry.","He said he was hungry.","He says he is hungry."],a:2},
 {q:"The antonym of 'ancient' is ______.",o:["Old","Modern","Past","Long"],a:1},
 {q:"Choose the correct homophone: I can ______ the bell.",o:["hear","here","hair","hare"],a:0},
 {q:"Choose the correct word: The ______ of the story was interesting.",o:["moral","morale","morel","moraly"],a:0},
@@ -104,58 +96,94 @@ const questions=[
 {q:"Choose the correct tense: By next year, I ______ my exams.",o:["will have finished","finish","finished","finishing"],a:0},
 {q:"Identify the subject: The little boy runs fast.",o:["The little boy","Runs","Fast","Little"],a:0},
 {q:"Identify the predicate: The little boy runs fast.",o:["The little boy","Runs fast","Little","Boy"],a:1},
-{q:"Choose the correct sentence with correct punctuation.",o:["mary went to lagos.","Mary went to Lagos.","mary went to Lagos.","Mary went to lagos"],a:1},
+{q:"Choose correct punctuation.",o:["mary went to lagos.","Mary went to Lagos.","mary went to Lagos.","Mary went to lagos"],a:1},
 {q:"A formal letter starts with ______.",o:["Dear Sir,","Hi bro,","Hello dear,","Hey"],a:0},
-{q:"Which is a formal greeting in a letter?",o:["Dear Sir,","What's up?","Hi baby,","Yo!"],a:0},
-{q:"Choose the best topic sentence for a composition about 'My School'.",o:["My school is a beautiful place where I learn.","I like rice.","Yesterday I slept.","Football is good."],a:0}
+{q:"Which is a formal greeting?",o:["Dear Sir,","What's up?","Hi baby,","Yo!"],a:0},
+{q:"Best topic sentence for 'My School'.",o:["My school is a beautiful place where I learn.","I like rice.","Yesterday I slept.","Football is good."],a:0}
 ];
-let cur=0, answers=new Array(questions.length).fill(null), timeLeft=50*60, timerInt;
+
+let questions=[],cur=0,answers=[],timeLeft=50*60,timerInt,finalScore=0,resultText="";
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
 function startExam(){
- if(!document.getElementById('stuName').value.trim()){alert('Enter your name');return;}
- document.getElementById('startDiv').style.display='none';
- document.getElementById('examDiv').style.display='block';
- renderQ(); renderPalette();
- timerInt=setInterval(()=>{timeLeft--; let m=Math.floor(timeLeft/60), s=timeLeft%60;
- document.getElementById('timer').textContent=m+":"+(s<10?'0'+s:s);
- if(timeLeft<=0){clearInterval(timerInt); submitExam();}},1000);
+ if(!stuName.value.trim()){alert('Enter your name');return}
+ // Shuffle questions AND options
+ questions=shuffle(JSON.parse(JSON.stringify(BANK))).map(q=>{
+   let correct=q.o[q.a]; q.o=shuffle(q.o); q.a=q.o.indexOf(correct); return q;
+ });
+ answers=new Array(questions.length).fill(null);cur=0;
+ startDiv.style.display='none';examDiv.style.display='block';renderQ();
+ timerInt=setInterval(()=>{timeLeft--;timer.textContent=Math.floor(timeLeft/60)+":"+(timeLeft%60<10?'0':'')+(timeLeft%60);if(timeLeft<=0)submitExam()},1000);
 }
 function renderQ(){
- document.getElementById('qCount').textContent=`Question ${cur+1} / ${questions.length}`;
- document.getElementById('qText').textContent=(cur+1)+". "+questions[cur].q;
- let labels=['A','B','C','D'], html='';
- questions[cur].o.forEach((opt,i)=>{
-  html+=`<button class="opt ${answers[cur]===i?'selected':''}" onclick="choose(${i})"><b>${labels[i]}.</b> ${opt}</button>`;
- });
- document.getElementById('opts').innerHTML=html;
- renderPalette();
+ qCount.textContent=`Question ${cur+1} / ${questions.length} | Answered ${answers.filter(x=>x!==null).length}`;
+ qText.textContent=(cur+1)+". "+questions[cur].q;
+ opts.innerHTML=questions[cur].o.map((opt,i)=>`<button class="opt ${answers[cur]===i?'selected':''}" onclick="choose(${i})"><span class="badge">${'ABCD'[i]}</span><span>${opt}</span></button>`).join('');
+ palette.innerHTML=questions.map((_,i)=>`<button class="pal ${answers[i]!==null?'ans':''} ${i===cur?'cur':''}" onclick="cur=${i};renderQ()">${i+1}</button>`).join('');
 }
-function choose(i){answers[cur]=i; renderQ();}
-function nextQ(){if(cur<questions.length-1){cur++; renderQ();}}
-function prevQ(){if(cur>0){cur--; renderQ();}}
-function renderPalette(){
- let h='';
- for(let i=0;i<questions.length;i++){
-  h+=`<button class="pal ${answers[i]!==null?'ans':''} ${i===cur?'cur':''}" onclick="cur=${i};renderQ()">${i+1}</button>`;
- }
- document.getElementById('palette').innerHTML=h;
-}
+function choose(i){answers[cur]=i;renderQ()}
+function nextQ(){if(cur<questions.length-1){cur++;renderQ()}}
+function prevQ(){if(cur>0){cur--;renderQ()}}
+
 function submitExam(){
- clearInterval(timerInt);
- let score=0, review='<table><tr><th>Q</th><th>Your Answer</th><th>Correct Answer</th><th>Status</th></tr>';
- let labels=['A','B','C','D'];
+ clearInterval(timerInt);finalScore=0;
+ let lines=[];
+ let review='<table><tr><th>Q</th><th>Your Answer</th><th>Correct Answer</th><th>Status</th></tr>';
  questions.forEach((qq,i)=>{
-  let correct = answers[i]===qq.a;
-  if(correct) score++;
-  review+=`<tr class="${correct?'correct':'wrong'}"><td>${i+1}</td><td>${answers[i]!==null?labels[answers[i]]+') '+qq.o[answers[i]]:'Not answered'}</td><td>${labels[qq.a]}) ${qq.o[qq.a]}</td><td>${correct?'✔ Correct':'✘ Wrong'}</td></tr>`;
+  let ok=answers[i]===qq.a; if(ok)finalScore++;
+  let yours=answers[i]!==null?'ABCD'[answers[i]]+') '+qq.o[answers[i]]:'Not answered';
+  let correct='ABCD'[qq.a]+') '+qq.o[qq.a];
+  lines.push(`Q${i+1}. ${qq.q.replace(/\n/g,' ')}\nYour Answer: ${yours}\nCorrect Answer: ${correct}\nStatus: ${ok?'Correct':'Wrong'}\n`);
+  review+=`<tr class="${ok?'correct':'wrong'}"><td>${i+1}</td><td>${yours}</td><td>${correct}</td><td>${ok?'✔ Correct':'✘ Wrong'}</td></tr>`;
  });
  review+='</table>';
- document.getElementById('examDiv').style.display='none';
- document.getElementById('result').style.display='block';
- document.getElementById('nameText').textContent='Candidate: '+document.getElementById('stuName').value;
- document.getElementById('scoreText').textContent=`Score: ${score} / ${questions.length}  (${Math.round(score/questions.length*100)}%)`;
+ let percent=Math.round(finalScore/questions.length*100);
+ resultText=
+`TREASURE CORNER COLLEGE - CBT RESULT
+Subject: JSS2 English Language
+Student: ${stuName.value}
+Class: ${stuClass.value||'JSS2'}
+Score: ${finalScore} / ${questions.length} (${percent}%)
+Date: ${new Date().toLocaleString()}
+
+${lines.join('\n')}`;
+
+ examDiv.style.display='none';result.style.display='block';
+ nameText.textContent='Candidate: '+stuName.value+' | '+(stuClass.value||'JSS2');
+ scoreText.textContent=`Score: ${finalScore} / ${questions.length} (${percent}%)`;
  document.getElementById('review').innerHTML=review;
  window.scrollTo(0,0);
 }
-</script>
-</body>
-</html>
+
+async function sendToEmail(){
+ sendBtn.disabled=true;sendBtn.textContent='Sending... Please wait';
+ sendStatus.textContent='';
+ try{
+  let r=await fetch("https://formsubmit.co/ajax/locoamatechs@gmail.com",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({
+     _subject:`JSS2 English CBT Result - ${stuName.value} - ${finalScore}/50`,
+     _template:"table",
+     name:stuName.value,
+     class:stuClass.value||"JSS2",
+     subject:"JSS2 English Language",
+     score:`${finalScore} / 50 (${Math.round(finalScore/50*100)}%)`,
+     result:resultText
+   })
+  });
+  let data=await r.json();
+  if(data.success==="true"||data.success===true){
+    sendStatus.style.color="green";
+    sendStatus.textContent="✅ Result sent successfully to locoamatechs@gmail.com";
+    sendBtn.textContent="✅ SENT";
+  }else{
+    throw new Error(data.message||"Failed");
+  }
+ }catch(e){
+  sendBtn.disabled=false;sendBtn.textContent="📧 SEND RESULT TO SCHOOL EMAIL";
+  sendStatus.style.color="red";
+  sendStatus.textContent="❌ Not sent. Check internet, or activate FormSubmit in your Gmail first. "+e.message;
+ }
+}
+</script></body></html>
