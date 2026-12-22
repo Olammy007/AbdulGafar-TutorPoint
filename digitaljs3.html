@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSS3 BECE CBT</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{background:#eef2f7;margin:0;padding:15px}
+.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{text-align:center;color:#1a3a5f;font-size:22px}
+.top{display:flex;justify-content:space-between;background:#1a3a5f;color:#fff;padding:12px 15px;border-radius:8px;font-weight:bold;position:sticky;top:10px}
+#qText{font-size:18px;font-weight:bold;margin:20px 0 15px;line-height:1.5}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:15px;margin:10px 0;border:2px solid #ddd;border-radius:12px;cursor:pointer;background:#f9f9f9;font-size:16px;min-height:58px}
+.opt:hover{border-color:#1a3a5f;background:#eaf1ff}.opt.selected{background:#1a3a5f;color:#fff;border-color:#1a3a5f}
+.badge{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#e5e7eb;color:#111;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.opt.selected .badge{background:#fff;color:#1a3a5f}
+.btns{display:flex;gap:10px;margin-top:20px}button{padding:13px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}
+#prevBtn{background:#ccc;flex:1}#nextBtn{background:#1a3a5f;color:#fff;flex:1}
+#submitBtn{background:#28a745;color:#fff;width:100%;margin-top:15px;font-size:17px;padding:16px}
+#sendBtn{background:#d32f2f;color:#fff;width:100%;margin-top:12px;font-size:17px;padding:16px}
+#sendBtn:disabled{background:#999}
+#palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.pal{width:38px;height:38px;border:1px solid #ccc;border-radius:6px;background:#fff;padding:0}
+.pal.ans{background:#ffc107}.pal.cur{border:3px solid #1a3a5f}
+#result{display:none;text-align:center}table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}
+td,th{border:1px solid #ddd;padding:8px;font-size:14px}.correct{background:#d4edda}.wrong{background:#f8d7da}
+input{padding:13px;width:100%;border-radius:8px;border:2px solid #ccc;font-size:16px;margin:6px 0}
+</style></head><body><div class="container">
+<h1 id="mainTitle"></h1>
+<div id="startDiv" style="text-align:center">
+<p><b>Name:</b><input id="stuName" placeholder="Enter your full name"></p>
+<p><b>Class:</b><input id="stuClass" placeholder="e.g. JSS3A"></p>
+<p><b>Time:</b> 45 Minutes | <b>Questions:</b> 50</p>
+<button onclick="startExam()" style="background:#1a3a5f;color:#fff;width:100%;padding:16px">START EXAM</button>
+</div>
+<div id="examDiv" style="display:none">
+<div class="top"><span id="qCount"></span><span id="timer">45:00</span></div>
+<div id="qText"></div><div id="opts"></div>
+<div class="btns"><button id="prevBtn" onclick="prevQ()">Previous</button><button id="nextBtn" onclick="nextQ()">Next</button></div>
+<div id="palette"></div>
+<button id="submitBtn" onclick="submitExam()">SUBMIT EXAM</button>
+</div>
+<div id="result"><h2 id="scoreText"></h2><p id="nameText"></p>
+<button id="sendBtn" onclick="sendToEmail()">📧 SEND RESULT TO SCHOOL EMAIL</button>
+<p id="sendStatus" style="font-weight:bold"></p><div id="review"></div>
+<button onclick="location.reload()" style="background:#1a3a5f;color:#fff;width:100%;margin-top:15px">RETAKE</button></div>
+</div>
+<script>
+// ===== CHANGE THESE 2 THINGS PER FILE =====
+const SUBJECT = "DIGITAL TECHNOLOGIES"; 
+const QUESTIONS = [
+ // PASTE 50 QUESTIONS HERE
+{q:"CPU means",o:["Central Processing Unit","Computer Personal Unit","Central Program Unit","Control Processing Unit"],a:0},
+{q:"Brain of computer is",o:["CPU","Monitor","Keyboard","Mouse"],a:0},
+{q:"Which is input device?",o:["Keyboard","Monitor","Printer","Speaker"],a:0},
+{q:"Which is output device?",o:["Printer","Mouse","Scanner","Keyboard"],a:0},
+{q:"RAM means",o:["Random Access Memory","Read Access Memory","Random And Memory","Rapid Access Machine"],a:0},
+{q:"ROM is",o:["Read Only Memory","Random Only Memory","Read Open Memory","Rapid Only Memory"],a:0},
+{q:"1 byte equals",o:["8 bits","4 bits","16 bits","2 bits"],a:0},
+{q:"1 KB equals",o:["1024 bytes","1000 bytes","512 bytes","2048 bytes"],a:0},
+{q:"Software for typing documents is",o:["Microsoft Word","Excel","PowerPoint","Paint"],a:0},
+{q:"Spreadsheet software is",o:["Excel","Word","PowerPoint","Access"],a:0},
+{q:"Presentation software is",o:["PowerPoint","Word","Excel","Notepad"],a:0},
+{q:"WWW means",o:["World Wide Web","World Web Wide","Wide World Web","Web World Wide"],a:0},
+{q:"Email means",o:["Electronic mail","Electric mail","Easy mail","Express mail"],a:0},
+{q:"Browser example is",o:["Chrome","Word","Excel","Paint"],a:0},
+{q:"Search engine example is",o:["Google","Chrome","Windows","Mouse"],a:0},
+{q:"Operating system example is",o:["Windows","Word","Excel","Chrome"],a:0},
+{q:"Virus is",o:["Harmful program","Hardware","Input device","Output device"],a:0},
+{q:"Antivirus protects from",o:["Virus","Dust","Water","Heat"],a:0},
+{q:"Shortcut for copy is",o:["Ctrl+C","Ctrl+V","Ctrl+X","Ctrl+P"],a:0},
+{q:"Shortcut for paste is",o:["Ctrl+V","Ctrl+C","Ctrl+Z","Ctrl+S"],a:0},
+{q:"Shortcut for save is",o:["Ctrl+S","Ctrl+P","Ctrl+C","Ctrl+A"],a:0},
+{q:"Shortcut for print is",o:["Ctrl+P","Ctrl+S","Ctrl+V","Ctrl+X"],a:0},
+{q:"Undo shortcut is",o:["Ctrl+Z","Ctrl+Y","Ctrl+C","Ctrl+V"],a:0},
+{q:"Storage device is",o:["Flash drive","Monitor","Keyboard","Mouse"],a:0},
+{q:"HDD means",o:["Hard Disk Drive","High Disk Drive","Hard Data Drive","Host Disk Drive"],a:0},
+{q:"SSD is faster than",o:["HDD","RAM","CPU","Monitor"],a:0},
+{q:"URL means",o:["Uniform Resource Locator","Universal Resource Link","Uniform Record Locator","United Resource Locator"],a:0},
+{q:"HTTP is used for",o:["Web pages","Email only","Printing","Typing"],a:0},
+{q:"ICT means",o:["Information Communication Technology","Internet Computer Technology","Information Computer Training","Internal Communication Tech"],a:0},
+{q:"Programming language is",o:["Python","Word","Excel","Chrome"],a:0},
+{q:"Algorithm is",o:["Step by step solution","Computer part","Virus","Software"],a:0},
+{q:"Flowchart symbol for start/end is",o:["Oval","Rectangle","Diamond","Circle"],a:0},
+{q:"Diamond in flowchart means",o:["Decision","Process","Input","Start"],a:0},
+{q:"Binary numbers use",o:["0 and 1","1 and 2","0-9","A-Z"],a:0},
+{q:"Decimal of binary 101 is",o:["5","3","6","4"],a:0},
+{q:"Binary of decimal 4 is",o:["100","101","110","111"],a:0},
+{q:"LAN means",o:["Local Area Network","Large Area Network","Local Access Net","Long Area Network"],a:0},
+{q:"WAN example is",o:["Internet","Classroom network","Home WiFi","Bluetooth"],a:0},
+{q:"WiFi uses",o:["Wireless connection","Cable only","Paper","Disk"],a:0},
+{q:"Password should be",o:["Strong and secret","Your name","12345","Shared"],a:0},
+{q:"Phishing is",o:["Fake message to steal data","Fishing game","Antivirus","Browser"],a:0},
+{q:"Cloud storage example is",o:["Google Drive","Flash drive","CD","HDD"],a:0},
+{q:"File extension for Word is",o:[".docx",".xlsx",".pptx",".jpg"],a:0},
+{q:"File extension for image is",o:[".jpg",".docx",".mp3",".pdf"],a:0},
+{q:"PDF means",o:["Portable Document Format","Personal Document File","Print Document Format","Public Data File"],a:0},
+{q:"Database software is",o:["Access","Word","Paint","Chrome"],a:0},
+{q:"Primary key in database is",o:["Unique identifier","Password","Table name","Field"],a:0},
+{q:"Social media example is",o:["WhatsApp","Word","Excel","Windows"],a:0},
+{q:"Cyberbullying is",o:["Bullying online","Playing game","Chatting","Browsing"],a:0},
+{q:"Computer ethics means",o:["Right behaviour using computer","Fast typing","Gaming","Hacking"],a:0}
+
+];
+// =========================================
+
+let questions=[],cur=0,answers=[],timeLeft=45*60,timerInt,finalScore=0,resultText="";
+mainTitle.innerHTML="JSS3 BECE "+SUBJECT.toUpperCase()+" CBT<br><small>50 Questions</small>";
+document.title="JSS3 "+SUBJECT+" CBT";
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startExam(){
+ if(!stuName.value.trim()){alert('Enter your name');return}
+ questions=shuffle(JSON.parse(JSON.stringify(QUESTIONS))).map(q=>{let c=q.o[q.a];q.o=shuffle(q.o);q.a=q.o.indexOf(c);return q});
+ answers=new Array(questions.length).fill(null);cur=0;
+ startDiv.style.display='none';examDiv.style.display='block';renderQ();
+ timerInt=setInterval(()=>{timeLeft--;timer.textContent=Math.floor(timeLeft/60)+":"+(timeLeft%60<10?'0':'')+(timeLeft%60);if(timeLeft<=0)submitExam()},1000);
+}
+function renderQ(){
+ qCount.textContent=`Question ${cur+1} / ${questions.length} | Answered ${answers.filter(x=>x!==null).length}`;
+ qText.textContent=(cur+1)+". "+questions[cur].q;
+ opts.innerHTML=questions[cur].o.map((opt,i)=>`<button class="opt ${answers[cur]===i?'selected':''}" onclick="choose(${i})"><span class="badge">${'ABCD'[i]}</span><span>${opt}</span></button>`).join('');
+ palette.innerHTML=questions.map((_,i)=>`<button class="pal ${answers[i]!==null?'ans':''} ${i===cur?'cur':''}" onclick="cur=${i};renderQ()">${i+1}</button>`).join('');
+}
+function choose(i){answers[cur]=i;renderQ()}
+function nextQ(){if(cur<questions.length-1){cur++;renderQ()}}
+function prevQ(){if(cur>0){cur--;renderQ()}}
+function submitExam(){
+ clearInterval(timerInt);finalScore=0;let lines=[];
+ let review='<table><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th>Status</th></tr>';
+ questions.forEach((qq,i)=>{let ok=answers[i]===qq.a;if(ok)finalScore++;
+ let yours=answers[i]!==null?'ABCD'[answers[i]]+') '+qq.o[answers[i]]:'Not answered';
+ let correct='ABCD'[qq.a]+') '+qq.o[qq.a];
+ lines.push(`Q${i+1}. ${qq.q}\nYour Answer: ${yours}\nCorrect Answer: ${correct}\nStatus: ${ok?'Correct':'Wrong'}\n`);
+ review+=`<tr class="${ok?'correct':'wrong'}"><td>${i+1}</td><td>${yours}</td><td>${correct}</td><td>${ok?'✔':'✘'}</td></tr>`});
+ review+='</table>';let percent=Math.round(finalScore/questions.length*100);
+ resultText=`TREASURE CORNER COLLEGE - BECE CBT RESULT\nSubject: JSS3 ${SUBJECT}\nStudent: ${stuName.value}\nClass: ${stuClass.value||'JSS3'}\nScore: ${finalScore} / ${questions.length} (${percent}%)\nDate: ${new Date().toLocaleString()}\n\n${lines.join('\n')}`;
+ examDiv.style.display='none';result.style.display='block';
+ nameText.textContent='Candidate: '+stuName.value+' | '+(stuClass.value||'JSS3');
+ scoreText.textContent=`Score: ${finalScore} / ${questions.length} (${percent}%)`;
+ document.getElementById('review').innerHTML=review;window.scrollTo(0,0);
+}
+async function sendToEmail(){
+ sendBtn.disabled=true;sendBtn.textContent='Sending... Please wait';
+ try{
+  let r=await fetch("https://formsubmit.co/ajax/locoamatechs@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({_subject:`JSS3 BECE ${SUBJECT} Result - ${stuName.value} - ${finalScore}/50`,_template:"table",name:stuName.value,class:stuClass.value||"JSS3",subject:"JSS3 BECE "+SUBJECT,score:`${finalScore} / 50`,result:resultText})});
+  let data=await r.json();
+  if(data.success==="true"||data.success===true){sendStatus.style.color="green";sendStatus.textContent="✅ Result sent to locoamatechs@gmail.com";sendBtn.textContent="✅ SENT";}
+  else throw new Error(data.message||"Failed");
+ }catch(e){sendBtn.disabled=false;sendBtn.textContent="📧 SEND RESULT TO SCHOOL EMAIL";sendStatus.style.color="red";sendStatus.textContent="❌ Not sent. "+e.message;}
+}
+</script></body></html>
